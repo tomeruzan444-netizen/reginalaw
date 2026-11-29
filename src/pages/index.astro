@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import FAQ from '../components/FAQ.astro';
 import ContactForm from '../components/ContactForm.astro';
+import ScalesArt from '../components/ScalesArt.astro';
 import { site } from '../data/site';
 import lobby from '../assets/regina-lobby.jpg';
 import office from '../assets/regina-office.jpg';
@@ -70,6 +71,7 @@ const faqSchema = {
       </div>
 
       <div class="hero-visual">
+        <ScalesArt class="hero-scales" />
         <div class="arch-ring" aria-hidden="true"></div>
         <div class="arch">
           <Image src={lobby} alt="עורכת הדין רגינה דובינסקי בחליפה בהירה, ידיים שלובות" widths={[420, 640, 900]} sizes="(max-width: 900px) 80vw, 440px" loading="eager" fetchpriority="high" />
@@ -226,6 +228,11 @@ const faqSchema = {
   .hero-actions { display: flex; gap: .9rem; flex-wrap: wrap; }
 
   .hero-visual { position: relative; justify-self: center; width: min(100%, 440px); }
+  .hero-visual :global(.hero-scales) {
+    position: absolute; z-index: 0; left: 50%; top: -9%; width: 168%;
+    transform: translateX(-50%); pointer-events: none; opacity: .5;
+    filter: drop-shadow(0 0 18px rgba(195,160,92,.18));
+  }
   .arch {
     position: relative; z-index: 1; aspect-ratio: 4 / 5; overflow: hidden;
     border-radius: 999px 999px 26px 26px;

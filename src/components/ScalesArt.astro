@@ -1,0 +1,60 @@
+---
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<svg class:list={['scales-art', cls]} viewBox="0 0 640 600" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sa-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9bf8a" stop-opacity="1" />
+      <stop offset=".55" stop-color="#c3a05c" stop-opacity=".75" />
+      <stop offset="1" stop-color="#c3a05c" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="sa-beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c3a05c" stop-opacity=".15" />
+      <stop offset=".5" stop-color="#e3cc9c" stop-opacity="1" />
+      <stop offset="1" stop-color="#c3a05c" stop-opacity=".15" />
+    </linearGradient>
+  </defs>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- column -->
+    <path d="M320 132 V520" stroke="url(#sa-fade)" stroke-width="1.6" />
+    <path d="M311 150 V500 M329 150 V500" stroke="url(#sa-fade)" stroke-width=".6" opacity=".5" />
+    <!-- finial -->
+    <path d="M320 92 L332 112 L320 132 L308 112 Z" stroke="#d9bf8a" stroke-width="1.4" />
+
+    <!-- swinging part -->
+    <g class="sa-swing">
+      <!-- beam -->
+      <path d="M92 176 Q320 150 548 176" stroke="url(#sa-beam)" stroke-width="1.8" />
+      <path d="M140 184 Q320 162 500 184" stroke="url(#sa-beam)" stroke-width=".6" opacity=".55" />
+      <circle cx="320" cy="164" r="6" stroke="#e3cc9c" stroke-width="1.4" />
+
+      <!-- left pan -->
+      <g class="sa-pan sa-pan-l">
+        <path d="M92 176 L40 340 M92 176 L144 340" stroke="#c3a05c" stroke-width="1" opacity=".75" />
+        <path d="M28 340 H156" stroke="#d9bf8a" stroke-width="1.4" />
+        <path d="M28 340 Q92 400 156 340" stroke="url(#sa-fade)" stroke-width="1.6" />
+      </g>
+      <!-- right pan -->
+      <g class="sa-pan sa-pan-r">
+        <path d="M548 176 L496 340 M548 176 L600 340" stroke="#c3a05c" stroke-width="1" opacity=".75" />
+        <path d="M484 340 H612" stroke="#d9bf8a" stroke-width="1.4" />
+        <path d="M484 340 Q548 400 612 340" stroke="url(#sa-fade)" stroke-width="1.6" />
+      </g>
+    </g>
+
+    <!-- base -->
+    <path d="M250 548 Q320 506 390 548" stroke="#c3a05c" stroke-width="1.2" opacity=".35" />
+    <path d="M210 560 H430" stroke="#c3a05c" stroke-width="1" opacity=".22" />
+  </g>
+</svg>
+
+<style>
+  .scales-art { display: block; overflow: visible; }
+  .sa-swing { transform-origin: 320px 164px; transform-box: view-box; animation: sa-sway 9s ease-in-out infinite; }
+  .sa-pan-l { transform-origin: 92px 176px; transform-box: view-box; animation: sa-counter 9s ease-in-out infinite; }
+  .sa-pan-r { transform-origin: 548px 176px; transform-box: view-box; animation: sa-counter 9s ease-in-out infinite; }
+  @keyframes sa-sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+  @keyframes sa-counter { 0%, 100% { transform: rotate(1.6deg); } 50% { transform: rotate(-1.6deg); } }
+</style>
