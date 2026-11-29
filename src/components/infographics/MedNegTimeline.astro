@@ -1,0 +1,66 @@
+---
+const stages = [
+  { name: 'פגישה ראשונה', who: 'את/ה ועורכת הדין', what: 'סיפור המקרה בסדר כרונולוגי, ומה שכבר יש בידיים' },
+  { name: 'איסוף הרשומה הרפואית', who: 'עורכת הדין, בייפוי כוח', what: 'התיק המלא מכל מי שטיפל: בית חולים, קופה, מרפאות' },
+  { name: 'חוות דעת של מומחה', who: 'רופא מומחה מטעמך', what: 'האם הייתה סטייה מהסטנדרט, והאם היא גרמה לנזק' },
+  { name: 'הגשת כתב התביעה', who: 'עורכת הדין', what: 'כתב תביעה עם חוות הדעת מצורפת, ותשלום החלק הראשון של האגרה' },
+  { name: 'כתב הגנה וחוות דעת נגדית', who: 'הנתבעים ומבטחיהם', what: 'לעיתים גם בדיקה אצל רופא מטעמם' },
+  { name: 'מומחה מטעם בית המשפט', who: 'בית המשפט, כשהוא מחליט על כך', what: 'רופא נייטרלי שבוחן את הפערים בין חוות הדעת' },
+  { name: 'פשרה או פסק דין', who: 'הצדדים, או השופט', what: 'רוב התיקים נסגרים בהסדר. השאר מגיעים להוכחות ולפסק דין' },
+];
+---
+<figure class="ig" aria-labelledby="mnt-cap">
+  <figcaption id="mnt-cap"><span class="eyebrow">מסלול התיק</span><strong>מי עושה מה, בכל שלב של תביעת רשלנות רפואית</strong></figcaption>
+  <div class="clock" role="group" aria-label="שעון ההתיישנות">
+    <p class="clock-h">השעון שרץ ברקע: התיישנות</p>
+    <div class="clock-row">
+      <span class="pill">7 שנים מיום הנזק</span>
+      <span class="pill">נזק שהתגלה מאוחר: 7 שנים מהגילוי, עד 10 שנים מהאירוע</span>
+      <span class="pill">נפגע/ת כקטין: 7 שנים מגיל 18, כלומר עד גיל 25</span>
+    </div>
+  </div>
+  <ol class="tl">
+    {stages.map((s, i) => (
+      <li class={i < 3 ? 'pre' : 'court'}>
+        <span class="dot" aria-hidden="true"></span>
+        <div class="body">
+          <p class="nm">{s.name}</p>
+          <p class="who">{s.who}</p>
+          <p class="what">{s.what}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="legend" aria-hidden="true">
+    <span><i class="k pre"></i>לפני בית המשפט</span>
+    <span><i class="k court"></i>בתוך ההליך</span>
+  </div>
+  <p class="ig-note">מקור: כל זכות, הגשת תביעת רשלנות רפואית וחוות דעת מומחה רפואי; חוק ההתיישנות, התשי״ח-1958, 2026.</p>
+</figure>
+
+<style>
+  .clock { background: var(--green-900); border-radius: var(--radius-sm); padding: 1rem 1.1rem; margin-bottom: 1.6rem; }
+  .clock-h { margin: 0 0 .6rem; color: var(--gold); font-weight: 800; font-size: 1rem; }
+  .clock-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pill { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); color: #fff; border-radius: 999px; padding: .35rem .85rem; font-size: .9rem; font-weight: 600; }
+  .tl { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 0; }
+  .tl::before { content: ''; position: absolute; top: .6rem; bottom: .6rem; inset-inline-start: .55rem; width: 2px; background: var(--sand); }
+  .tl li { position: relative; padding-inline-start: 2.2rem; padding-block: .55rem; }
+  .dot { position: absolute; inset-inline-start: 0; top: .85rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 3px solid var(--cream); }
+  .pre .dot { background: var(--gold); }
+  .court .dot { background: var(--green-700); }
+  .body { display: grid; grid-template-columns: 210px 190px 1fr; gap: .4rem 1rem; align-items: baseline; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
+  .tl li:last-child .body { border-bottom: 0; }
+  .nm { margin: 0; font-weight: 800; color: var(--green-900); font-size: 1.05rem; }
+  .who { margin: 0; font-size: .88rem; font-weight: 700; color: var(--gold-deep); }
+  .what { margin: 0; font-size: .97rem; color: var(--ink-soft); line-height: 1.5; }
+  .legend { display: flex; gap: 1.2rem; margin-top: 1rem; font-size: .88rem; color: var(--ink-soft); font-weight: 600; }
+  .legend span { display: inline-flex; align-items: center; gap: .4rem; }
+  .k { width: .8rem; height: .8rem; border-radius: 50%; display: inline-block; }
+  .k.pre { background: var(--gold); }
+  .k.court { background: var(--green-700); }
+
+  @media (max-width: 860px) {
+    .body { grid-template-columns: 1fr; gap: .15rem; }
+  }
+</style>

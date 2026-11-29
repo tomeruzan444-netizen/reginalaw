@@ -1,0 +1,50 @@
+---
+const zones = [
+  { stage: 'אתם צלולים ומחליטים לבד', doc: 'אין צורך באף מסמך', step: '', note: 'זה הזמן היחיד שבו אפשר לחתום על שלושתם' },
+  { stage: 'אינכם מסוגלים עוד להבין ולהחליט', doc: 'ייפוי כוח מתמשך', step: '1', note: 'מיופה הכוח מנהל רכוש, מגורים וטיפולים' },
+  { stage: 'חולה הנוטה למות, בלי יכולת להחליט', doc: 'הנחיות רפואיות מקדימות', step: '2', note: 'קובעות אילו טיפולים מאריכי חיים לתת' },
+  { stage: 'אחרי הפטירה', doc: 'צוואה', step: '3', note: 'קובעת מי יורש ומה, במקום חלוקה לפי החוק' },
+];
+---
+<figure class="ig" aria-labelledby="lto-cap">
+  <figcaption id="lto-cap"><span class="eyebrow">איך המסמכים משתלבים</span><strong>מסמך אחד לכל שלב בחיים, ומספר לסדר ההכנה</strong></figcaption>
+  <p class="start"><span>לפני הכול</span>מפת אנשים: מי ינהל את הכסף, מי יחליט רפואית, מי יירש ומי יגדל ילדים קטנים</p>
+  <ol class="line">
+    {zones.map((z) => (
+      <li class:list={['zone', { empty: !z.step }]}>
+        <span class="stage">{z.stage}</span>
+        <span class="bar" aria-hidden="true">{z.step && <b>{z.step}</b>}</span>
+        <p class="doc">{z.doc}</p>
+        <p class="note">{z.note}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="link">את מה שכתוב בצוואה כדאי לשקף בהנחיות שבייפוי הכוח, למשל לא למכור דירה שמיועדת לאחד הילדים, כדי שמיופה הכוח לא ירוקן מראש את מה שהורשתם.</p>
+  <p class="ig-note">מקור: חוק הכשרות המשפטית והאפוטרופסות, חוק החולה הנוטה למות, חוק הירושה, 2026.</p>
+</figure>
+
+<style>
+  .start { margin: 0 0 1.3rem; background: var(--green-900); color: #fff; border-radius: var(--radius-sm); padding: .9rem 1.1rem; font-weight: 600; font-size: .98rem; }
+  .start span { display: block; color: var(--gold); font-size: .78rem; font-weight: 700; letter-spacing: .05em; margin-bottom: .15rem; }
+  .line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .zone { display: grid; grid-template-rows: auto auto auto 1fr; align-content: start; padding-inline: .5rem; }
+  .stage { font-size: .82rem; font-weight: 700; color: var(--gold-deep); min-height: 2.6rem; line-height: 1.35; }
+  .bar { position: relative; height: 10px; background: var(--green-700); margin: .7rem calc(-.5rem) 1.1rem; }
+  .zone:first-child .bar { border-start-start-radius: 5px; border-end-start-radius: 5px; }
+  .zone:last-child .bar { border-start-end-radius: 5px; border-end-end-radius: 5px; background: var(--sand); }
+  .empty .bar { background: var(--line); }
+  .bar b { position: absolute; inset-inline-start: 50%; top: 50%; transform: translate(50%, -50%); width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--gold); color: var(--green-950); display: grid; place-items: center; font-weight: 800; border: 3px solid var(--cream); }
+  .doc { margin: 0 0 .25rem; font-weight: 800; color: var(--green-900); font-size: 1.05rem; }
+  .empty .doc { color: var(--ink-soft); font-weight: 600; }
+  .note { margin: 0; font-size: .92rem; color: var(--ink-soft); line-height: 1.5; }
+  .link { margin: 1.4rem 0 0; padding: .9rem 1.1rem; border-inline-start: 4px solid var(--gold); background: var(--paper); border-radius: var(--radius-sm); font-size: .97rem; color: var(--green-900); }
+  @media (max-width: 760px) {
+    .line { grid-template-columns: 1fr; gap: 0; }
+    .zone { grid-template-columns: 2.6rem minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: .9rem; padding: 0; }
+    .bar { grid-column: 1; grid-row: 1 / span 3; width: 10px; height: auto; margin: 0 auto; justify-self: center; border-radius: 0 !important; }
+    .bar b { inset-inline-start: 50%; top: 1.4rem; transform: translate(50%, -50%); }
+    .stage, .doc, .note { grid-column: 2; }
+    .stage { min-height: 0; padding-top: .9rem; }
+    .note { padding-bottom: 1.1rem; }
+  }
+</style>

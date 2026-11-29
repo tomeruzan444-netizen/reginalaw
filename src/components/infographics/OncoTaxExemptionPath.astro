@@ -1,0 +1,92 @@
+---
+// Decision path for the section 9(5) income tax exemption, 2026 figures.
+---
+<figure class="ig ig-dark" aria-labelledby="onco-tax-cap">
+  <figcaption id="onco-tax-cap">
+    <span class="eyebrow">מסלול זכאות</span>
+    <strong>האם מגיע פטור ממס הכנסה, ובאיזה היקף</strong>
+  </figcaption>
+
+  <ol class="ot-path">
+    <li class="ot-step">
+      <span class="ot-num">1</span>
+      <div class="ot-body">
+        <p class="ot-q">מה אחוז הנכות הרפואית שנקבע?</p>
+        <div class="ot-branches ot-two">
+          <div class="ot-b ot-yes">
+            <span class="ot-tag">ממשיכים</span>
+            100% בליקוי אחד, או 90% ומעלה בחישוב משוקלל כשליקוי אחד לפחות הוא 40%
+          </div>
+          <div class="ot-b ot-no">
+            <span class="ot-tag">אין פטור לפי סעיף 9(5)</span>
+            פחות מזה. אפשר לבקש בדיקה מחודשת כשהמצב משתנה
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="ot-step">
+      <span class="ot-num">2</span>
+      <div class="ot-body">
+        <p class="ot-q">לאיזו תקופה נקבעה הנכות?</p>
+        <div class="ot-branches ot-three">
+          <div class="ot-b ot-no">
+            <span class="ot-days">עד 184 ימים</span>
+            <span class="ot-tag">אין פטור</span>
+          </div>
+          <div class="ot-b ot-mid">
+            <span class="ot-days">185 עד 364 ימים</span>
+            <span class="ot-tag">פטור בתקרה מופחתת</span>
+            מחושב לפי מספר ימי הנכות בשנת המס
+          </div>
+          <div class="ot-b ot-yes">
+            <span class="ot-days">365 ימים ומעלה</span>
+            <span class="ot-tag">פטור בתקרה המלאה</span>
+            <span class="ot-sum">445,200 ש״ח</span> הכנסה מעבודה או מעסק
+            <span class="ot-sum">81,960 ש״ח</span> הכנסה שאינה מיגיעה אישית
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="ot-step">
+      <span class="ot-num">3</span>
+      <div class="ot-body">
+        <p class="ot-q">הנכות התחילה לפני השנה הנוכחית?</p>
+        <div class="ot-branches">
+          <div class="ot-b ot-yes">
+            <span class="ot-tag">בקשת החזר</span>
+            אפשר לדרוש החזר על מס ששולם עד שש שנות מס אחורה. בשנת 2026 החזר אפשרי משנת 2020 ואילך
+          </div>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <p class="ig-note">התקרות הן לשנת 2026, למי שאינו מקבל תגמול לפי חוק הנכים או כנפגע פעולות איבה (להם התקרה גבוהה יותר). בשנה חלקית התקרה מחושבת באופן יחסי. מקור: רשות המסים, כל זכות והמוסד לביטוח לאומי, 2026.</p>
+</figure>
+
+<style>
+  .ot-path { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+  .ot-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: .9rem; position: relative; }
+  .ot-step:not(:last-child)::before { content: ''; position: absolute; inset-inline-start: 19px; top: 42px; bottom: -1.1rem; width: 2px; background: rgba(195,160,92,.4); }
+  .ot-num { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--green-950); font-weight: 800; display: grid; place-items: center; font-size: 1.1rem; }
+  .ot-q { margin: .45rem 0 .7rem; font-weight: 800; font-size: 1.1rem; color: #fff; }
+  .ot-branches { display: grid; gap: .6rem; }
+  .ot-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ot-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ot-b { border-radius: var(--radius-sm); padding: .8rem .95rem; font-size: .92rem; line-height: 1.5; color: rgba(255,255,255,.85); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+  .ot-yes { border-color: var(--gold); background: rgba(195,160,92,.12); }
+  .ot-mid { border-color: var(--gold-soft); border-style: dashed; }
+  .ot-no { color: rgba(255,255,255,.6); }
+  .ot-tag { display: block; font-weight: 800; color: var(--gold); margin-block-end: .25rem; }
+  .ot-no .ot-tag { color: var(--sand); }
+  .ot-days { display: block; font-weight: 700; color: #fff; font-size: .98rem; }
+  .ot-sum { display: block; font-weight: 800; font-size: 1.15rem; color: #fff; margin-block-start: .35rem; }
+  @media (max-width: 700px) {
+    .ot-two, .ot-three { grid-template-columns: 1fr; }
+    .ot-step { grid-template-columns: 32px minmax(0, 1fr); gap: .7rem; }
+    .ot-num { width: 32px; height: 32px; font-size: 1rem; }
+    .ot-step:not(:last-child)::before { inset-inline-start: 15px; top: 34px; }
+  }
+</style>

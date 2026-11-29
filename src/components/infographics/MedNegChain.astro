@@ -1,0 +1,43 @@
+---
+const links = [
+  { n: '1', title: 'חובת זהירות', ask: 'האם הנתבע היה אחראי לטיפול בך?', proof: 'רשומה רפואית שמראה שטופלת אצלו או במוסד שלו' },
+  { n: '2', title: 'הפרת החובה', ask: 'האם הטיפול סטה ממה שרופא סביר היה עושה באותן נסיבות ובאותה תקופה?', proof: 'חוות דעת של מומחה רפואי מאותו תחום' },
+  { n: '3', title: 'קשר סיבתי', ask: 'האם הסטייה היא שגרמה לנזק, ולא המחלה עצמה?', proof: 'ניתוח רפואי של מהלך הדברים, לרוב באותה חוות דעת' },
+  { n: '4', title: 'נזק', ask: 'מה השתנה בחיים שלך בגלל זה, בגוף, בעבודה ובכיס?', proof: 'קביעת נכות, תלושי שכר, קבלות, עדויות על העזרה שנדרשת' },
+];
+---
+<figure class="ig" aria-labelledby="mnc-cap">
+  <figcaption id="mnc-cap"><span class="eyebrow">מה צריך להוכיח</span><strong>ארבע חוליות. אם אחת נשברת, התביעה נופלת</strong></figcaption>
+  <ol class="chain">
+    {links.map((l) => (
+      <li class="link">
+        <span class="badge" aria-hidden="true">{l.n}</span>
+        <p class="t">{l.title}</p>
+        <p class="ask">{l.ask}</p>
+        <p class="proof"><span>הראיה המרכזית</span>{l.proof}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="broken">רופא שטעה אבל הטעות לא שינתה את התוצאה: אין קשר סיבתי. נזק קשה שנגרם למרות טיפול תקין: אין הפרה. בשני המקרים אין פיצוי, גם כשהסבל אמיתי.</p>
+  <p class="ig-note">מקור: כל זכות, תביעת רשלנות רפואית, 2026.</p>
+</figure>
+
+<style>
+  .chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; counter-reset: none; }
+  .link { position: relative; background: var(--paper); border: 2px solid var(--green-700); border-radius: var(--radius-sm); padding: 1.3rem 1.1rem 1.1rem; display: grid; align-content: start; gap: .55rem; }
+  .link:not(:last-child)::after {
+    content: ''; position: absolute; top: 2.1rem; inset-inline-end: -1.1rem; width: 1.1rem; height: 6px;
+    background: var(--gold); border-radius: 3px;
+  }
+  .badge { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--green-900); color: var(--gold); display: grid; place-items: center; font-weight: 800; font-size: 1.05rem; }
+  .t { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--green-900); }
+  .ask { margin: 0; font-size: .98rem; color: var(--ink-soft); line-height: 1.55; }
+  .proof { margin: .3rem 0 0; padding-top: .6rem; border-top: 1px dashed var(--line); font-size: .93rem; font-weight: 600; color: var(--green-700); line-height: 1.5; }
+  .proof span { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--gold-deep); margin-bottom: .15rem; }
+  .broken { margin: 1.4rem 0 0; padding: .9rem 1.1rem; border-inline-start: 4px solid var(--gold-deep); background: var(--paper); border-radius: var(--radius-sm); font-size: .98rem; color: var(--green-900); }
+
+  @media (max-width: 860px) {
+    .chain { grid-template-columns: 1fr; gap: 1rem; }
+    .link:not(:last-child)::after { top: auto; bottom: -1rem; inset-inline-end: auto; inset-inline-start: 1.9rem; width: 6px; height: 1rem; }
+  }
+</style>

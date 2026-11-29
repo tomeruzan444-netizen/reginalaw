@@ -1,0 +1,63 @@
+---
+import Icon from '../Icon.astro';
+const items = [
+  'האבחנה, ומה צפוי למצב הרפואי שלך',
+  'מה הטיפול המוצע: המהות, ההליך, המטרה והסיכויים',
+  'הסיכונים: תופעות לוואי, כאב ואי נוחות',
+  'מה הסיכויים והסיכונים של טיפול אחר, או של ויתור על טיפול',
+  'האם מדובר בטיפול חדשני',
+];
+---
+<figure class="ig ig-dark" aria-labelledby="mnd-cap">
+  <figcaption id="mnd-cap"><span class="eyebrow">חוק זכויות החולה, סעיפים 13 עד 15</span><strong>מה הרופא חייב להסביר, ובאיזו צורה ההסכמה ניתנת</strong></figcaption>
+  <div class="cols">
+    <div class="must">
+      <p class="h">לפני הטיפול, המטופל זכאי לשמוע</p>
+      <ul>
+        {items.map((t) => (
+          <li><span class="ck" aria-hidden="true"><Icon name="check" size={16} /></span>{t}</li>
+        ))}
+      </ul>
+      <p class="when">ההסבר ניתן בשלב מוקדם ככל האפשר, כך שיהיה זמן לשקול. לא על שולחן הניתוחים.</p>
+    </div>
+    <div class="forms">
+      <p class="h">צורת ההסכמה</p>
+      <div class="tier tier-1">
+        <span class="lab">בכתב, על טופס</span>
+        <p>ניתוחים (למעט כירורגיה זעירה), צנתורים, דיאליזה, הקרנות, הפריה חוץ גופית, כימותרפיה</p>
+      </div>
+      <div class="tier tier-2">
+        <span class="lab">בעל פה או בהתנהגות</span>
+        <p>שאר הטיפולים, כמו בדיקה או זריקה שגרתית. ההסבר נדרש גם כאן.</p>
+      </div>
+      <div class="tier tier-3">
+        <span class="lab">בלי הסכמה</span>
+        <p>מצב חירום רפואי שבו אי אפשר לקבל הסכמה, ורק הטיפול הדחוף עצמו</p>
+      </div>
+    </div>
+  </div>
+  <p class="ig-note">מקור: חוק זכויות החולה, התשנ״ו-1996, והתוספת הראשונה לחוק; כל זכות, 2026.</p>
+</figure>
+
+<style>
+  .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.6rem; }
+  .h { margin: 0 0 .9rem; font-weight: 800; color: var(--gold); font-size: 1.05rem; }
+  .must ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+  .must li { display: flex; gap: .7rem; align-items: flex-start; color: #fff; font-size: 1rem; line-height: 1.5; }
+  .ck { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--gold); color: var(--green-950); display: grid; place-items: center; margin-top: .05rem; }
+  .when { margin: 1.1rem 0 0; font-size: .95rem; color: var(--gold-soft); }
+  .forms { display: grid; gap: .7rem; align-content: start; }
+  .tier { border-radius: var(--radius-sm); padding: .85rem 1rem; border: 1px solid rgba(255,255,255,.14); }
+  .tier p { margin: .25rem 0 0; font-size: .95rem; color: rgba(255,255,255,.85); line-height: 1.5; }
+  .lab { font-weight: 800; font-size: 1rem; }
+  .tier-1 { background: var(--gold); border-color: transparent; }
+  .tier-1 .lab, .tier-1 p { color: var(--green-950); }
+  .tier-2 { background: var(--green-700); }
+  .tier-2 .lab { color: #fff; }
+  .tier-3 { background: transparent; border-style: dashed; }
+  .tier-3 .lab { color: var(--sand); }
+
+  @media (max-width: 760px) {
+    .cols { grid-template-columns: 1fr; }
+  }
+</style>

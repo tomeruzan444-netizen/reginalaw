@@ -1,0 +1,49 @@
+---
+import Icon from '../Icon.astro';
+const sources = [
+  { icon: 'shield', place: 'בית החולים', desk: 'מחלקת רשומות רפואיות', ask: ['סיכום אשפוז ומכתב שחרור', 'גיליון האשפוז המלא, כולל רישומי סיעוד', 'טופסי הסכמה שנחתמו', 'דוח ניתוח ודוח הרדמה, אם היו'] },
+  { icon: 'heart', place: 'קופת החולים', desk: 'הרופא המטפל, האתר או מוקד הקופה', ask: ['התיק אצל רופא המשפחה', 'הפניות ותוצאות בדיקות', 'רשימת התרופות שנופקו לך'] },
+  { icon: 'doc', place: 'מכון הדמיה או מעבדה', desk: 'המכון שביצע את הבדיקה', ask: ['הצילומים עצמם, בדיסק או בקישור', 'הפענוח הכתוב של כל בדיקה'] },
+  { icon: 'user', place: 'רופא או מרפאה פרטיים', desk: 'המטפל עצמו', ask: ['רישומי הביקורים', 'הסיכומים והמלצות ההמשך'] },
+  { icon: 'pen', place: 'אצלך בבית', desk: 'את/ה ובני המשפחה', ask: ['יומן אירועים עם תאריכים ושמות', 'צילומים של הפגיעה', 'קבלות על הוצאות'] },
+];
+---
+<figure class="ig" aria-labelledby="mdm-cap">
+  <figcaption id="mdm-cap"><span class="eyebrow">השבועות הראשונים</span><strong>מאיפה מביאים כל מסמך</strong></figcaption>
+  <ul class="map">
+    {sources.map((s) => (
+      <li class="src">
+        <div class="top">
+          <span class="ic" aria-hidden="true"><Icon name={s.icon} size={20} /></span>
+          <div>
+            <p class="place">{s.place}</p>
+            <p class="desk">פונים אל: {s.desk}</p>
+          </div>
+        </div>
+        <ul class="ask">
+          {s.ask.map((a) => <li>{a}</li>)}
+        </ul>
+      </li>
+    ))}
+  </ul>
+  <p class="foot">הזכות לקבל העתק מהרשומה הרפואית קבועה בסעיף 18 לחוק זכויות החולה. עורכת דין יכולה לבקש אותה בשמך, עם ייפוי כוח חתום.</p>
+  <p class="ig-note">מקור: חוק זכויות החולה, התשנ״ו-1996; כל זכות, קבלת מידע מהרשומה הרפואית, 2026.</p>
+</figure>
+
+<style>
+  .map { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+  .src { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1.1rem; display: grid; gap: .8rem; align-content: start; }
+  .src:last-child { background: var(--green-900); border-color: transparent; }
+  .top { display: flex; gap: .75rem; align-items: flex-start; }
+  .ic { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 10px; background: var(--green-900); color: var(--gold); display: grid; place-items: center; }
+  .src:last-child .ic { background: var(--gold); color: var(--green-950); }
+  .place { margin: 0; font-weight: 800; font-size: 1.08rem; color: var(--green-900); }
+  .desk { margin: .1rem 0 0; font-size: .86rem; color: var(--gold-deep); font-weight: 700; }
+  .src:last-child .place { color: #fff; }
+  .src:last-child .desk { color: var(--gold-soft); }
+  .ask { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+  .ask li { position: relative; padding-inline-start: 1rem; font-size: .95rem; color: var(--ink-soft); line-height: 1.45; }
+  .ask li::before { content: ''; position: absolute; inset-inline-start: 0; top: .55em; width: .4rem; height: .4rem; border-radius: 50%; background: var(--gold); }
+  .src:last-child .ask li { color: rgba(255,255,255,.85); }
+  .foot { margin: 1.3rem 0 0; font-weight: 600; color: var(--green-900); font-size: .98rem; }
+</style>

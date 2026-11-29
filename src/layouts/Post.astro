@@ -1,0 +1,127 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FAQ from '../components/FAQ.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+interface Props { post: CollectionEntry<'posts'> }
+const { post } = Astro.props;
+const d = post.data;
+const url = new URL(d.path, site.url).href;
+
+const all = await getCollection('posts');
+const sameCat = all.filter((p) => p.id !== post.id && p.data.category === d.category);
+const others = all.filter((p) => p.id !== post.id && p.data.category !== d.category);
+const related = [...sameCat, ...others].slice(0, 3);
+
+const updated = d.updated.toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article',
+    headline: d.title, description: d.description, inLanguage: 'he-IL',
+    dateModified: d.updated.toISOString(), mainEntityOfPage: url,
+    image: `${site.url}/og.jpg`,
+    author: { '@type': 'Person', name: 'עו״ד רגינה דובינסקי', url: `${site.url}/אודות/` },
+    publisher: { '@type': 'LegalService', name: site.name, url: site.url },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ראשי', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'מאמרים', item: `${site.url}/מאמרים/` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+---
+<Base title={d.seoTitle} description={d.description} schema={schema}>
+  <PageHero crumb={d.title} parents={[{ href: '/מאמרים/', label: 'מאמרים' }]} eyebrow={d.category} title={d.title} lead={d.lead}>
+    <p class="post-meta">
+      <span><Icon name="user" size={16} /> עו״ד רגינה דובינסקי</span>
+      <span><Icon name="clock" size={16} /> {d.minutes} דקות קריאה</span>
+      <span>עודכן ב־{updated}</span>
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container art-grid">
+      <article class="prose">
+        <div class="answer-box"><p><strong>בקצרה:</strong> {d.answer}</p></div>
+        <slot />
+      </article>
+
+      <aside class="side">
+        <div class="side-card">
+          <p class="side-title">רוצים לשמוע מה אפשר לעשות?</p>
+          <p>ספרו לרגינה בכמה משפטים מה קרה. היא חוזרת לכל פנייה בעצמה.</p>
+          <a class="btn btn-gold" href={`tel:${site.phoneIntl}`}><span dir="ltr">{site.phone}</span><span class="btn-ic"><Icon name="phone" size={17} /></span></a>
+          <a class="side-link" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">או כתבו בוואטסאפ <Icon name="arrow" size={16} /></a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="narrow faq-wrap reveal">
+      <FAQ items={d.faq} title="שאלות ותשובות" />
+    </div>
+
+    {related.length > 0 && (
+      <div class="container related">
+        <h2>עוד מאמרים</h2>
+        <ul class="rel-list">
+          {related.map((p) => (
+            <li class="reveal">
+              <a href={p.data.path}>
+                <span class="rel-cat">{p.data.category}</span>
+                <strong>{p.data.title}</strong>
+                <span class="rel-ex">{p.data.excerpt}</span>
+                <span class="rel-more">לקריאה <Icon name="arrow" size={16} /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .post-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 1.6rem 0 0; font-size: .98rem; color: rgba(255,255,255,.72); }
+  .post-meta span { display: inline-flex; align-items: center; gap: .4rem; }
+  .post-meta :global(svg) { color: var(--gold); }
+
+  .art-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 4rem; align-items: start; }
+  .side { position: sticky; top: 7rem; }
+  .side-card { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; display: grid; gap: 1rem; }
+  .side-title { font-weight: 800; font-size: 1.25rem; color: var(--green-900); margin: 0; }
+  .side-card p { margin: 0; color: var(--ink-soft); }
+  .side-card .btn { justify-content: space-between; }
+  .side-link { display: inline-flex; align-items: center; gap: .4rem; color: var(--green-700); font-weight: 700; text-decoration: none; }
+  .faq-wrap { margin-top: 4rem; }
+
+  .related { margin-top: 5rem; }
+  .related h2 { margin-bottom: 1.6rem; }
+  .rel-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .rel-list a { display: flex; flex-direction: column; gap: .6rem; height: 100%; padding: 1.8rem; border-radius: var(--radius); background: var(--cream); border: 1px solid var(--line); text-decoration: none; transition: border-color .25s, transform .25s; }
+  .rel-list a:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .rel-cat { font-size: .88rem; font-weight: 700; color: var(--gold-deep); }
+  .rel-list strong { font-size: 1.25rem; color: var(--green-900); line-height: 1.35; }
+  .rel-ex { color: var(--ink-soft); font-size: 1rem; flex: 1; }
+  .rel-more { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; color: var(--green-700); }
+
+  @media (max-width: 960px) {
+    .art-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .side { position: static; }
+    .rel-list { grid-template-columns: 1fr; }
+  }
+</style>

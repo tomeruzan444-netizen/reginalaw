@@ -1,0 +1,62 @@
+---
+const rows = ['מי בוחר את מקבל ההחלטות', 'מתי נכנס לתוקף', 'מה הוא מכסה', 'פיקוח', 'מתי מסתיים'];
+const tools = [
+  {
+    name: 'ייפוי כוח מתמשך',
+    hl: true,
+    cells: ['אתם, מראש', 'כשאינכם מסוגלים עוד להבין בדבר, אחרי הצהרה לאפוטרופוס הכללי', 'רכוש, עניינים אישיים ורפואיים, כולם או חלקם', 'אדם מיודע ודיווח לאפוטרופוס הכללי, לבחירתכם', 'בביטול, בפטירה או בתנאי שקבעתם'],
+  },
+  {
+    name: 'מינוי אפוטרופוס',
+    hl: false,
+    cells: ['בית המשפט', 'בצו, אחרי שכבר נוצר הצורך', 'מה שבית המשפט קובע', 'דוחות קבועים לאפוטרופוס הכללי, אישור בית משפט לפעולות מהותיות', 'בהחלטת בית משפט או בפטירה'],
+  },
+  {
+    name: 'ייפוי כוח רגיל',
+    hl: false,
+    cells: ['אתם', 'מיד עם החתימה', 'פעולות מוגדרות, לרוב כספיות', 'אין פיקוח חיצוני', 'בפטירה. לא נועד לתקופה שבה אינכם מבינים בדבר'],
+  },
+  {
+    name: 'הנחיות רפואיות מקדימות',
+    hl: false,
+    cells: ['אתם, ואין בהכרח מקבל החלטות', 'כשאתם חולה הנוטה למות ואינכם כשירים להחליט', 'טיפולים מאריכי חיים בלבד', 'מאגר משרד הבריאות', 'אחרי 5 שנים, אלא אם חודשו'],
+  },
+];
+---
+<figure class="ig" aria-labelledby="ltc-cap">
+  <figcaption id="ltc-cap"><span class="eyebrow">השוואה</span><strong>ארבעה כלים, ארבע תשובות שונות לאותה בעיה</strong></figcaption>
+  <div class="grid">
+    <div class="col labels" aria-hidden="true">
+      <span class="head">&nbsp;</span>
+      {rows.map((r) => <span class="lab">{r}</span>)}
+    </div>
+    {tools.map((t) => (
+      <div class:list={['col', { hl: t.hl }]}>
+        <span class="head">{t.name}</span>
+        {t.cells.map((c, i) => (
+          <span class="cell"><em>{rows[i]}</em>{c}</span>
+        ))}
+      </div>
+    ))}
+  </div>
+  <p class="ig-note">מקור: חוק הכשרות המשפטית והאפוטרופסות, חוק השליחות, חוק החולה הנוטה למות, כל זכות ומשרד המשפטים, 2026.</p>
+</figure>
+
+<style>
+  .grid { display: grid; grid-template-columns: 9rem repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: .5rem; }
+  .col { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: .5rem; }
+  .head { font-weight: 800; font-size: 1rem; color: var(--green-900); padding: .7rem .8rem; border-radius: var(--radius-sm); background: var(--paper); border: 1px solid var(--line); text-align: center; display: grid; place-items: center; }
+  .hl .head { background: var(--green-900); color: var(--gold); border-color: transparent; }
+  .lab { font-size: .82rem; font-weight: 700; color: var(--gold-deep); padding: .6rem .2rem; display: flex; align-items: center; letter-spacing: .02em; }
+  .cell { font-size: .9rem; line-height: 1.45; color: var(--ink-soft); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .6rem .7rem; }
+  .hl .cell { border-color: var(--gold); color: var(--green-900); font-weight: 600; }
+  .cell em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .labels .head { background: transparent; border: 0; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; grid-template-rows: none; gap: 1rem; }
+    .labels { display: none; }
+    .col { grid-row: auto; grid-template-rows: none; gap: .35rem; }
+    .head { text-align: start; place-items: center start; }
+    .cell em { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; display: block; font-style: normal; font-size: .75rem; font-weight: 700; color: var(--gold-deep); margin-bottom: .1rem; }
+  }
+</style>

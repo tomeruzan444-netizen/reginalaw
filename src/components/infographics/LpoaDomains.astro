@@ -1,0 +1,61 @@
+---
+import Icon from '../Icon.astro';
+
+const domains = [
+  {
+    icon: 'doc',
+    title: 'עניינים רכושיים',
+    examples: ['חשבונות בנק ותשלומים שוטפים', 'ניהול נכסים, דירה או עסק', 'מיצוי זכויות מול מוסדות'],
+    limit: 'מתנות, תרומות והלוואות עד 100,000 ש״ח רק בהסמכה מפורשת. מעל זה, אישור בית משפט.',
+  },
+  {
+    icon: 'user',
+    title: 'עניינים אישיים',
+    examples: ['מקום המגורים: בבית או במסגרת', 'מטפל, תעסוקה ופנאי', 'שמירה על אורח חיים ודת'],
+    limit: 'פעולות שרק האדם עצמו יכול לבצע, כמו הצבעה בבחירות או המרת דת, אינן עוברות לאיש.',
+  },
+  {
+    icon: 'heart',
+    title: 'עניינים רפואיים',
+    examples: ['הסכמה לטיפולים ולניתוחים', 'בחירת רופא ומעקב שוטף', 'אשפוז בבית חולים'],
+    limit: 'טיפול או אשפוז פסיכיאטרי מחייבים הסמכה מפורשת. החלטות סוף החיים נקבעות בחוק נפרד.',
+  },
+];
+---
+<figure class="ig" aria-labelledby="lpd-cap">
+  <figcaption id="lpd-cap"><span class="eyebrow">מה אפשר להעביר</span><strong>שלושה תחומים. בוחרים אחד, שניים או את כולם</strong></figcaption>
+  <div class="hub" aria-hidden="true"><span>הממנה קובע</span></div>
+  <ul class="domains">
+    {domains.map((d) => (
+      <li class="dom">
+        <span class="ic"><Icon name={d.icon} size={22} /></span>
+        <p class="t">{d.title}</p>
+        <ul class="ex">
+          {d.examples.map((e) => <li>{e}</li>)}
+        </ul>
+        <p class="lim"><span>הגבול</span>{d.limit}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="foot">לכל תחום אפשר למנות מיופה כוח אחר, ולקבוע מיופה כוח מחליף למקרה שהראשון לא יוכל לכהן.</p>
+  <p class="ig-note">מקור: חוק הכשרות המשפטית והאפוטרופסות, סעיף 32ו, וחומרי ההדרכה של האפוטרופוס הכללי, 2026.</p>
+</figure>
+
+<style>
+  .hub { display: flex; justify-content: center; margin-bottom: 1.1rem; }
+  .hub span { background: var(--green-900); color: var(--gold); font-weight: 800; padding: .45rem 1.2rem; border-radius: 999px; font-size: .95rem; position: relative; }
+  .domains { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; border-block-start: 3px solid var(--gold); padding-block-start: 1.2rem; }
+  .dom { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1.2rem 1.1rem; display: grid; align-content: start; gap: .6rem; }
+  .ic { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--cream); color: var(--green-700); display: grid; place-items: center; border: 1px solid var(--line); }
+  .t { margin: 0; font-weight: 800; font-size: 1.15rem; color: var(--green-900); }
+  .ex { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+  .ex li { font-size: .97rem; color: var(--ink-soft); padding-inline-start: 1rem; position: relative; line-height: 1.5; }
+  .ex li::before { content: ''; position: absolute; inset-inline-start: 0; top: .6em; width: .4rem; height: .4rem; border-radius: 50%; background: var(--gold); }
+  .lim { margin: .3rem 0 0; padding-block-start: .6rem; border-block-start: 1px dashed var(--line); font-size: .9rem; color: var(--green-700); font-weight: 600; line-height: 1.5; }
+  .lim span { display: block; font-size: .78rem; font-weight: 700; color: var(--gold-deep); letter-spacing: .04em; margin-bottom: .15rem; }
+  .foot { margin: 1.2rem 0 0; font-size: .98rem; color: var(--green-900); font-weight: 600; text-align: center; }
+  @media (max-width: 760px) {
+    .domains { grid-template-columns: 1fr; }
+    .foot { text-align: start; }
+  }
+</style>

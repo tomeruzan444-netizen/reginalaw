@@ -1,13 +1,13 @@
 ---
 import ScalesArt from './ScalesArt.astro';
-interface Props { eyebrow?: string; title: string; lead?: string; crumb: string }
-const { eyebrow, title, lead, crumb } = Astro.props;
+interface Props { eyebrow?: string; title: string; lead?: string; crumb: string; parents?: { href: string; label: string }[] }
+const { eyebrow, title, lead, crumb, parents = [] } = Astro.props;
 ---
 <section class="page-hero grain on-dark">
   <ScalesArt class="ph-scales" />
   <div class="container ph-inner">
     <nav aria-label="פירורי לחם" class="crumbs">
-      <a href="/">ראשי</a><span aria-hidden="true">/</span><span aria-current="page">{crumb}</span>
+      <a href="/">ראשי</a><span aria-hidden="true">/</span>{parents.map((p) => <><a href={p.href}>{p.label}</a><span aria-hidden="true">/</span></>)}<span aria-current="page">{crumb}</span>
     </nav>
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1 set:html={title} />
@@ -36,7 +36,7 @@ const { eyebrow, title, lead, crumb } = Astro.props;
     background: linear-gradient(90deg, transparent, rgba(195,160,92,.55) 30%, rgba(195,160,92,.55) 70%, transparent);
   }
   .ph-inner { position: relative; z-index: 1; max-width: 860px; margin-inline-start: max(1.25rem, calc((100% - var(--container)) / 2)); }
-  .crumbs { display: flex; gap: .6rem; font-size: .95rem; color: rgba(255,255,255,.6); margin-bottom: 1.6rem; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: .6rem; font-size: .95rem; color: rgba(255,255,255,.6); margin-bottom: 1.6rem; }
   .crumbs a { color: rgba(255,255,255,.75); text-decoration: none; }
   .crumbs a:hover { color: var(--gold); }
   h1 { font-size: clamp(2.3rem, 5vw, 4rem); margin-bottom: .45em; }

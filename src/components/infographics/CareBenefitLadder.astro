@@ -1,0 +1,62 @@
+---
+// Long-term care benefit levels (NII), 2026. Source: btl.gov.il level pages (amounts from 01.08.2026).
+const rungs = [
+  { level: 6, points: '9.5 עד 10.5', hours: 30, cash: 'עד 10 שעות בכסף' },
+  { level: 5, points: '8 עד 9', hours: 26, cash: 'עד 9 שעות בכסף' },
+  { level: 4, points: '6.5 עד 7.5', hours: 21, cash: 'עד 7 שעות בכסף' },
+  { level: 3, points: '5 עד 6', hours: 17, cash: 'עד 6 שעות בכסף' },
+  { level: 2, points: '3.5 עד 4.5', hours: 10, cash: 'עד 4 שעות בכסף' },
+  { level: 1, points: '2.5 עד 3', hours: 5.5, cash: 'או 1,708 ש״ח בחודש, הכול בכסף' },
+];
+const MAX = 30;
+---
+<figure class="ig" aria-labelledby="cbl-cap">
+  <figcaption id="cbl-cap"><span class="eyebrow">גמלת סיעוד 2026</span><strong>סולם הרמות: כמה נקודות תלות, כמה שעות טיפול בשבוע</strong></figcaption>
+  <ol class="ladder" aria-label="שש רמות גמלת הסיעוד, מהגבוהה לנמוכה">
+    {rungs.map((r) => (
+      <li class="rung">
+        <span class="lv"><small>רמה</small>{r.level}</span>
+        <span class="body">
+          <span class="pts">{r.points} נקודות</span>
+          <span class="track" aria-hidden="true"><span class="fill" style={`inline-size:${(r.hours / MAX) * 100}%`}></span></span>
+          <span class="cash">{r.cash}</span>
+        </span>
+        <span class="hrs"><b>{r.hours}</b> שעות</span>
+      </li>
+    ))}
+  </ol>
+  <div class="keys">
+    <p><span class="dot" aria-hidden="true"></span>השעות הן שעות טיפול שבועיות למי שלא מעסיק עובד זר. עם עובד זר השעות מעט נמוכות יותר (26 ברמה 6), אבל מרמה 3 אפשר לקבל את כל הגמלה בכסף.</p>
+    <p><span class="dot gold" aria-hidden="true"></span>כל שעה שמומרת בכסף שווה 248 ש״ח בחודש. עד 4 שעות ממירים בלי אישור, מעבר לכך נדרש אישור עובדת סוציאלית.</p>
+    <p><span class="dot sand" aria-hidden="true"></span>מי שזכאי למחצית בגלל מבחן ההכנסות מקבל חצי מכל אפשרות.</p>
+  </div>
+  <p class="ig-note">מקור: המוסד לביטוח לאומי, דפי רמות הזכאות לגמלת סיעוד, סכומים מ-1.8.2026.</p>
+</figure>
+
+<style>
+  .ladder { list-style: none; margin: 0; padding: 0 1.1rem; display: grid; gap: .55rem; position: relative; border-inline: 6px solid var(--green-700); border-radius: 4px; }
+  .rung { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) 5.6rem; align-items: center; gap: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .7rem .9rem; }
+  .lv { display: grid; place-items: center; inline-size: 3.6rem; block-size: 3.6rem; border-radius: 50%; background: var(--green-900); color: var(--gold); font-weight: 800; font-size: 1.45rem; line-height: 1; }
+  .lv small { font-size: .68rem; font-weight: 700; color: var(--gold-soft); letter-spacing: .03em; }
+  .body { display: grid; gap: .35rem; min-inline-size: 0; }
+  .pts { font-weight: 700; color: var(--green-900); font-size: .98rem; }
+  .track { display: block; block-size: 12px; border-radius: 6px; background: var(--cream); overflow: hidden; }
+  .fill { display: block; block-size: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--green-600), var(--green-900)); }
+  .rung:last-child .fill { background: linear-gradient(90deg, var(--gold), var(--gold-deep)); }
+  .cash { font-size: .86rem; color: var(--ink-soft); }
+  .hrs { text-align: end; color: var(--green-700); font-size: .9rem; font-weight: 600; }
+  .hrs b { display: block; font-size: 1.6rem; font-weight: 800; color: var(--green-900); line-height: 1.1; }
+  .keys { margin-top: 1.3rem; display: grid; gap: .55rem; }
+  .keys p { margin: 0; display: flex; gap: .6rem; align-items: baseline; font-size: .95rem; color: var(--green-900); }
+  .dot { flex: none; inline-size: .7rem; block-size: .7rem; border-radius: 50%; background: var(--green-700); }
+  .dot.gold { background: var(--gold); }
+  .dot.sand { background: var(--sand); }
+
+  @media (max-width: 600px) {
+    .ladder { padding: 0 .55rem; border-inline-width: 4px; }
+    .rung { grid-template-columns: 3.2rem minmax(0, 1fr); gap: .7rem; padding: .7rem; }
+    .lv { inline-size: 3rem; block-size: 3rem; font-size: 1.2rem; }
+    .hrs { grid-column: 2; text-align: start; display: flex; gap: .35rem; align-items: baseline; }
+    .hrs b { display: inline; font-size: 1.25rem; }
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import Icon from '../Icon.astro';
+
+const bodies = [
+  {
+    icon: 'shield',
+    name: 'הביטוח הלאומי',
+    hint: 'הגוף שקובע את אחוזי הנכות',
+    main: true,
+    items: [
+      ['נכות רפואית', 'בזמן כימותרפיה או הקרנות נקבעת לרוב נכות של 100%, בדרך כלל לתקופה זמנית'],
+      ['קצבת נכות כללית', 'כשהיכולת לעבוד נפגעה, מ-60% נכות רפואית (או 40% כשליקוי אחד לפחות 25%)'],
+      ['שירותים מיוחדים', 'קצבה בשיעור 50% לחצי שנה, על סמך מסמכים, למקבלי תרופה מהרשימה של משרד הבריאות'],
+      ['גמלת סיעוד', 'למי שעבר את גיל הפרישה וזקוק לעזרה בפעולות היום־יום'],
+      ['שיקום מקצועי', 'אחרי נכות צמיתה של 20% ומעלה, כשאי אפשר לחזור לעבודה הקודמת'],
+    ],
+  },
+  {
+    icon: 'doc',
+    name: 'רשות המסים',
+    hint: 'נשען על הקביעה הרפואית',
+    items: [
+      ['פטור ממס הכנסה', 'מ-90% נכות רפואית שנקבעה ל-185 יום לפחות'],
+      ['החזר רטרואקטיבי', 'עד שש שנות מס אחורה'],
+    ],
+  },
+  {
+    icon: 'handshake',
+    name: 'מקום העבודה',
+    hint: 'לפי חוק דמי מחלה',
+    items: [
+      ['דמי מחלה מהיום הראשון', 'בהיעדרות לטיפולים ולבדיקות בשל מחלה ממארת, עם אישור רפואי'],
+      ['בן או בת זוג', 'עד 60 ימי היעדרות בשנה על חשבון ימי המחלה של בן הזוג המלווה'],
+    ],
+  },
+  {
+    icon: 'heart',
+    name: 'קופת החולים',
+    hint: 'במסגרת סל הבריאות',
+    items: [
+      ['נסיעות לטיפולים', 'מימון הוצאות הנסיעה לכימותרפיה'],
+      ['בחירת בית חולים', 'מבין בתי החולים שיש להם הסדר עם הקופה'],
+    ],
+  },
+  {
+    icon: 'pen',
+    name: 'פוליסות וקרן הפנסיה',
+    hint: 'לפי מה שנחתם בפוליסה',
+    items: [
+      ['מחלות קשות', 'סכום חד־פעמי בגובה הכיסוי שנרכש'],
+      ['אובדן כושר עבודה', 'תשלום חודשי מחברת הביטוח כשלא ניתן לעבוד'],
+      ['פנסיית נכות', 'מקרן הפנסיה, בלי תלות בקצבה מהביטוח הלאומי'],
+    ],
+  },
+];
+---
+<figure class="ig" aria-labelledby="onco-map-cap">
+  <figcaption id="onco-map-cap">
+    <span class="eyebrow">מי נותן מה</span>
+    <strong>הזכויות של חולה סרטן, לפי הגוף שאחראי עליהן</strong>
+  </figcaption>
+
+  <div class="om-grid">
+    {bodies.map((b) => (
+      <section class:list={['om-card', { 'om-main': b.main }]}>
+        <header class="om-head">
+          <span class="om-ic"><Icon name={b.icon} size={20} /></span>
+          <span>
+            <span class="om-name">{b.name}</span>
+            <span class="om-hint">{b.hint}</span>
+          </span>
+        </header>
+        <ul class="om-list">
+          {b.items.map(([t, d]) => (
+            <li><span class="om-t">{t}</span><span class="om-d">{d}</span></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <p class="ig-note">הקביעה הרפואית של הביטוח הלאומי היא הבסיס לרוב הזכויות במפה, ולכן מתחילים ממנה. מקור: המוסד לביטוח לאומי וכל זכות, 2026. הזכויות בפוליסות תלויות בתנאי כל פוליסה.</p>
+</figure>
+
+<style>
+  .om-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .om-card { background: var(--paper, #fff); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1.1rem 1.2rem; }
+  .om-main { grid-row: span 2; background: var(--green-900); border-color: transparent; color: #fff; }
+  .om-head { display: flex; align-items: center; gap: .7rem; margin-block-end: .9rem; }
+  .om-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--cream); color: var(--green-700); }
+  .om-main .om-ic { background: var(--gold); color: var(--green-950); }
+  .om-name { display: block; font-weight: 800; font-size: 1.08rem; color: var(--green-900); line-height: 1.25; }
+  .om-main .om-name { color: #fff; }
+  .om-hint { display: block; font-size: .85rem; color: var(--ink-soft); }
+  .om-main .om-hint { color: var(--gold-soft); }
+  .om-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+  .om-list li { display: grid; gap: .1rem; padding-inline-start: .8rem; border-inline-start: 2px solid var(--gold); }
+  .om-t { font-weight: 700; color: var(--green-800, var(--green-900)); font-size: .97rem; }
+  .om-main .om-t { color: var(--gold); }
+  .om-d { font-size: .9rem; line-height: 1.5; color: var(--ink-soft); }
+  .om-main .om-d { color: rgba(255,255,255,.82); }
+  @media (max-width: 700px) {
+    .om-grid { grid-template-columns: 1fr; }
+    .om-main { grid-row: auto; }
+  }
+</style>
