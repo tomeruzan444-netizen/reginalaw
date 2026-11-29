@@ -14,10 +14,10 @@ export const site = {
 
 export const nav = [
   { href: '/', label: 'ראשי' },
-  { href: '/work-accidents/', label: 'תאונות עבודה' },
-  { href: '/disabled-child/', label: 'ילד נכה' },
-  { href: '/about/', label: 'אודות' },
-  { href: '/contact/', label: 'צור קשר' },
+  { href: '/תביעות-ביטוח-לאומי/עורך-דין-לענייני-תאונות-עבודה/', label: 'תאונות עבודה' },
+  { href: '/תביעות-ביטוח-לאומי/ילד-נכה/', label: 'ילד נכה' },
+  { href: '/אודות/', label: 'אודות' },
+  { href: '/צור-קשר/', label: 'צור קשר' },
 ];
 
 export const subjects = [

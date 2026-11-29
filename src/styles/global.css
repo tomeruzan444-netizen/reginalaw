@@ -118,7 +118,8 @@ section { position: relative; }
 
 /* ---------- Prose (article pages) ---------- */
 .prose { font-size: 1.15rem; }
-.prose h2 { margin-top: 2.4em; font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.prose h2 { margin-top: 2.4em; font-size: clamp(1.6rem, 2.6vw, 2.1rem); position: relative; padding-top: .7rem; }
+.prose h2::before { content: ""; position: absolute; top: 0; inset-inline-start: 0; width: 44px; height: 3px; border-radius: 3px; background: var(--gold); }
 .prose h3 { margin-top: 1.8em; }
 .prose p, .prose li { color: #2a3a35; }
 .prose li { margin-bottom: .45em; }

@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { nav, site } from '../data/site';
-const path = Astro.url.pathname;
+const path = decodeURI(Astro.url.pathname);
 ---
 <header class="site-header" id="top">
   <div class="container hdr">
