@@ -58,7 +58,6 @@ const faqSchema = {
 >
   <!-- HERO -->
   <section class="hero grain on-dark">
-    <div class="hero-glow" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="badge"><Icon name="scale" size={16} /> עו״ד רגינה דובינסקי · נזיקין וביטוח לאומי</p>
@@ -213,11 +212,6 @@ const faqSchema = {
       radial-gradient(55% 70% at 28% 40%, rgba(45,90,80,.9) 0%, transparent 70%),
       linear-gradient(180deg, var(--green-900) 0%, var(--green-950) 100%);
     padding: 8.5rem 0 2.5rem;
-  }
-  .hero-glow {
-    position: absolute; width: 760px; height: 760px; border-radius: 50%;
-    inset-inline-end: 50%; top: 10%; transform: translateX(-30%);
-    background: radial-gradient(circle, rgba(195,160,92,.18), transparent 65%);
   }
   .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 3rem; }
   .badge {
