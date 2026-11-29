@@ -1,0 +1,365 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import FAQ from '../components/FAQ.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+import lobby from '../assets/regina-lobby.jpg';
+import office from '../assets/regina-office.jpg';
+
+const facts = [
+  { icon: 'user', title: 'רגינה בעצמה', text: 'מכירה כל תיק לעומק' },
+  { icon: 'scale', title: 'ייצוג בוועדות', text: 'רפואיות ועררים' },
+  { icon: 'handshake', title: 'שכר טרחה', text: 'מותנה בהצלחה בנזיקין' },
+  { icon: 'shield', title: 'בדיקת פוליסות', text: 'פרטיות במקביל לביטוח הלאומי' },
+];
+
+const areas = [
+  { icon: 'wheel', title: 'נכות כללית', text: 'קצבה למי שהמחלה או הפציעה פגעו ביכולת להשתכר. כאן נקבע הרבה בוועדה הרפואית ובהכנה אליה.' },
+  { icon: 'heart', title: 'סיעוד ושירותים מיוחדים', text: 'גמלאות למי שזקוק לעזרה בפעולות היום־יום, בבית או בחוץ, וגם תביעות סיעוד מול חברות ביטוח.' },
+  { icon: 'shield', title: 'ביטוח בריאות ותאונות אישיות', text: 'פוליסות פרטיות ששילמתם עליהן שנים: אובדן כושר עבודה, מחלות קשות ותאונות אישיות.' },
+  { icon: 'pen', title: 'ייפוי כוח מתמשך', text: 'מסמך שקובע היום מי יחליט בשבילכם אם יום אחד לא תוכלו, בלי לחכות למינוי אפוטרופוס.' },
+];
+
+const steps = [
+  { n: '01', title: 'שיחה ועיון בחומר', text: 'מספרים מה קרה ושולחים את המסמכים הרפואיים. רגינה בודקת מה מגיע לכם ומול מי.' },
+  { n: '02', title: 'בניית התיק', text: 'משלימים תיעוד חסר, מזמינים חוות דעת כשצריך, ומנסחים את התביעה כך שתעמוד בוועדה.' },
+  { n: '03', title: 'הגשה וליווי לוועדה', text: 'מגישים לביטוח הלאומי או לחברת הביטוח, ומתכוננים יחד לוועדה הרפואית. רגינה מגיעה איתכם.' },
+  { n: '04', title: 'ערר או בית דין', text: 'אם ההחלטה נמוכה מדי או שהתביעה נדחתה, מגישים ערר בזמן ובמידת הצורך פונים לבית הדין לעבודה.' },
+];
+
+const values = [
+  { icon: 'clock', title: 'מהירות', text: 'מועדים מול הביטוח הלאומי קצרים. התיק זז מהיום הראשון.' },
+  { icon: 'user', title: 'יחס אישי', text: 'יש לכם טלפון ישיר לעורכת הדין שמטפלת בתיק.' },
+  { icon: 'scale', title: 'הוגנות', text: 'מקבלים הערכה כנה, גם כשהתשובה היא שאין תביעה.' },
+  { icon: 'handshake', title: 'אינטרס משותף', text: 'בתביעות נזיקין שכר הטרחה תלוי בתוצאה שלכם.' },
+  { icon: 'doc', title: 'מול הבירוקרטיה', text: 'הטפסים, המכתבים והמעקב עוברים אלינו.' },
+  { icon: 'bulb', title: 'חשיבה רחבה', text: 'בודקים כל מקור פיצוי אפשרי, ציבורי ופרטי.' },
+];
+
+const faq = [
+  { q: 'אפשר לצרף עורכת דין אחרי שכבר הגשתי תביעה לבד?', a: 'כן, בכל שלב. הרבה לקוחות מגיעים אחרי דחייה או אחרי קביעת אחוזי נכות נמוכים. רגינה בודקת למה התביעה נדחתה, משלימה את החומר החסר ומייצגת אתכם בהמשך הדרך.' },
+  { q: 'כמה עולה הייצוג?', a: 'בתביעות מול הביטוח הלאומי שכר הטרחה מוגבל בחוק ונגזר מהסכום שמתקבל בפועל. בתביעות נזיקין העבודה היא על בסיס הצלחה. את התנאים המדויקים מקבלים בכתב לפני שמתחילים.' },
+  { q: 'מה כדאי להכין לשיחה הראשונה?', a: 'כל מסמך רפואי שיש בידכם, מכתבים והחלטות מהביטוח הלאומי, ופרטי הפוליסות הפרטיות שלכם, כולל ביטוחים דרך מקום העבודה. גם אם משהו חסר, אפשר להתחיל ולהשלים בהמשך.' },
+  { q: 'איפה המשרד נמצא?', a: `ברחוב ${site.address}. המשרד מייצג לקוחות מכל הארץ בוועדות הביטוח הלאומי.` },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="רגינה דובינסקי | עורכת דין נזיקין וביטוח לאומי"
+  description="עו״ד רגינה דובינסקי מנס ציונה: ייצוג בתביעות תאונות עבודה, גמלת ילד נכה, נכות כללית וסיעוד מול הביטוח הלאומי וחברות הביטוח. ליווי אישי עד הוועדה."
+  schema={[faqSchema]}
+>
+  <!-- HERO -->
+  <section class="hero grain on-dark">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="badge"><Icon name="scale" size={16} /> עו״ד רגינה דובינסקי · נזיקין וביטוח לאומי</p>
+        <h1>כשהגוף נפגע,<br /><em>הזכויות לא מחכות</em></h1>
+        <p class="lead">ייצוג בתביעות תאונות עבודה, גמלת ילד נכה, נכות כללית וסיעוד. רגינה מטפלת בכל תיק בעצמה, מהטופס הראשון ועד ההחלטה של הוועדה הרפואית.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="/contact/"><span>לתיאום שיחת ייעוץ</span><span class="btn-ic"><Icon name="arrow" size={18} /></span></a>
+          <a class="btn btn-ghost" href={`tel:${site.phoneIntl}`}><span dir="ltr">{site.phone}</span><span class="btn-ic"><Icon name="phone" size={17} /></span></a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="arch-ring" aria-hidden="true"></div>
+        <div class="arch">
+          <Image src={lobby} alt="עורכת הדין רגינה דובינסקי בחליפה בהירה, ידיים שלובות" widths={[420, 640, 900]} sizes="(max-width: 900px) 80vw, 440px" loading="eager" fetchpriority="high" />
+        </div>
+        <div class="float-card">
+          <span class="fc-ic"><Icon name="handshake" size={22} /></span>
+          <div>
+            <strong>שכר טרחה מותנה בהצלחה</strong>
+            <span>בתביעות נזיקין</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <ul class="facts">
+        {facts.map((f) => (
+          <li>
+            <span class="f-ic"><Icon name={f.icon} size={24} /></span>
+            <span><strong>{f.title}</strong><small>{f.text}</small></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section class="section" id="areas">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">תחומי עיסוק</p>
+        <h2>במה המשרד מטפל</h2>
+        <p class="lead">רוב התיקים מתחילים באירוע אחד, תאונה בעבודה או אבחנה של ילד, ומתפצלים לכמה מסלולי פיצוי. בודקים את כולם.</p>
+      </div>
+
+      <div class="featured">
+        <a class="feat reveal" href="/work-accidents/">
+          <span class="feat-ic"><Icon name="helmet" size={30} /></span>
+          <h3>תאונות עבודה</h3>
+          <p>דמי פגיעה, קביעת נכות מעבודה, ועדות רפואיות ועררים. גם לעצמאים, וגם כשהתאונה קרתה בדרך לעבודה.</p>
+          <span class="feat-more">לעמוד תאונות עבודה <Icon name="arrow" size={18} /></span>
+        </a>
+        <a class="feat feat-alt reveal" href="/disabled-child/">
+          <span class="feat-ic"><Icon name="child" size={30} /></span>
+          <h3>גמלת ילד נכה</h3>
+          <p>ליווי הורים בתביעה לביטוח הלאומי: מה מזכה, איך מתכוננים לוועדה ומה עושים כשהגמלה נמוכה ממה שמגיע.</p>
+          <span class="feat-more">לעמוד ילד נכה <Icon name="arrow" size={18} /></span>
+        </a>
+      </div>
+
+      <ul class="areas">
+        {areas.map((a) => (
+          <li class="area reveal">
+            <span class="area-ic"><Icon name={a.icon} size={24} /></span>
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT TEASER -->
+  <section class="section bg-cream about-t">
+    <div class="container at-grid">
+      <div class="at-photo reveal">
+        <Image src={office} alt="רגינה דובינסקי יושבת במשרד" widths={[480, 760, 1100]} sizes="(max-width: 900px) 90vw, 520px" />
+        <div class="at-tag"><strong>משרד בוטיק</strong><span>{site.city}</span></div>
+      </div>
+      <div class="at-copy reveal">
+        <p class="eyebrow">על המשרד</p>
+        <h2>תיק אחד, עורכת דין אחת, מההתחלה עד הסוף</h2>
+        <p>במשרד של רגינה דובינסקי לא מעבירים אתכם בין מתמחים ומזכירות. רגינה פוגשת אתכם, קוראת את התיק הרפואי בעצמה ובונה איתכם את דרך הפעולה, ומעדכנת אותה כשמשהו משתנה בדרך.</p>
+        <p>מאחוריה עומדים יועצים רפואיים ומקצועיים שהמשרד עובד איתם, כך שחוות דעת או בדיקה נוספת לא מעכבות את התיק.</p>
+        <blockquote>״הוועדה רואה אתכם חצי שעה. התפקיד שלי הוא שבחצי השעה הזאת יהיה מולה כל מה שצריך.״</blockquote>
+        <a class="btn btn-green" href="/about/"><span>להכיר את רגינה</span><span class="btn-ic"><Icon name="arrow" size={18} /></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS (infographic) -->
+  <section class="section bg-dark grain on-dark process">
+    <div class="container">
+      <div class="section-head center reveal">
+        <p class="eyebrow">הדרך לתביעה</p>
+        <h2>איך נראה תיק אצלנו</h2>
+        <p class="lead">ארבעה שלבים, ובכל אחד מהם יודעים מה קורה עכשיו ומה הצעד הבא.</p>
+      </div>
+      <ol class="timeline" aria-label="שלבי הטיפול בתיק">
+        {steps.map((s) => (
+          <li class="reveal">
+            <span class="t-dot" aria-hidden="true"></span>
+            <span class="t-n">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="section">
+    <div class="container v-grid">
+      <div class="section-head reveal">
+        <p class="eyebrow">למה לבחור בנו</p>
+        <h2>מה תקבלו מהמשרד</h2>
+        <p class="lead">מי שנפגע לא צריך עוד מאבק. את החלק המשפטי והבירוקרטי אנחנו לוקחים.</p>
+      </div>
+      <ul class="values">
+        {values.map((v) => (
+          <li class="reveal">
+            <span class="v-ic"><Icon name={v.icon} size={22} /></span>
+            <div><h3>{v.title}</h3><p>{v.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ + CONTACT -->
+  <section class="section bg-cream">
+    <div class="container fc-grid">
+      <div class="reveal"><FAQ items={faq} /></div>
+      <div class="contact-card reveal" id="contact">
+        <p class="eyebrow">ייעוץ ראשוני</p>
+        <h2>השאירו פרטים</h2>
+        <p>רגינה חוזרת לכל פנייה בעצמה.</p>
+        <ContactForm compact />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(55% 70% at 28% 40%, rgba(45,90,80,.9) 0%, transparent 70%),
+      linear-gradient(180deg, var(--green-900) 0%, var(--green-950) 100%);
+    padding: 8.5rem 0 2.5rem;
+  }
+  .hero-glow {
+    position: absolute; width: 760px; height: 760px; border-radius: 50%;
+    inset-inline-end: 50%; top: 10%; transform: translateX(-30%);
+    background: radial-gradient(circle, rgba(195,160,92,.18), transparent 65%);
+  }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 3rem; }
+  .badge {
+    display: inline-flex; align-items: center; gap: .55rem;
+    padding: .45rem 1rem; border-radius: 999px;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(195,160,92,.4);
+    font-size: .95rem; font-weight: 600; color: rgba(255,255,255,.9); margin-bottom: 1.6rem;
+  }
+  .badge :global(svg) { color: var(--gold); }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero .lead { max-width: 560px; margin-bottom: 2.2rem; }
+  .hero-actions { display: flex; gap: .9rem; flex-wrap: wrap; }
+
+  .hero-visual { position: relative; justify-self: center; width: min(100%, 440px); }
+  .arch {
+    position: relative; z-index: 1; aspect-ratio: 4 / 5; overflow: hidden;
+    border-radius: 999px 999px 26px 26px;
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,.7);
+  }
+  .arch :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 52% 20%; transform: scale(1.35); transform-origin: 52% 30%; }
+  .arch-ring {
+    position: absolute; inset: -18px 18px 18px -18px;
+    border: 1.5px solid var(--gold); border-radius: 999px 999px 26px 26px; opacity: .55;
+  }
+  .float-card {
+    position: absolute; z-index: 2; inset-inline-end: -48px; bottom: 14%;
+    display: flex; align-items: center; gap: .85rem;
+    padding: .95rem 1.2rem; border-radius: 18px;
+    background: rgba(14,55,51,.72); border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 40px -20px rgba(0,0,0,.6);
+  }
+  .float-card strong { display: block; font-size: 1.02rem; }
+  .float-card span:not(.fc-ic) { font-size: .9rem; color: rgba(255,255,255,.7); }
+  .fc-ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--gold); color: var(--green-950); flex: none; }
+
+  .facts {
+    position: relative; z-index: 1; list-style: none; margin: 4rem 0 0; padding: 1.8rem 0 0;
+    border-top: 1px solid var(--line-dark);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .facts li { display: flex; align-items: center; gap: .9rem; }
+  .f-ic { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(195,160,92,.45); color: var(--gold); flex: none; }
+  .facts strong { display: block; font-size: 1.12rem; }
+  .facts small { font-size: .95rem; color: rgba(255,255,255,.65); }
+
+  /* AREAS */
+  .featured { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .feat {
+    position: relative; overflow: hidden; display: block; text-decoration: none;
+    padding: 2.4rem; border-radius: var(--radius);
+    background: var(--green-900); color: #fff; min-height: 300px;
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .feat::after {
+    content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%;
+    border: 1.5px solid rgba(195,160,92,.3); inset-inline-start: -90px; bottom: -150px; transition: transform .6s ease;
+  }
+  .feat:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .feat:hover::after { transform: scale(1.25); }
+  .feat-alt { background: linear-gradient(135deg, var(--green-700), var(--green-600)); }
+  .feat-ic { width: 62px; height: 62px; border-radius: 18px; display: grid; place-items: center; background: var(--gold); color: var(--green-950); margin-bottom: 1.5rem; }
+  .feat h3 { font-size: 1.9rem; }
+  .feat p { color: rgba(255,255,255,.8); max-width: 440px; }
+  .feat-more { display: inline-flex; align-items: center; gap: .5rem; color: var(--gold); font-weight: 700; }
+  .areas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .area { padding: 1.8rem; border-radius: var(--radius); background: var(--cream); border: 1px solid var(--line); }
+  .area-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: #fff; color: var(--gold-deep); margin-bottom: 1.1rem; border: 1px solid var(--line); }
+  .area h3 { font-size: 1.22rem; color: var(--green-900); }
+  .area p { font-size: 1.02rem; color: var(--ink-soft); margin: 0; }
+
+  /* ABOUT TEASER */
+  .at-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 4.5rem; align-items: center; }
+  .at-photo { position: relative; }
+  .at-photo :global(img) { border-radius: var(--radius); width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 25%; }
+  .at-photo::before { content: ''; position: absolute; inset: 24px -24px -24px 24px; border: 1.5px solid var(--gold); border-radius: var(--radius); z-index: -0; opacity: .6; }
+  .at-photo :global(img) { position: relative; z-index: 1; }
+  .at-tag { position: absolute; z-index: 2; bottom: 24px; inset-inline-start: 24px; background: var(--green-900); color: #fff; padding: .9rem 1.3rem; border-radius: 16px; }
+  .at-tag strong { display: block; color: var(--gold); }
+  .at-tag span { font-size: .95rem; color: rgba(255,255,255,.8); }
+  .at-copy p { color: var(--ink-soft); }
+  blockquote {
+    margin: 1.8rem 0 2rem; padding: 0 1.5rem 0 0; padding-inline: 1.5rem 0;
+    border-inline-start: 3px solid var(--gold);
+    font-size: 1.35rem; line-height: 1.55; font-weight: 600; color: var(--green-900);
+  }
+
+  /* PROCESS */
+  .process { overflow: hidden; }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative; z-index: 1; }
+  .timeline::before {
+    content: ''; position: absolute; top: 11px; inset-inline: 12px; height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--gold) 12%, var(--gold) 88%, transparent);
+    opacity: .6;
+  }
+  .timeline li { position: relative; padding-top: 3rem; }
+  .t-dot { position: absolute; top: 0; inset-inline-start: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--green-900); border: 2px solid var(--gold); box-shadow: 0 0 0 6px rgba(195,160,92,.12); }
+  .t-n { display: block; font-size: 3rem; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px var(--gold); margin-bottom: .8rem; }
+  .timeline h3 { font-size: 1.3rem; }
+  .timeline p { color: rgba(255,255,255,.72); font-size: 1.04rem; margin: 0; }
+
+  /* VALUES */
+  .v-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4rem; align-items: start; }
+  .v-grid .section-head { position: sticky; top: 7rem; margin: 0; }
+  .values { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .values li { display: flex; gap: 1rem; padding: 1.5rem; border-radius: var(--radius-sm); border: 1px solid var(--line); background: #fff; transition: border-color .3s, transform .3s; }
+  .values li:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .v-ic { width: 46px; height: 46px; border-radius: 50%; background: var(--green-900); color: var(--gold); display: grid; place-items: center; flex: none; }
+  .values h3 { font-size: 1.18rem; margin-bottom: .25rem; color: var(--green-900); }
+  .values p { margin: 0; color: var(--ink-soft); font-size: 1.02rem; }
+
+  /* FAQ + CONTACT */
+  .fc-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 4rem; align-items: start; }
+  .contact-card { background: #fff; padding: 2.4rem; border-radius: var(--radius); box-shadow: var(--shadow); border-top: 4px solid var(--gold); }
+  .contact-card h2 { font-size: 2rem; margin-bottom: .3rem; }
+  .contact-card > p:not(.eyebrow) { color: var(--ink-soft); }
+
+  @media (max-width: 1020px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero .lead { margin-inline: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { order: -1; width: min(78%, 340px); margin-top: 1rem; }
+    .float-card { inset-inline-end: -24px; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .areas { grid-template-columns: 1fr 1fr; }
+    .at-grid, .v-grid, .fc-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .v-grid .section-head { position: static; }
+    .timeline { grid-template-columns: 1fr 1fr; row-gap: 3rem; }
+    .timeline::before { display: none; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-top: 6.2rem; }
+    .hero-visual { width: min(58%, 230px); margin-bottom: 2.2rem; }
+    .arch-ring { inset: -10px 10px 10px -10px; }
+    .float-card { inset-inline: auto; left: 50%; transform: translateX(-50%); bottom: -26px; white-space: nowrap; padding: .6rem .9rem; }
+    .fc-ic { width: 36px; height: 36px; }
+    .badge { font-size: .85rem; margin-bottom: 1.1rem; }
+    .hero h1 { font-size: 2.35rem; }
+    .facts { grid-template-columns: 1fr; gap: 1rem; margin-top: 3rem; }
+    .featured, .areas, .values, .timeline { grid-template-columns: 1fr; }
+    .feat { padding: 2rem; min-height: 0; }
+    .contact-card { padding: 1.6rem; }
+    .at-photo::before { inset: 14px -10px -14px 10px; }
+  }
+</style>

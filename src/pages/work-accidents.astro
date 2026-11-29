@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FAQ from '../components/FAQ.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const faq = [
+  { q: 'עד מתי אפשר להגיש תביעה לדמי פגיעה?', a: 'התביעה לדמי פגיעה מוגבלת ל-12 חודשים מיום הפגיעה. כדאי להגיש מוקדם הרבה יותר, כשהתיעוד הרפואי עוד טרי והעדים זוכרים מה קרה.' },
+  { q: 'נפגעתי בדרך לעבודה. זה נחשב תאונת עבודה?', a: 'בדרך כלל כן, כשמדובר בדרך הרגילה בין הבית לעבודה. סטייה מהותית מהמסלול, למשל לסידור פרטי, עלולה לפגוע בהכרה, ולכן חשוב לתאר בתביעה בדיוק איפה ואיך זה קרה.' },
+  { q: 'אני עצמאי. גם לי מגיעים דמי פגיעה?', a: 'כן, בתנאי שהייתם רשומים בביטוח הלאומי כעצמאים ושילמתם את דמי הביטוח בזמן. מי שיש לו חוב בדמי ביטוח ביום התאונה עלול להיתקל בקושי, ושווה לבדוק את זה לפני ההגשה.' },
+  { q: 'המעסיק לא מוכן לחתום על הטופס. מה עושים?', a: 'מגישים את התביעה בכל זאת ומציינים שהמעסיק סירב. הביטוח הלאומי בודק את התביעה גם בלי החתימה, ורגינה יכולה לצרף הצהרות ומסמכים שמחזקים את הגרסה שלכם.' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+const tiers = [
+  { range: 'מתחת ל-5%', title: 'אין גמלה', text: 'הפגיעה הוכרה, אבל דרגת הנכות לא מזכה בתשלום', cls: 't0' },
+  { range: '5% עד 19%', title: 'מענק חד־פעמי', text: 'סכום אחד שמחושב לפי דרגת הנכות וההכנסה', cls: 't1' },
+  { range: '20% ומעלה', title: 'קצבה חודשית', text: 'תשלום קבוע כל חודש, בתנאים מסוימים אפשר להוון חלק ממנה', cls: 't2' },
+  { range: '75% ומעלה', title: 'מענק מיוחד', text: 'סכום נוסף לנכים קשים, וגם מ-65% כשיש קשיי ניידות', cls: 't3' },
+];
+---
+<Base
+  title="תאונות עבודה: מה מגיע לכם מהביטוח הלאומי | רגינה דובינסקי"
+  description="נפגעתם בעבודה? עו״ד רגינה דובינסקי מסבירה מה עושים בימים הראשונים, איך מחושבים דמי פגיעה ונכות מעבודה, ומלווה אתכם עד הוועדה הרפואית."
+  schema={[faqSchema]}
+>
+  <PageHero
+    crumb="תאונות עבודה"
+    eyebrow="תאונות עבודה ופגיעה בעבודה"
+    title="נפגעתם בעבודה?<br /><em>זה מה שמגיע לכם</em>"
+    lead="דמי פגיעה בחודשים הראשונים, נכות מעבודה אם הנזק נשאר, ולעיתים גם פוליסה פרטית שאיש לא זכר. ליווי של עורכת דין בכל שלב, מהדיווח הראשון ועד הוועדה."
+  />
+
+  <section class="section">
+    <div class="container art-grid">
+      <article class="prose">
+        <div class="answer-box">
+          <p><strong>בקצרה:</strong> עובד שנפגע תוך כדי העבודה ובגללה, או בדרך אליה, זכאי לדמי פגיעה מהביטוח הלאומי עד 91 ימים, בגובה 75% מההכנסה שלו. אם נשארה נכות, ועדה רפואית קובעת את אחוזיה, ומ-5% ומעלה משולם מענק או קצבה. את התביעה מגישים תוך 12 חודשים.</p>
+        </div>
+
+        <p>רוב האנשים שמתקשרים למשרד אחרי תאונה בעבודה שואלים קודם כול אם בכלל מגיע להם משהו. התשובה תלויה פחות בחומרת הפציעה ויותר בשאלה אם התאונה מתועדת נכון. מי שדיווח בזמן, קיבל את הטופס הרפואי הנכון ושמר מסמכים, יגיע לוועדה במצב טוב בהרבה.</p>
+
+        <h2>מה נחשב פגיעה בעבודה</h2>
+        <p>החוק מכיר בשלושה מצבים עיקריים. תאונה שקרתה תוך כדי העבודה ובגללה, גם מחוץ למקום העבודה כשיצאתם לשליחות מטעם המעסיק. תאונה בדרך הרגילה מהבית לעבודה וחזרה. ומחלת מקצוע, כלומר מחלה שמופיעה ברשימה שבתקנות ונגרמה בגלל העבודה.</p>
+        <p>יש גם מקרים פחות מובנים מאליהם: פגיעה שנגרמה מתנועות חוזרות לאורך זמן, ולא מאירוע אחד, יכולה להיות מוכרת. אלה תיקים שבהם הניסוח של התביעה והחוות דעת הרפואית מכריעים.</p>
+
+        <h2>הימים הראשונים אחרי התאונה</h2>
+        <ol>
+          <li>מקבלים טיפול רפואי ומבקשים מהרופא <strong>תעודה רפואית ראשונה לנפגע בעבודה</strong>, עם האבחנה ותקופת אי הכושר. מי שפונה למיון מבקש גם את דוח המיון.</li>
+          <li>שכירים ממלאים את טופס 250, התביעה לדמי פגיעה, ומבקשים מהמעסיק לחתום על החלק שלו. עצמאים מוציאים מראש את טופס 283 לקופת החולים, כדי לקבל טיפול על חשבון הביטוח הלאומי.</li>
+          <li>אם התאונה הייתה גם תאונת דרכים, מצרפים אישור משטרה ופרטי ביטוח, בלי קשר לשאלה מי אשם.</li>
+          <li>שומרים כל קבלה: תרופות, נסיעות לטיפולים, פיזיותרפיה. הם ישמשו בהמשך.</li>
+        </ol>
+        <div class="callout"><p>טעות נפוצה: לחכות שהכאב יעבור ורק אז לדווח. דיווח מאוחר מעורר אצל הביטוח הלאומי שאלה אם הפגיעה באמת קרתה בעבודה.</p></div>
+
+        <h2>דמי פגיעה: התשלום בחודשים הראשונים</h2>
+        <p>בתקופה שבה הרופא קבע שאינכם מסוגלים לעבוד, הביטוח הלאומי משלם דמי פגיעה לכל היותר ל-91 ימים. הסכום היומי הוא 75% מההכנסה שלכם בשלושת החודשים המלאים שלפני הפגיעה, עד תקרה שמתעדכנת כל שנה. מהתשלום מנוכים מס הכנסה ודמי ביטוח.</p>
+        <p>עצמאי שהוא גם שכיר מקבל דמי פגיעה לפי ההכנסה משני המקורות, בתנאי שדמי הביטוח כעצמאי שולמו במועד.</p>
+
+        <h2>כשנשארת נכות מתאונת העבודה</h2>
+        <p>אם בתום התקופה עדיין יש פגיעה, מגישים תביעה לקביעת דרגת נכות מעבודה. ועדה רפואית של הביטוח הלאומי בודקת אתכם וקובעת אחוזים, לפעמים נכות זמנית ולפעמים צמיתה. האחוז שנקבע הוא מה שמכריע אם תקבלו מענק או קצבה, ולכן ההכנה לוועדה שווה את המאמץ.</p>
+      </article>
+
+      <aside class="side">
+        <div class="side-card">
+          <p class="side-title">ייעוץ על תאונת עבודה</p>
+          <p>ספרו מה קרה. רגינה תבדוק אם יש תביעה ומה הצעד הראשון.</p>
+          <a class="btn btn-gold" href={`tel:${site.phoneIntl}`}><span dir="ltr">{site.phone}</span><span class="btn-ic"><Icon name="phone" size={17} /></span></a>
+          <a class="side-link" href="/contact/">או השאירו פרטים <Icon name="arrow" size={16} /></a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- INFOGRAPHIC: disability tiers -->
+    <div class="container">
+      <figure class="tiers reveal" aria-labelledby="tiers-cap">
+        <figcaption id="tiers-cap">
+          <span class="eyebrow">מה אחוזי הנכות שווים</span>
+          <strong>ממה תלוי התשלום אחרי הוועדה</strong>
+        </figcaption>
+        <div class="scale-bar" aria-hidden="true">
+          <span class="sb t0"></span><span class="sb t1"></span><span class="sb t2"></span><span class="sb t3"></span>
+        </div>
+        <ol class="tier-list">
+          {tiers.map((t) => (
+            <li class={t.cls}>
+              <span class="t-range">{t.range}</span>
+              <span class="t-title">{t.title}</span>
+              <span class="t-text">{t.text}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="tiers-note">נכות זמנית מ-9% מזכה בקצבה זמנית לתקופה שנקבעה. מקור: חוק הביטוח הלאומי ואתר המוסד לביטוח לאומי. הסכומים עצמם מתעדכנים מדי שנה.</p>
+      </figure>
+    </div>
+
+    <div class="container art-grid">
+      <article class="prose">
+        <h2>פוליסות פרטיות שכדאי לבדוק במקביל</h2>
+        <p>הביטוח הלאומי הוא רק כתובת אחת. להרבה עובדים יש ביטוח אובדן כושר עבודה דרך קרן הפנסיה, פוליסת תאונות אישיות, או ביטוח שהמעסיק רכש לעובדים. כל אחת מהן היא תביעה נפרדת, והפיצוי מאחת לא מבטל את האחרת.</p>
+        <p>מה שכן מקשר ביניהן הוא ההחלטה הרפואית. קביעה של ועדת הביטוח הלאומי משפיעה על הדרך שבה חברות הביטוח יסתכלו על התיק, ולכן כדאי לבנות את כל התביעות כאסטרטגיה אחת שמתחילה בוועדה.</p>
+
+        <h2>אם ההחלטה לא מקובלת עליכם</h2>
+        <p>דחייה של התביעה או אחוזי נכות נמוכים הם לא סוף הדרך. על החלטת ועדה רפואית אפשר להגיש ערר לוועדה לעררים, ועל דחייה של ההכרה בתאונה אפשר לפנות לבית הדין האזורי לעבודה. המועד להגשה כתוב במכתב ההחלטה והוא קצר, ולכן כדאי לפנות לייעוץ ברגע שהמכתב מגיע.</p>
+        <p>רגינה ליוותה לקוחות רבים שהגיעו אחרי שהגישו לבד ונדחו. בדרך כלל הבעיה הייתה חומר רפואי חסר או תיאור לא מדויק של התאונה, ושני אלה ניתנים לתיקון. אפשר לקרוא עוד <a href="/about/">על הדרך שבה רגינה עובדת</a> עם כל לקוח.</p>
+
+        <h2>איך עורכת דין לתאונות עבודה עוזרת בפועל</h2>
+        <ul>
+          <li>בדיקה ראשונה של המסמכים ושל כל מקורות הפיצוי, ציבוריים ופרטיים.</li>
+          <li>ניסוח התביעה והשלמת תיעוד רפואי, כולל חוות דעת כשצריך.</li>
+          <li>הכנה לוועדה הרפואית והגעה איתכם אליה.</li>
+          <li>ערר וייצוג בבית הדין לעבודה כשההחלטה לא משקפת את הנזק.</li>
+        </ul>
+        <p>כשהפגיעה בעבודה מלווה גם במחלה שמגבילה אתכם לאורך זמן, שווה לבדוק גם זכאות לנכות כללית וסיעוד, שמופיעים ב<a href="/#areas">תחומי העיסוק של המשרד</a>. ואם נוח לכם יותר לכתוב, <a href="/contact/">טופס הפנייה</a> מגיע ישירות לרגינה.</p>
+      </article>
+    </div>
+
+    <div class="narrow faq-wrap reveal">
+      <FAQ items={faq} title="שאלות על תאונות עבודה" />
+    </div>
+  </section>
+
+  <CtaBand title="תאונה בעבודה? כדאי לדבר לפני שממלאים טפסים" />
+</Base>
+
+<style>
+  .art-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 4rem; align-items: start; }
+  .art-grid + .art-grid, .container + .art-grid { margin-top: 0; }
+  .side { position: sticky; top: 7rem; }
+  .side-card { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; display: grid; gap: 1rem; }
+  .side-title { font-weight: 800; font-size: 1.25rem; color: var(--green-900); margin: 0; }
+  .side-card p { margin: 0; color: var(--ink-soft); }
+  .side-card .btn { justify-content: space-between; }
+  .side-link { display: inline-flex; align-items: center; gap: .4rem; color: var(--green-700); font-weight: 700; text-decoration: none; }
+
+  .tiers { margin: 4rem 0; padding: 2.6rem; border-radius: var(--radius); background: var(--green-900); color: #fff; }
+  .tiers figcaption { margin-bottom: 1.8rem; }
+  .tiers figcaption .eyebrow { color: var(--gold); margin-bottom: .4rem; }
+  .tiers figcaption strong { display: block; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  .scale-bar { display: grid; grid-template-columns: 5fr 15fr 55fr 25fr; height: 14px; border-radius: 999px; overflow: hidden; margin-bottom: 1.6rem; }
+  .sb.t0 { background: rgba(255,255,255,.18); }
+  .sb.t1 { background: var(--sand); }
+  .sb.t2 { background: var(--gold); }
+  .sb.t3 { background: var(--gold-soft); }
+  .tier-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .tier-list li { padding: 1.3rem; border-radius: 16px; background: rgba(255,255,255,.06); border-top: 4px solid; display: grid; gap: .3rem; align-content: start; }
+  .tier-list .t0 { border-color: rgba(255,255,255,.3); }
+  .tier-list .t1 { border-color: var(--sand); }
+  .tier-list .t2 { border-color: var(--gold); }
+  .tier-list .t3 { border-color: var(--gold-soft); }
+  .t-range { font-size: 1.6rem; font-weight: 800; color: var(--gold); line-height: 1.1; }
+  .t0 .t-range { color: rgba(255,255,255,.75); }
+  .t-title { font-weight: 700; font-size: 1.15rem; }
+  .t-text { font-size: .98rem; color: rgba(255,255,255,.72); line-height: 1.5; }
+  .tiers-note { margin: 1.4rem 0 0; font-size: .92rem; color: rgba(255,255,255,.6); }
+  .faq-wrap { margin-top: 4rem; }
+
+  @media (max-width: 1020px) {
+    .art-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .side { position: static; order: 2; }
+    .tier-list { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .tiers { padding: 1.6rem; } .tier-list { grid-template-columns: 1fr; } }
+</style>

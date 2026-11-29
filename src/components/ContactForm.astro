@@ -1,0 +1,91 @@
+---
+import Icon from './Icon.astro';
+import { site, subjects } from '../data/site';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 7);
+---
+<form class:list={['cform', { compact }]} data-wa={site.whatsapp} novalidate>
+  <div class="row">
+    <label>
+      <span>שם מלא</span>
+      <input name="name" type="text" autocomplete="name" required />
+    </label>
+    <label>
+      <span>טלפון</span>
+      <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required dir="ltr" />
+    </label>
+  </div>
+  <label>
+    <span>נושא הפנייה</span>
+    <select name="subject">
+      {subjects.map((s) => <option>{s}</option>)}
+    </select>
+  </label>
+  {!compact && (
+    <label>
+      <span>כמה מילים על המקרה (לא חובה)</span>
+      <textarea name="message" rows="4"></textarea>
+    </label>
+  )}
+  <label class="consent">
+    <input type="checkbox" name="consent" required id={`c-${uid}`} />
+    <span>קראתי את <a href="/privacy/" target="_blank">מדיניות הפרטיות</a> ואני מסכים/ה שיחזרו אליי.</span>
+  </label>
+  <button class="btn btn-gold" type="submit">
+    <span>שליחה בוואטסאפ</span>
+    <span class="btn-ic"><Icon name="arrow" size={18} /></span>
+  </button>
+  <p class="form-note" role="status" aria-live="polite">אחרי הלחיצה ייפתח וואטסאפ עם ההודעה מוכנה. אפשר גם להתקשר: <a href={`tel:${site.phoneIntl}`} dir="ltr">{site.phone}</a></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.cform').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const note = form.querySelector('.form-note')!;
+      const name = String(fd.get('name') || '').trim();
+      const phone = String(fd.get('phone') || '').trim();
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      const bad: string[] = [];
+      if (!name) { bad.push('שם'); form.querySelector('[name=name]')?.setAttribute('aria-invalid', 'true'); }
+      if (phone.replace(/\D/g, '').length < 9) { bad.push('טלפון תקין'); form.querySelector('[name=phone]')?.setAttribute('aria-invalid', 'true'); }
+      if (!fd.get('consent')) bad.push('אישור מדיניות הפרטיות');
+      if (bad.length) { note.textContent = 'חסר: ' + bad.join(', '); note.classList.add('err'); return; }
+      note.classList.remove('err');
+      const lines = [
+        'שלום רגינה, אשמח לייעוץ.',
+        'שם: ' + name,
+        'טלפון: ' + phone,
+        'נושא: ' + fd.get('subject'),
+      ];
+      const msg = String(fd.get('message') || '').trim();
+      if (msg) lines.push('פרטים: ' + msg);
+      window.open('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      note.textContent = 'וואטסאפ נפתח בחלון חדש. אם לא נפתח, התקשרו אלינו ישירות.';
+    });
+  });
+</script>
+
+<style>
+  .cform { display: grid; gap: 1rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { display: grid; gap: .4rem; font-weight: 600; font-size: 1rem; color: var(--green-900); }
+  input, select, textarea {
+    font-family: inherit; font-size: 1.05rem; color: var(--ink);
+    padding: .85rem 1rem; border-radius: 12px; border: 1px solid rgba(32,68,60,.22); background: #fff;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(195,160,92,.22); }
+  [aria-invalid='true'] { border-color: #b3261e; }
+  textarea { resize: vertical; }
+  .consent { display: flex; gap: .65rem; align-items: flex-start; font-weight: 400; font-size: .95rem; color: var(--ink-soft); }
+  .consent input { width: 20px; height: 20px; margin-top: .25rem; accent-color: var(--green-700); flex: none; padding: 0; }
+  .consent a { color: var(--green-700); }
+  .cform .btn { justify-self: start; }
+  .form-note { margin: 0; font-size: .92rem; color: var(--ink-soft); }
+  .form-note a { color: var(--green-700); font-weight: 700; white-space: nowrap; }
+  .form-note.err { color: #b3261e; font-weight: 600; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } .cform .btn { justify-self: stretch; justify-content: space-between; } }
+</style>

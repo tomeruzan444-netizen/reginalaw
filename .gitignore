@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+old-site/media/
+old-site/html/
+old-site/

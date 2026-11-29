@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import { site, nav } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer grain">
+  <div class="container ft-grid">
+    <div class="ft-brand">
+      <img src="/logo-white.png" alt="רגינה דובינסקי משרד עורכי דין" width="288" height="80" loading="lazy" />
+      <p>משרד בוטיק לנזיקין וזכויות מול הביטוח הלאומי. רגינה מלווה כל תיק בעצמה, מהפגישה הראשונה ועד ההחלטה הסופית.</p>
+    </div>
+
+    <div>
+      <h2 class="ft-title">ניווט</h2>
+      <ul class="ft-links">
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="ft-title">פרטי התקשרות</h2>
+      <ul class="ft-contact">
+        <li><Icon name="phone" size={18} /><a href={`tel:${site.phoneIntl}`} dir="ltr">{site.phone}</a></li>
+        <li><Icon name="mail" size={18} /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><Icon name="pin" size={18} /><span>{site.address}</span></li>
+        <li><Icon name="fax" size={18} /><span>פקס: <span dir="ltr">{site.fax}</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container ft-bottom">
+    <p>© {year} רגינה דובינסקי, משרד עורכי דין. המידע באתר כללי ואינו תחליף לייעוץ משפטי אישי.</p>
+    <ul>
+      <li><a href="/accessibility/">הצהרת נגישות</a></li>
+      <li><a href="/privacy/">מדיניות פרטיות</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer { position: relative; background: var(--green-950); color: rgba(255,255,255,.75); padding: 5rem 0 6.5rem; overflow: hidden; }
+  .ft-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 3rem; position: relative; z-index: 1; }
+  .ft-brand img { height: 56px; width: auto; margin-bottom: 1.4rem; }
+  .ft-brand p { max-width: 360px; font-size: 1.05rem; }
+  .ft-title { color: var(--gold); font-size: 1rem; letter-spacing: .08em; margin-bottom: 1.2rem; }
+  .ft-links, .ft-contact, .ft-bottom ul { list-style: none; padding: 0; margin: 0; }
+  .ft-links li { margin-bottom: .5rem; }
+  .ft-links a, .ft-contact a, .ft-bottom a { color: rgba(255,255,255,.8); text-decoration: none; transition: color .2s; }
+  .ft-links a:hover, .ft-contact a:hover, .ft-bottom a:hover { color: var(--gold); }
+  .ft-contact li { display: flex; align-items: center; gap: .75rem; margin-bottom: .8rem; }
+  .ft-contact :global(svg) { color: var(--gold); flex: none; }
+  .ft-bottom { position: relative; z-index: 1; margin-top: 3.5rem; padding-top: 1.6rem; border-top: 1px solid var(--line-dark); display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; font-size: .95rem; }
+  .ft-bottom p { margin: 0; }
+  .ft-bottom ul { display: flex; gap: 1.5rem; }
+  @media (max-width: 860px) { .ft-grid { grid-template-columns: 1fr; gap: 2.2rem; } }
+</style>

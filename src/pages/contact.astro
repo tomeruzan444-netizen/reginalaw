@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const cards = [
+  { icon: 'phone', label: 'טלפון', value: site.phone, href: `tel:${site.phoneIntl}`, ltr: true },
+  { icon: 'whatsapp', label: 'וואטסאפ', value: 'שליחת הודעה', href: `https://wa.me/${site.whatsapp}`, ext: true },
+  { icon: 'mail', label: 'דוא״ל', value: site.email, href: `mailto:${site.email}` },
+  { icon: 'pin', label: 'כתובת המשרד', value: site.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`, ext: true },
+];
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed&hl=iw`;
+---
+<Base
+  title="צור קשר | עו״ד רגינה דובינסקי, נס ציונה"
+  description={`לתיאום ייעוץ עם עו״ד רגינה דובינסקי: טלפון ${site.phone}, וואטסאפ או טופס פנייה. המשרד ב${site.address}, ייצוג מול הביטוח הלאומי בכל הארץ.`}
+>
+  <PageHero
+    crumb="צור קשר"
+    eyebrow="צור קשר"
+    title="ספרו מה קרה,<br /><em>ונחשוב יחד על הצעד הבא</em>"
+    lead="אפשר להתקשר, לכתוב בוואטסאפ או להשאיר פרטים בטופס. רגינה חוזרת לכל פנייה בעצמה."
+  />
+
+  <section class="section">
+    <div class="container ct-grid">
+      <div class="reveal">
+        <ul class="cards">
+          {cards.map((c) => (
+            <li>
+              <a href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined}>
+                <span class="c-ic"><Icon name={c.icon} size={22} /></span>
+                <span class="c-txt"><small>{c.label}</small><strong dir={c.ltr ? 'ltr' : undefined}>{c.value}</strong></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="fax">פקס: <span dir="ltr">{site.fax}</span></p>
+        <div class="map">
+          <iframe src={mapSrc} title={`מפה: ${site.address}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <h2>טופס פנייה</h2>
+        <p>כמה פרטים בסיסיים מספיקים. את השאר נשמע בשיחה.</p>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+  .cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .cards li:nth-child(n+3) { grid-column: 1 / -1; }
+  .cards a { display: flex; align-items: center; gap: 1rem; padding: 1.3rem; border-radius: var(--radius-sm); background: var(--cream); border: 1px solid var(--line); text-decoration: none; height: 100%; transition: border-color .25s, transform .25s; }
+  .cards a:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .c-ic { width: 48px; height: 48px; border-radius: 50%; background: var(--green-900); color: var(--gold); display: grid; place-items: center; flex: none; }
+  .c-txt { min-width: 0; }
+  .c-txt small { display: block; font-size: .9rem; color: var(--ink-soft); }
+  .c-txt strong { display: block; color: var(--green-900); font-size: 1.05rem; overflow-wrap: anywhere; }
+  .fax { margin: 1rem 0 1.5rem; color: var(--ink-soft); }
+  .map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 10; background: var(--sand-soft); }
+  .map iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .form-card { background: #fff; padding: 2.4rem; border-radius: var(--radius); box-shadow: var(--shadow); border-top: 4px solid var(--gold); }
+  .form-card h2 { font-size: 2rem; margin-bottom: .3rem; }
+  .form-card > p { color: var(--ink-soft); }
+  @media (max-width: 960px) { .ct-grid { grid-template-columns: 1fr; } .form-card { order: -1; } }
+  @media (max-width: 520px) { .cards { grid-template-columns: 1fr; } .form-card { padding: 1.6rem; } }
+</style>

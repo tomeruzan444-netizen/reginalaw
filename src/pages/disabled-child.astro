@@ -1,0 +1,181 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FAQ from '../components/FAQ.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const faq = [
+  { q: 'ההכנסה שלנו גבוהה. זה משפיע על הזכאות?', a: 'לא. גמלת ילד נכה נקבעת לפי המצב הרפואי והתפקודי של הילד בלבד, בלי קשר להכנסות ההורים או לרכוש של המשפחה.' },
+  { q: 'אפשר לקבל כסף על התקופה שלפני שהגשנו?', a: 'כן, עד שנה אחורה, אם הילד עמד בתנאים כבר אז. לילד שזכאי בגלל עיכוב התפתחותי, התשלום האחורה מוגבל לחצי שנה. התשלום הזה לא ניתן אוטומטית, ולכן מצרפים לתביעה את המסמכים מהתקופה הזאת.' },
+  { q: 'לילד יש כמה אבחנות. מקבלים גמלה על כל אחת?', a: 'משולמת גמלה אחת, לפי הלקות שמזכה בשיעור הגבוה ביותר. בגלל זה חשוב שהתביעה תציג את כל הבעיות, כדי שהוועדה תבחר את המסלול המשתלם.' },
+  { q: 'מה קורה כשהגמלה מסתיימת בגיל 18?', a: 'הגמלה ממשיכה עד גיל 18 ושלושה חודשים. כדאי להתחיל את התביעה לנכות כללית לפני כן, כדי שלא ייווצר פער בתשלומים.' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+// age chart: 0..18.25 years. start/end in years.
+const MAX = 18.25;
+const rows = [
+  { label: 'תסמונת דאון', start: 0, end: 18.25, from: 'מהלידה' },
+  { label: 'טיפול רפואי מיוחד או קבוע', start: 0.25, end: 18.25, from: 'מגיל 91 יום' },
+  { label: 'אוטיזם', start: 0.25, end: 18.25, from: 'מגיל 91 יום' },
+  { label: 'השגחה מתמדת', start: 0.25, end: 18.25, from: 'מגיל 91 יום' },
+  { label: 'עיכוב התפתחותי', start: 0.25, end: 3, from: '91 יום עד גיל 3' },
+  { label: 'תלות בעזרת הזולת', start: 3, end: 18.25, from: 'מגיל 3' },
+  { label: 'לקות בשפה ובדיבור', start: 3, end: 18.25, from: 'מגיל 3' },
+];
+const pct = (v: number) => `${(v / MAX) * 100}%`;
+const levels = ['50%', '100%', '112%', '188%', '235%'];
+---
+<Base
+  title="גמלת ילד נכה: זכאות, ועדה וערר | רגינה דובינסקי"
+  description="מדריך להורים על גמלת ילד נכה מהביטוח הלאומי: מי זכאי ומאיזה גיל, רמות הגמלה, תשלום רטרואקטיבי והכנה לוועדה. ליווי אישי של עו״ד רגינה דובינסקי."
+  schema={[faqSchema]}
+>
+  <PageHero
+    crumb="ילד נכה"
+    eyebrow="גמלת ילד נכה"
+    title="הגמלה של הילד<br /><em>לא תלויה בתלוש שלכם</em>"
+    lead="הורים רבים לא מגישים כי הם בטוחים שמשכורת טובה פוסלת אותם. היא לא. גמלת ילד נכה נקבעת לפי הצרכים של הילד בלבד, ורגינה מלווה אתכם מהתביעה ועד הוועדה."
+  />
+
+  <section class="section">
+    <div class="container art-grid">
+      <article class="prose">
+        <div class="answer-box">
+          <p><strong>בקצרה:</strong> גמלת ילד נכה היא תשלום חודשי מהביטוח הלאומי להורים לילד עם מוגבלות, מהלידה או מגיל 91 יום, לפי סוג הלקות, ועד גיל 18 ושלושה חודשים. הגובה נע בין 50% ל-235% מגמלה מלאה, והזכאות לא תלויה בהכנסות ההורים.</p>
+        </div>
+
+        <p>מה שקובע את הזכאות הוא התמונה שהוועדה רואה: עד כמה הילד זקוק לעזרה, להשגחה או לטיפול, בהשוואה לילדים בני גילו. אותה אבחנה בדיוק יכולה להוביל לגמלה מלאה או לדחייה, תלוי במה שהוגש ובאיך שהוצג.</p>
+
+        <h2>אילו מצבים מזכים בגמלה</h2>
+        <p>הביטוח הלאומי מחלק את הזכאות לפי סוג הצורך של הילד. בין המסלולים המרכזיים:</p>
+        <ul>
+          <li>ילד שזקוק לעזרה ניכרת בפעולות היום־יום, כמו לבוש, אכילה, רחצה וניידות, יותר מבני גילו.</li>
+          <li>ילד שזקוק להשגחה צמודה כדי למנוע סכנה לעצמו או לאחרים.</li>
+          <li>ילד שמקבל טיפול רפואי מיוחד או קבוע, לפי רשימת המחלות והטיפולים שבתקנות.</li>
+          <li>ילדים על הרצף האוטיסטי, ילדים עם תסמונת דאון, ליקויי שמיעה וראייה ולקות בשפה ובדיבור.</li>
+          <li>תינוקות ופעוטות עם עיכוב התפתחותי משמעותי, עד גיל 3.</li>
+        </ul>
+      </article>
+
+      <aside class="side">
+        <div class="side-card">
+          <p class="side-title">בדיקת זכאות לילד</p>
+          <p>שלחו את המסמכים שיש לכם. רגינה תגיד לכם באיזה מסלול כדאי להגיש.</p>
+          <a class="btn btn-gold" href={`tel:${site.phoneIntl}`}><span dir="ltr">{site.phone}</span><span class="btn-ic"><Icon name="phone" size={17} /></span></a>
+          <a class="side-link" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">או כתבו בוואטסאפ <Icon name="arrow" size={16} /></a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- INFOGRAPHIC: eligibility by age -->
+    <div class="container">
+      <figure class="ages reveal" aria-labelledby="ages-cap">
+        <figcaption id="ages-cap">
+          <span class="eyebrow">מאיזה גיל אפשר להגיש</span>
+          <strong>טווחי הגיל לפי סוג הלקות</strong>
+        </figcaption>
+        <div class="axis" aria-hidden="true">
+          <span style={`inset-inline-start:${pct(0)}`}>לידה</span>
+          <span style={`inset-inline-start:${pct(3)}`}>3</span>
+          <span style={`inset-inline-start:${pct(6)}`}>6</span>
+          <span style={`inset-inline-start:${pct(12)}`}>12</span>
+          <span style={`inset-inline-start:${pct(18)}`}>18</span>
+        </div>
+        <ul class="bars">
+          {rows.map((r) => (
+            <li>
+              <span class="b-label">{r.label}</span>
+              <span class="b-track">
+                <span class="b-fill" style={`inset-inline-start:${pct(r.start)};width:${pct(r.end - r.start)}`}>
+                  <span class="b-from">{r.from}</span>
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="ages-note">כל המסלולים מסתיימים בגיל 18 ושלושה חודשים, חוץ מעיכוב התפתחותי שנבדק עד גיל 3. בתלות בעזרת הזולת אפשר לבקש בדיקה כבר בגיל שנתיים ועשרה חודשים. מקור: המוסד לביטוח לאומי וכל זכות, 2026.</p>
+      </figure>
+    </div>
+
+    <div class="container art-grid">
+      <article class="prose">
+        <h2>כמה משלמים: חמש רמות גמלה</h2>
+        <p>הוועדה קובעת לילד אחת מחמש רמות, באחוזים מגמלה מלאה:</p>
+        <ul class="levels" aria-label="רמות גמלת ילד נכה">
+          {levels.map((l) => <li>{l}</li>)}
+        </ul>
+        <p>נכון ל-2026, הסכומים החודשיים נעים בערך בין 1,943 ל-9,126 ש״ח, והם מתעדכנים כל שנה. ילד שיש לו כמה לקויות מקבל גמלה אחת, לפי זו שמזכה בסכום הגבוה ביותר.</p>
+        <p>מעבר לתשלום עצמו, הכרה כילד נכה פותחת דלת להטבות נוספות, ובהן נקודות זיכוי במס הכנסה להורים.</p>
+
+        <h2>ההכנה לוועדה הרפואית</h2>
+        <p>הוועדה פוגשת את הילד לזמן קצר, ולפעמים ביום טוב במיוחד. ההורים הם אלה שצריכים להביא לחדר את שאר הימים. מה שעוזר לוועדה לראות את התמונה המלאה:</p>
+        <ol>
+          <li>יומן של שבוע רגיל: כמה פעמים הילד צריך עזרה, בלילה ובבוקר, ומי נותן אותה.</li>
+          <li>מכתבים מהמטפלים: ריפוי בעיסוק, קלינאות תקשורת, פיזיותרפיה ופסיכולוג.</li>
+          <li>דיווח מהגן או מבית הספר על הצורך בסייעת או בהתאמות.</li>
+          <li>כל המסמכים הרפואיים מהשנה האחרונה, גם אלה שנראים לכם שוליים.</li>
+        </ol>
+        <div class="callout"><p>אל תכינו את הילד ״להתנהג יפה״ לפני הוועדה. כדאי שהוועדה תראה אותו כמו שהוא ביום רגיל.</p></div>
+
+        <h2>כשהגמלה נדחתה או נמוכה מדי</h2>
+        <p>על החלטה שדחתה את התביעה, או שאישרה גמלה חלקית או זמנית, אפשר להגיש ערר תוך 90 יום מהיום שבו ההחלטה התקבלה. על החלטת ועדת הערר אפשר לערער לבית הדין האזורי לעבודה תוך 60 יום.</p>
+        <p>בערר מגיעים עם חומר חדש ועם הסבר מסודר למה ההחלטה הראשונה פספסה. זה השלב שבו ייצוג משפטי משנה הכי הרבה, כי הוועדה לעררים בוחנת את התיק מחדש. אפשר לקרוא <a href="/about/">על הניסיון של רגינה בוועדות הביטוח הלאומי</a>, או <a href="/contact/">לקבוע שיחה ראשונה</a> ולהביא את מכתב ההחלטה.</p>
+        <p>הורים שנפגעו בעצמם בעבודה בזמן שהם מטפלים בילד יכולים למצוא מידע גם בעמוד על <a href="/work-accidents/">תביעות תאונות עבודה</a>.</p>
+      </article>
+    </div>
+
+    <div class="narrow faq-wrap reveal">
+      <FAQ items={faq} title="מה הורים שואלים אותנו" />
+    </div>
+  </section>
+
+  <CtaBand title="רוצים לדעת אם הילד זכאי?" text="שיחה אחת עם רגינה ותדעו באיזה מסלול להגיש, אילו מסמכים חסרים ומה לצפות בוועדה." />
+</Base>
+
+<style>
+  .art-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 4rem; align-items: start; }
+  .side { position: sticky; top: 7rem; }
+  .side-card { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; display: grid; gap: 1rem; }
+  .side-title { font-weight: 800; font-size: 1.25rem; color: var(--green-900); margin: 0; }
+  .side-card p { margin: 0; color: var(--ink-soft); }
+  .side-card .btn { justify-content: space-between; }
+  .side-link { display: inline-flex; align-items: center; gap: .4rem; color: var(--green-700); font-weight: 700; text-decoration: none; }
+
+  .ages { margin: 4rem 0; padding: 2.6rem; border-radius: var(--radius); background: var(--cream); border: 1px solid var(--line); }
+  .ages figcaption { margin-bottom: 1.6rem; }
+  .ages figcaption .eyebrow { margin-bottom: .4rem; }
+  .ages figcaption strong { display: block; font-size: clamp(1.5rem, 2.6vw, 2rem); color: var(--green-900); }
+  .axis { position: relative; height: 1.6rem; margin-inline-start: 230px; font-size: .88rem; color: var(--ink-soft); font-weight: 600; }
+  .axis span { position: absolute; top: 0; transform: translateX(50%); }
+  .bars { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+  .bars li { display: grid; grid-template-columns: 230px 1fr; align-items: center; }
+  .b-label { font-weight: 700; color: var(--green-900); font-size: 1.02rem; padding-inline-end: 1rem; }
+  .b-track { position: relative; height: 38px; border-radius: 10px; background: repeating-linear-gradient(90deg, transparent 0 calc(16.44% - 1px), rgba(32,68,60,.1) calc(16.44% - 1px) 16.44%); }
+  .b-fill { position: absolute; top: 0; bottom: 0; border-radius: 10px; background: linear-gradient(90deg, var(--green-600), var(--green-900)); display: flex; align-items: center; padding-inline: .8rem; min-width: 120px; }
+  .bars li:nth-child(5) .b-fill { background: linear-gradient(90deg, var(--gold), var(--gold-deep)); }
+  .b-from { color: #fff; font-size: .88rem; font-weight: 600; white-space: nowrap; }
+  .ages-note { margin: 1.4rem 0 0; font-size: .92rem; color: var(--ink-soft); }
+
+  .levels { list-style: none; padding: 0 !important; display: flex; gap: .6rem; flex-wrap: wrap; margin: 0 0 1.4rem; }
+  .levels li { margin: 0; padding: .55rem 1.1rem; border-radius: 999px; background: var(--green-900); color: var(--gold) !important; font-weight: 800; font-size: 1.15rem; }
+  .levels li::marker { content: ''; }
+  .faq-wrap { margin-top: 4rem; }
+
+  @media (max-width: 1020px) {
+    .art-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .side { position: static; order: 2; }
+  }
+  @media (max-width: 700px) {
+    .ages { padding: 1.5rem; }
+    .axis { margin-inline-start: 0; }
+    .bars li { grid-template-columns: 1fr; gap: .35rem; }
+    .b-label { font-size: .98rem; }
+    .b-track { height: 32px; }
+  }
+</style>
