@@ -2,6 +2,9 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import GoogleG from '../components/GoogleG.astro';
+import Stars from '../components/Stars.astro';
+import { reviews, googleProfile } from '../data/reviews';
 import FAQ from '../components/FAQ.astro';
 import ContactForm from '../components/ContactForm.astro';
 import ScalesArt from '../components/ScalesArt.astro';
@@ -74,6 +77,13 @@ const faqSchema = {
           <a class="btn btn-gold" href="/צור-קשר/"><span>לתיאום שיחת ייעוץ</span><span class="btn-ic"><Icon name="arrow" size={18} /></span></a>
           <a class="btn btn-ghost" href={`tel:${site.phoneIntl}`}><span dir="ltr">{site.phone}</span><span class="btn-ic"><Icon name="phone" size={17} /></span></a>
         </div>
+        <a class="hero-trust" href="#google-reviews" aria-label={`דירוג ${googleProfile.rating.toFixed(1)} מתוך 5 בגוגל, ${reviews.length} ביקורות. מעבר לביקורות`}>
+          <span class="ht-g"><GoogleG size={22} /></span>
+          <span class="ht-body">
+            <span class="ht-top"><strong>{googleProfile.rating.toFixed(1)}</strong><Stars size={17} label="" /></span>
+            <span class="ht-sub">{reviews.length} ביקורות בגוגל</span>
+          </span>
+        </a>
       </div>
 
       <div class="hero-visual">
@@ -254,6 +264,13 @@ const faqSchema = {
   .h1-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hero .lead { max-width: 560px; margin-bottom: 2.2rem; }
   .hero-actions { display: flex; gap: .9rem; flex-wrap: wrap; }
+  .hero-trust { display: inline-flex; align-items: center; gap: .8rem; margin-top: 1.8rem; padding-block: .55rem; padding-inline: .55rem 1.2rem; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); text-decoration: none; color: #fff; backdrop-filter: blur(6px); transition: background .2s, border-color .2s; }
+  .hero-trust:hover { background: rgba(255,255,255,.12); border-color: var(--gold); }
+  .ht-g { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; }
+  .ht-body { display: flex; flex-direction: column; line-height: 1.2; text-align: start; }
+  .ht-top { display: flex; align-items: center; gap: .45rem; }
+  .ht-top strong { font-size: 1.15rem; }
+  .ht-sub { font-size: .88rem; color: rgba(255,255,255,.72); }
 
   .hero-visual { position: relative; justify-self: center; width: min(100%, 440px); }
   .hero-visual :global(.hero-scales) {
@@ -397,6 +414,9 @@ const faqSchema = {
   }
   @media (max-width: 640px) {
     .hero { padding-top: 5.8rem; }
+    .hero-copy { display: flex; flex-direction: column; align-items: center; }
+    .hero-trust { order: -1; margin: 0 0 1.3rem; padding-block: .4rem; }
+    .ht-g { width: 34px; height: 34px; }
     .hero-visual { width: min(48%, 186px); margin-top: .4rem; margin-bottom: 2.4rem; }
     .arch-ring { inset: -10px 10px 10px -10px; }
     .float-card { inset-inline: auto; left: 50%; transform: translateX(-50%); bottom: -26px; white-space: nowrap; padding: .6rem .9rem; }

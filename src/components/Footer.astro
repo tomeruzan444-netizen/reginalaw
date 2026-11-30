@@ -1,9 +1,12 @@
 ---
 import Icon from './Icon.astro';
+import GoogleReviews from './GoogleReviews.astro';
 import { site, nav } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer grain">
+  <div class="container"><GoogleReviews /></div>
+
   <div class="container ft-grid">
     <div class="ft-brand">
       <img src="/logo-white.png" alt="רגינה דובינסקי משרד עורכי דין" width="288" height="80" loading="lazy" />
