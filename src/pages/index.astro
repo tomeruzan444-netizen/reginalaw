@@ -101,7 +101,7 @@ const faqSchema = {
       <ul class="facts">
         {facts.map((f) => (
           <li>
-            <span class="f-ic"><Icon name={f.icon} size={24} /></span>
+            <span class="f-ic"><Icon name={f.icon} size={28} /></span>
             <span><strong>{f.title}</strong><small>{f.text}</small></span>
           </li>
         ))}
@@ -136,7 +136,7 @@ const faqSchema = {
       <ul class="areas">
         {areas.map((a) => (
           <li class="area reveal">
-            <span class="area-ic"><Icon name={a.icon} size={24} /></span>
+            <span class="area-ic"><Icon name={a.icon} size={32} /></span>
             <h3>{a.title}</h3>
             <p>{a.text}</p>
             {a.href && <a class="area-link" href={a.href}>למאמר המלא <Icon name="arrow" size={15} /></a>}
@@ -196,7 +196,7 @@ const faqSchema = {
       <ul class="values">
         {values.map((v) => (
           <li class="reveal">
-            <span class="v-ic"><Icon name={v.icon} size={22} /></span>
+            <span class="v-ic"><Icon name={v.icon} size={27} /></span>
             <div><h3>{v.title}</h3><p>{v.text}</p></div>
           </li>
         ))}
@@ -325,7 +325,8 @@ const faqSchema = {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
   }
   .facts li { display: flex; align-items: center; gap: .9rem; }
-  .f-ic { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(195,160,92,.45); color: var(--gold); flex: none; }
+  .f-ic { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; flex: none; position: relative; color: var(--gold); background: radial-gradient(circle at 30% 25%, rgba(195,160,92,.22), rgba(195,160,92,.04) 70%); box-shadow: inset 0 0 0 1px rgba(195,160,92,.5); }
+  .f-ic::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1px dashed rgba(195,160,92,.35); }
   .facts strong { display: block; font-size: 1.12rem; }
   .facts small { font-size: .95rem; color: rgba(255,255,255,.65); }
 
@@ -350,7 +351,8 @@ const faqSchema = {
   .feat-more { display: inline-flex; align-items: center; gap: .5rem; color: var(--gold); font-weight: 700; }
   .areas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
   .area { padding: 1.8rem; border-radius: var(--radius); background: var(--cream); border: 1px solid var(--line); }
-  .area-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: #fff; color: var(--gold-deep); margin-bottom: 1.1rem; border: 1px solid var(--line); }
+  .area-ic { width: 62px; height: 62px; border-radius: 18px; display: grid; place-items: center; flex: none; position: relative; color: var(--gold); background: radial-gradient(120% 120% at 30% 20%, var(--green-600) 0%, var(--green-900) 55%, var(--green-950) 100%); box-shadow: inset 0 0 0 1px rgba(195,160,92,.38), inset 0 1px 0 rgba(255,255,255,.08), 0 12px 22px -14px rgba(8,33,30,.75); margin: 5px 5px 1.4rem; }
+  .area-ic::after { content: ''; position: absolute; inset: -5px; border-radius: 22px; border: 1px solid rgba(195,160,92,.35); pointer-events: none; }
   .area h3 { font-size: 1.22rem; color: var(--green-900); }
   .area p { font-size: 1.02rem; color: var(--ink-soft); margin: 0; }
   .area-link { display: inline-flex; align-items: center; gap: .35rem; margin-top: .9rem; font-weight: 700; font-size: .98rem; color: var(--green-700); text-decoration: none; }
@@ -407,7 +409,8 @@ const faqSchema = {
   .values { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   .values li { display: flex; gap: 1rem; padding: 1.5rem; border-radius: var(--radius-sm); border: 1px solid var(--line); background: #fff; transition: border-color .3s, transform .3s; }
   .values li:hover { border-color: var(--gold); transform: translateY(-3px); }
-  .v-ic { width: 46px; height: 46px; border-radius: 50%; background: var(--green-900); color: var(--gold); display: grid; place-items: center; flex: none; }
+  .v-ic { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; flex: none; position: relative; color: var(--gold); background: radial-gradient(120% 120% at 30% 20%, var(--green-600) 0%, var(--green-900) 55%, var(--green-950) 100%); box-shadow: inset 0 0 0 1px rgba(195,160,92,.38), inset 0 1px 0 rgba(255,255,255,.08), 0 12px 22px -14px rgba(8,33,30,.75); margin: 4px; }
+  .v-ic::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid rgba(195,160,92,.35); pointer-events: none; }
   .values h3 { font-size: 1.18rem; margin-bottom: .25rem; color: var(--green-900); }
   .values p { margin: 0; color: var(--ink-soft); font-size: 1.02rem; }
 
@@ -447,7 +450,7 @@ const faqSchema = {
     .hero h1 { font-size: 2.2rem; }
     .facts { grid-template-columns: 1fr 1fr; gap: 1.4rem 1rem; margin-top: 2.6rem; }
     .facts li { flex-direction: column; text-align: center; gap: .55rem; }
-    .f-ic { width: 44px; height: 44px; }
+    .f-ic { width: 48px; height: 48px; }
     .featured, .areas, .values, .timeline { grid-template-columns: 1fr; }
     .areas { gap: .9rem; }
     .area { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; padding: 1.25rem; }

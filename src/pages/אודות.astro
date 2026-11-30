@@ -78,9 +78,9 @@ const principles = [
           {fields.map((f) => (
             <li>
               {f.href ? (
-                <a href={f.href}><span class="fl-ic"><Icon name={f.icon} size={22} /></span><span>{f.title}</span><Icon name="arrow" size={18} class="fl-arrow" /></a>
+                <a href={f.href}><span class="fl-ic"><Icon name={f.icon} size={25} /></span><span>{f.title}</span><Icon name="arrow" size={18} class="fl-arrow" /></a>
               ) : (
-                <div><span class="fl-ic"><Icon name={f.icon} size={22} /></span><span>{f.title}</span></div>
+                <div><span class="fl-ic"><Icon name={f.icon} size={25} /></span><span>{f.title}</span></div>
               )}
             </li>
           ))}
@@ -113,7 +113,7 @@ const principles = [
   .fields a, .fields div { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-radius: var(--radius-sm); border: 1px solid var(--line); text-decoration: none; font-weight: 700; color: var(--green-900); font-size: 1.1rem; background: #fff; }
   .fields a { transition: border-color .25s, background .25s; }
   .fields a:hover { border-color: var(--gold); background: var(--cream); }
-  .fl-ic { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--gold-deep); flex: none; }
+  .fl-ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none; position: relative; color: var(--gold); background: radial-gradient(120% 120% at 30% 20%, var(--green-600) 0%, var(--green-900) 55%, var(--green-950) 100%); box-shadow: inset 0 0 0 1px rgba(195,160,92,.38), inset 0 1px 0 rgba(255,255,255,.08), 0 12px 22px -14px rgba(8,33,30,.75); }
   .fields :global(.fl-arrow) { margin-inline-start: auto; color: var(--gold-deep); }
   .fl-photo :global(img) { border-radius: var(--radius); aspect-ratio: 4 / 5; object-fit: cover; object-position: 52% 0%; width: 100%; }
 

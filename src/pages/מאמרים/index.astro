@@ -42,7 +42,7 @@ const catIcon: Record<string, string> = {
           <li class="reveal" data-cat={p.data.category}>
             <a href={p.data.path}>
               <span class="p-top">
-                <span class="p-ic"><Icon name={catIcon[p.data.category] ?? 'doc'} size={20} /></span>
+                <span class="p-ic"><Icon name={catIcon[p.data.category] ?? 'doc'} size={26} /></span>
                 <span class="p-cat">{p.data.category}</span>
               </span>
               <strong>{p.data.title}</strong>
@@ -84,7 +84,8 @@ const catIcon: Record<string, string> = {
   .posts a { display: flex; flex-direction: column; gap: .8rem; height: 100%; padding: 2rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); text-decoration: none; transition: border-color .25s, transform .25s, box-shadow .25s; }
   .posts a:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: var(--shadow); }
   .p-top { display: flex; align-items: center; gap: .7rem; }
-  .p-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--green-900); color: var(--gold); flex: none; }
+  .p-ic { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; flex: none; position: relative; color: var(--gold); background: radial-gradient(120% 120% at 30% 20%, var(--green-600) 0%, var(--green-900) 55%, var(--green-950) 100%); box-shadow: inset 0 0 0 1px rgba(195,160,92,.38), inset 0 1px 0 rgba(255,255,255,.08), 0 12px 22px -14px rgba(8,33,30,.75); margin: 4px; }
+  .p-ic::after { content: ''; position: absolute; inset: -4px; border-radius: 17px; border: 1px solid rgba(195,160,92,.35); pointer-events: none; }
   .p-cat { font-size: .9rem; font-weight: 700; color: var(--gold-deep); }
   .posts strong { font-size: 1.32rem; line-height: 1.35; color: var(--green-900); }
   .p-ex { color: var(--ink-soft); font-size: 1.02rem; flex: 1; }
