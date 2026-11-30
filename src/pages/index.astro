@@ -90,13 +90,10 @@ const faqSchema = {
         <ScalesArt class="hero-scales" />
         <div class="stage" aria-hidden="true"><span class="stage-ring"></span></div>
         <Image class="portrait" src={portrait} alt="עורכת הדין רגינה דובינסקי בחליפה בהירה, ידיים שלובות" widths={[320, 480, 640, 811]} sizes="(max-width: 640px) 200px, (max-width: 1020px) 300px, 360px" format="webp" quality={88} loading="eager" fetchpriority="high" />
-        <div class="float-card">
-          <span class="fc-ic"><Icon name="handshake" size={22} /></span>
-          <div>
-            <strong>שכר טרחה מותנה בהצלחה</strong>
-            <span>בתביעות נזיקין</span>
-          </div>
-        </div>
+        <p class="fee-note">
+          <span class="fn-kicker">בתביעות נזיקין</span>
+          <span class="fn-main">שכר טרחה מותנה <em>בהצלחה</em></span>
+        </p>
       </div>
     </div>
 
@@ -295,17 +292,32 @@ const faqSchema = {
     filter: drop-shadow(0 24px 36px rgba(0,0,0,.45));
     -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
   }
-  .float-card {
-    position: absolute; z-index: 2; inset-inline-end: -48px; bottom: 14%;
-    display: flex; align-items: center; gap: .85rem;
-    padding: .95rem 1.2rem; border-radius: 18px;
-    background: rgba(14,55,51,.72); border: 1px solid rgba(255,255,255,.16);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 20px 40px -20px rgba(0,0,0,.6);
+  .fee-note {
+    position: absolute; z-index: 3; inset-inline-end: -36px; bottom: 15%; margin: 0;
+    display: flex; flex-direction: column; align-items: center; gap: .35rem;
+    padding: 1.05rem 1.5rem 1.15rem; border-radius: 3px;
+    background: linear-gradient(160deg, #fbf9f3 0%, var(--cream) 100%);
+    color: var(--green-900); text-align: center;
+    box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 22px 40px -18px rgba(0,0,0,.65), 0 3px 8px -4px rgba(0,0,0,.3);
+    transform: rotate(-3.5deg); transform-origin: 50% 100%;
   }
-  .float-card strong { display: block; font-size: 1.02rem; }
-  .float-card span:not(.fc-ic) { font-size: .9rem; color: rgba(255,255,255,.7); }
-  .fc-ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--gold); color: var(--green-950); flex: none; }
+  .fee-note::before {
+    content: ''; position: absolute; inset: 5px; border: 1px solid rgba(138,106,44,.5); border-radius: 2px; pointer-events: none;
+  }
+  .fee-note::after {
+    content: ''; position: absolute; top: -9px; left: 50%; width: 46px; height: 18px; transform: translateX(-50%) rotate(2deg);
+    background: rgba(217,191,138,.75); box-shadow: 0 1px 2px rgba(0,0,0,.15);
+  }
+  .fn-kicker {
+    display: flex; align-items: center; gap: .55rem;
+    font-size: .78rem; font-weight: 700; letter-spacing: .12em; color: var(--gold-deep);
+  }
+  .fn-kicker::before, .fn-kicker::after { content: ''; width: 16px; height: 1px; background: currentColor; opacity: .7; }
+  .fn-main { font-size: 1.22rem; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+  .fn-main em {
+    font-style: normal; color: var(--green-700); padding-inline: .1em;
+    background: linear-gradient(transparent 62%, rgba(195,160,92,.45) 62%, rgba(195,160,92,.45) 90%, transparent 90%);
+  }
 
   .facts {
     position: relative; z-index: 1; list-style: none; margin: 4rem 0 0; padding: 1.8rem 0 0;
@@ -411,7 +423,7 @@ const faqSchema = {
     .hero-actions { justify-content: center; }
     .hero-visual { order: -1; width: min(78%, 360px); margin: 1rem auto 0; align-self: auto; }
     .hero-visual :global(.portrait) { height: 460px; }
-    .float-card { inset-inline-end: -24px; }
+    .fee-note { inset-inline-end: -12px; }
     .facts { grid-template-columns: 1fr 1fr; }
     .areas { grid-template-columns: 1fr 1fr; }
     .blog-list { grid-template-columns: 1fr 1fr; }
@@ -428,8 +440,10 @@ const faqSchema = {
     .hero-visual { width: min(70%, 250px); margin: .2rem auto 2.4rem; }
     .hero-visual :global(.portrait) { height: 300px; }
     .stage-ring { inset: -10px -10px 0 -10px; }
-    .float-card { inset-inline: auto; left: 50%; transform: translateX(-50%); bottom: -26px; white-space: nowrap; padding: .6rem .9rem; }
-    .fc-ic { width: 36px; height: 36px; }
+    .fee-note { inset-inline: auto; left: 50%; bottom: -22px; transform: translateX(-50%) rotate(-2.5deg); padding: .75rem 1.15rem .85rem; gap: .2rem; }
+    .fee-note::after { width: 36px; height: 14px; top: -7px; }
+    .fn-kicker { font-size: .7rem; }
+    .fn-main { font-size: 1.02rem; }
     .hero h1 { font-size: 2.2rem; }
     .facts { grid-template-columns: 1fr 1fr; gap: 1.4rem 1rem; margin-top: 2.6rem; }
     .facts li { flex-direction: column; text-align: center; gap: .55rem; }
