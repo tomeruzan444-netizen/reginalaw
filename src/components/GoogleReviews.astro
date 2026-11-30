@@ -70,6 +70,7 @@ const count = reviews.length;
   </ul>
 
   <div class="gr-progress" aria-hidden="true"><span></span></div>
+  <p class="gr-disclaimer">הביקורות פורסמו בגוגל על ידי כותביהן ומוצגות כאן כלשונן. כל תיק נבחן לגופו, ותוצאה בתיק אחד אינה מעידה על תוצאה בתיק אחר.</p>
 </section>
 
 <script>
@@ -165,6 +166,7 @@ const count = reviews.length;
   .gr-reply p { margin: .15rem 0 0; }
 
   .gr-progress { position: relative; height: 3px; margin-top: 1rem; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .gr-disclaimer { margin: .9rem 0 0; font-size: .85rem; color: rgba(255,255,255,.6); }
   .gr-progress span { position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: 20%; border-radius: 3px; background: var(--gold); transition: inset-inline-start .15s linear; }
 
   @media (max-width: 1100px) { .gr-card { flex-basis: calc((100% - 2 * 1.25rem) / 3); } }
