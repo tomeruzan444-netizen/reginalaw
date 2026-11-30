@@ -3,7 +3,7 @@
 // `truncated` marks reviews Google cuts with "More" in the list view; the text is shown as it was copied.
 export const googleProfile = {
   rating: 5.0,
-  url: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('עו"ד רגינה דובינסקי נס ציונה'),
+  url: 'https://www.google.com/search?q=' + encodeURIComponent('רגינה דובינסקי').replace(/%20/g, '+') + '#lrd=0x151d4bc7c18b7b9f:0x3f435fbb078e8ad3,1,,,,',
 };
 
 export type Review = {
