@@ -11,7 +11,7 @@ import ScalesArt from '../components/ScalesArt.astro';
 import { site } from '../data/site';
 import { getCollection } from 'astro:content';
 import { categories } from '../content.config';
-import lobby from '../assets/regina-lobby.jpg';
+import lobby from '../assets/regina-hero.jpg';
 import office from '../assets/regina-office.jpg';
 
 const facts = [
@@ -90,7 +90,7 @@ const faqSchema = {
         <ScalesArt class="hero-scales" />
         <div class="arch-ring" aria-hidden="true"></div>
         <div class="arch">
-          <Image src={lobby} alt="עורכת הדין רגינה דובינסקי בחליפה בהירה, ידיים שלובות" widths={[420, 640, 900]} sizes="(max-width: 900px) 80vw, 440px" loading="eager" fetchpriority="high" />
+          <Image src={lobby} alt="עורכת הדין רגינה דובינסקי בחליפה בהירה, ידיים שלובות" widths={[360, 540, 720]} sizes="(max-width: 900px) 80vw, 440px" loading="eager" fetchpriority="high" />
         </div>
         <div class="float-card">
           <span class="fc-ic"><Icon name="handshake" size={22} /></span>
@@ -283,7 +283,7 @@ const faqSchema = {
     border-radius: 999px 999px 26px 26px;
     box-shadow: 0 40px 80px -30px rgba(0,0,0,.7);
   }
-  .arch :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 52% 20%; transform: scale(1.35); transform-origin: 52% 30%; }
+  .arch :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
   .arch-ring {
     position: absolute; inset: -18px 18px 18px -18px;
     border: 1.5px solid var(--gold); border-radius: 999px 999px 26px 26px; opacity: .55;
