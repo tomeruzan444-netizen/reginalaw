@@ -101,7 +101,7 @@ const faqSchema = {
       <ul class="facts">
         {facts.map((f) => (
           <li>
-            <span class="f-ic"><Icon name={f.icon} size={28} /></span>
+            <span class="f-ic"><Icon name={f.icon} size={34} /></span>
             <span><strong>{f.title}</strong><small>{f.text}</small></span>
           </li>
         ))}
@@ -136,7 +136,7 @@ const faqSchema = {
       <ul class="areas">
         {areas.map((a) => (
           <li class="area reveal">
-            <span class="area-ic"><Icon name={a.icon} size={32} /></span>
+            <span class="area-ic"><Icon name={a.icon} size={40} /></span>
             <h3>{a.title}</h3>
             <p>{a.text}</p>
             {a.href && <a class="area-link" href={a.href}>למאמר המלא <Icon name="arrow" size={15} /></a>}
@@ -196,7 +196,7 @@ const faqSchema = {
       <ul class="values">
         {values.map((v) => (
           <li class="reveal">
-            <span class="v-ic"><Icon name={v.icon} size={27} /></span>
+            <span class="v-ic"><Icon name={v.icon} size={34} /></span>
             <div><h3>{v.title}</h3><p>{v.text}</p></div>
           </li>
         ))}
