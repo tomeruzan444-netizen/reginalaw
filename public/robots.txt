@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nezikin-lawoffice.com/sitemap-index.xml
