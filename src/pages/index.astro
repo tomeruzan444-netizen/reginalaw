@@ -9,8 +9,6 @@ import FAQ from '../components/FAQ.astro';
 import ContactForm from '../components/ContactForm.astro';
 import ScalesArt from '../components/ScalesArt.astro';
 import { site } from '../data/site';
-import { getCollection } from 'astro:content';
-import { categories } from '../content.config';
 import portrait from '../assets/regina-cutout.png';
 import office from '../assets/regina-office.jpg';
 
@@ -18,42 +16,38 @@ const facts = [
   { icon: 'user', title: 'רגינה בעצמה', text: 'מכירה כל תיק לעומק' },
   { icon: 'scale', title: 'ייצוג בוועדות', text: 'רפואיות ועררים' },
   { icon: 'handshake', title: 'תנאים בכתב', text: 'מסודרים מראש, לפני שמתחילים' },
-  { icon: 'shield', title: 'בדיקת פוליסות', text: 'פרטיות במקביל לביטוח הלאומי' },
+  { icon: 'shield', title: 'פוסט טראומה', text: 'הכרה מול קצין התגמולים' },
 ];
 
 const areas = [
   { icon: 'wheel', title: 'נכות כללית', text: 'קצבה למי שהמחלה או הפציעה פגעו ביכולת להשתכר. כאן נקבע הרבה בוועדה הרפואית ובהכנה אליה.' },
-  { icon: 'heart', title: 'סיעוד ושירותים מיוחדים', text: 'גמלאות למי שזקוק לעזרה בפעולות היום־יום, בבית או בחוץ, וגם תביעות סיעוד מול חברות ביטוח.', href: '/תביעות-ביטוח-לאומי/עורך-דין-לתביעות-סיעוד/' },
-  { icon: 'shield', title: 'ביטוח בריאות ותאונות אישיות', text: 'פוליסות פרטיות ששילמתם עליהן שנים: אובדן כושר עבודה, מחלות קשות ותאונות אישיות.' },
+  { icon: 'heart', title: 'סיעוד ושירותים מיוחדים', text: 'גמלאות של הביטוח הלאומי למי שזקוק לעזרה בפעולות היום־יום, בבית או מחוצה לו.', href: '/תביעות-ביטוח-לאומי/עורך-דין-לתביעות-סיעוד/' },
+  { icon: 'shield', title: 'מעמד צבאי וגיוס', text: 'פטור, פרופיל רפואי והסדרת מעמד מול צה״ל, וגם התנדבות לשירות של צעירים עם מוגבלות.', href: '/משרד-הביטחון/דיני-צבא/' },
   { icon: 'pen', title: 'ייפוי כוח מתמשך', text: 'מסמך שקובע היום מי יחליט בשבילכם אם יום אחד לא תוכלו, בלי לחכות למינוי אפוטרופוס.', href: '/ייפוי-כוח/מהו-ייפוי-כוח-מתמשך/' },
 ];
-
-const allPosts = await getCollection('posts');
-const blogPicks = categories
-  .map((c) => allPosts.filter((p) => p.data.category === c).sort((a, b) => a.data.order - b.data.order)[0])
-  .filter(Boolean);
 
 const steps = [
   { n: '01', title: 'שיחה ועיון בחומר', text: 'מספרים מה קרה ושולחים את המסמכים הרפואיים. רגינה בודקת מה מגיע לכם ומול מי.' },
   { n: '02', title: 'בניית התיק', text: 'משלימים תיעוד חסר, מזמינים חוות דעת כשצריך, ומנסחים את התביעה כך שתעמוד בוועדה.' },
-  { n: '03', title: 'הגשה וליווי לוועדה', text: 'מגישים לביטוח הלאומי או לחברת הביטוח, ומתכוננים יחד לוועדה הרפואית. רגינה מגיעה איתכם.' },
-  { n: '04', title: 'ערר או בית דין', text: 'אם ההחלטה נמוכה מדי או שהתביעה נדחתה, מגישים ערר בזמן ובמידת הצורך פונים לבית הדין לעבודה.' },
+  { n: '03', title: 'הגשה וליווי לוועדה', text: 'מגישים לביטוח הלאומי או לקצין התגמולים, ומתכוננים יחד לוועדה הרפואית. רגינה מגיעה איתכם.' },
+  { n: '04', title: 'ערר וערעור', text: 'אם ההחלטה נמוכה מדי או שהתביעה נדחתה, מגישים ערר או ערעור בזמן, לוועדה המתאימה, לבית הדין לעבודה או לוועדת הערעורים.' },
 ];
 
 const values = [
-  { icon: 'clock', title: 'מהירות', text: 'מועדים מול הביטוח הלאומי קצרים. התיק זז מהיום הראשון.' },
+  { icon: 'clock', title: 'מהירות', text: 'המועדים מול הביטוח הלאומי ומשרד הביטחון קצרים. התיק זז מהיום הראשון.' },
   { icon: 'user', title: 'יחס אישי', text: 'יש לכם טלפון ישיר לעורכת הדין שמטפלת בתיק.' },
   { icon: 'scale', title: 'הוגנות', text: 'מקבלים הערכה כנה, גם כשהתשובה היא שאין תביעה.' },
   { icon: 'handshake', title: 'שותפות', text: 'מחליטים יחד על כל צעד, ואתם יודעים תמיד איפה התיק עומד.' },
   { icon: 'doc', title: 'מול הבירוקרטיה', text: 'הטפסים, המכתבים והמעקב עוברים אלינו.' },
-  { icon: 'bulb', title: 'חשיבה רחבה', text: 'בודקים כל מקור פיצוי אפשרי, ציבורי ופרטי.' },
+  { icon: 'bulb', title: 'חשיבה רחבה', text: 'בודקים את כל הזכויות, בביטוח הלאומי ובמשרד הביטחון.' },
 ];
 
 const faq = [
   { q: 'אפשר לצרף עורכת דין אחרי שכבר הגשתי תביעה לבד?', a: 'כן, בכל שלב. הרבה לקוחות מגיעים אחרי דחייה או אחרי קביעת אחוזי נכות נמוכים. רגינה בודקת למה התביעה נדחתה, משלימה את החומר החסר ומייצגת אתכם בהמשך הדרך.' },
+  { q: 'אפשר לתבוע את משרד הביטחון על פגיעה נפשית מהשירות?', a: 'כן. חוק הנכים מכיר גם בפגיעה נפשית, ובה פוסט טראומה, חרדה ודיכאון שנגרמו בגלל השירות. בתיקים שעומדים בתנאים יש מסלול מהיר, שבו ההחלטה מתקבלת על סמך התיעוד הקיים.' },
   { q: 'איך נקבעים תנאי הייצוג?', a: 'בפגישה הראשונה רגינה מסבירה את תנאי הייצוג, ואתם מקבלים אותם בכתב לפני שמתחילים לעבוד.' },
-  { q: 'מה כדאי להכין לשיחה הראשונה?', a: 'כל מסמך רפואי שיש בידכם, מכתבים והחלטות מהביטוח הלאומי, ופרטי הפוליסות הפרטיות שלכם, כולל ביטוחים דרך מקום העבודה. גם אם משהו חסר, אפשר להתחיל ולהשלים בהמשך.' },
-  { q: 'איפה המשרד נמצא?', a: `ברחוב ${site.address}. המשרד מייצג לקוחות מכל הארץ בוועדות הביטוח הלאומי.` },
+  { q: 'מה כדאי להכין לשיחה הראשונה?', a: 'כל מסמך רפואי שיש בידכם, מכתבים והחלטות מהביטוח הלאומי או ממשרד הביטחון, ובתיק שקשור לשירות הצבאי גם תעודת שחרור ומסמכים מהיחידה. גם אם משהו חסר, אפשר להתחיל ולהשלים בהמשך.' },
+  { q: 'איפה המשרד נמצא?', a: `ברחוב ${site.address}. המשרד מייצג לקוחות מכל הארץ, בוועדות הביטוח הלאומי ובוועדות של משרד הביטחון.` },
 ];
 
 const faqSchema = {
@@ -63,16 +57,16 @@ const faqSchema = {
 };
 ---
 <Base
-  title="עורכת דין נזיקין וביטוח לאומי בנס ציונה | רגינה דובינסקי"
-  description="עו״ד רגינה דובינסקי מנס ציונה: ייצוג בתביעות תאונות עבודה, גמלת ילד נכה, נכות כללית וסיעוד מול הביטוח הלאומי וחברות הביטוח. ליווי אישי עד הוועדה."
+  title="עורכת דין ביטוח לאומי וקצין תגמולים | רגינה דובינסקי"
+  description="עו״ד רגינה דובינסקי: ייצוג מול הביטוח הלאומי ומול קצין התגמולים במשרד הביטחון, עם דגש על הכרה בפוסט טראומה. תאונות עבודה, ילד נכה וליווי אישי עד הוועדה."
   schema={[faqSchema]}
 >
   <!-- HERO -->
   <section class="hero grain on-dark">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <h1>עו״ד רגינה דובינסקי<span class="h1-sep"> · </span><em>נזיקין וביטוח לאומי</em></h1>
-        <p class="lead">ייצוג בתביעות תאונות עבודה, גמלת ילד נכה, נכות כללית וסיעוד. רגינה מטפלת בכל תיק בעצמה, מהטופס הראשון ועד ההחלטה של הוועדה הרפואית.</p>
+        <h1>עו״ד רגינה דובינסקי<span class="h1-sep"> · </span><em><span class="nw">ביטוח לאומי</span> <span class="nw">וקצין תגמולים</span></em></h1>
+        <p class="lead">ייצוג נכי צה״ל מול קצין התגמולים, עם דגש על פוסט טראומה, ותביעות מול הביטוח הלאומי: תאונות עבודה, ילד נכה, נכות כללית וסיעוד. רגינה מטפלת בכל תיק בעצמה, מהטופס הראשון ועד ההחלטה של הוועדה הרפואית.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="/צור-קשר/"><span>לתיאום שיחת ייעוץ</span><span class="btn-ic"><Icon name="arrow" size={18} /></span></a>
           <a class="btn btn-ghost" href={`tel:${site.phoneIntl}`}><span dir="ltr">{site.phone}</span><span class="btn-ic"><Icon name="phone" size={17} /></span></a>
@@ -115,10 +109,16 @@ const faqSchema = {
       <div class="section-head reveal">
         <p class="eyebrow">תחומי עיסוק</p>
         <h2>במה המשרד מטפל</h2>
-        <p class="lead">רוב התיקים מתחילים באירוע אחד, תאונה בעבודה או אבחנה של ילד, ומתפצלים לכמה מסלולי פיצוי. בודקים את כולם.</p>
+        <p class="lead">שירות צבאי שהשאיר פגיעה, תאונה בעבודה או אבחנה של ילד. כל אחד מהם פותח מסלול זכויות אחר, מול משרד הביטחון או מול הביטוח הלאומי, ובודקים את כולם.</p>
       </div>
 
       <div class="featured">
+        <a class="feat feat-main reveal" href="/משרד-הביטחון/קצין-תגמולים/">
+          <span class="feat-ic"><Icon name="shield" size={30} /></span>
+          <h3>קצין תגמולים ופוסט טראומה</h3>
+          <p>הכרה בנכות מהשירות הצבאי מול אגף השיקום במשרד הביטחון: תביעה, ועדה רפואית וערעור, עם דגש על תיקי פוסט טראומה של לוחמים ומשרתי מילואים.</p>
+          <span class="feat-more">לעמוד קצין תגמולים <Icon name="arrow" size={18} /></span>
+        </a>
         <a class="feat reveal" href="/תביעות-ביטוח-לאומי/עורך-דין-לענייני-תאונות-עבודה/">
           <span class="feat-ic"><Icon name="helmet" size={30} /></span>
           <h3>תאונות עבודה</h3>
@@ -139,7 +139,7 @@ const faqSchema = {
             <span class="area-ic"><Icon name={a.icon} size={40} /></span>
             <h3>{a.title}</h3>
             <p>{a.text}</p>
-            {a.href && <a class="area-link" href={a.href}>למאמר המלא <Icon name="arrow" size={15} /></a>}
+            {a.href && <a class="area-link" href={a.href}>לפרטים נוספים <Icon name="arrow" size={15} /></a>}
           </li>
         ))}
       </ul>
@@ -170,7 +170,7 @@ const faqSchema = {
       <div class="section-head center reveal">
         <p class="eyebrow">הדרך לתביעה</p>
         <h2>איך נראה תיק אצלנו</h2>
-        <p class="lead">ארבעה שלבים, ובכל אחד מהם יודעים מה קורה עכשיו ומה הצעד הבא.</p>
+        <p class="lead">ארבעה שלבים, מול הביטוח הלאומי ומול משרד הביטחון, ובכל אחד מהם יודעים מה קורה עכשיו ומה הצעד הבא.</p>
       </div>
       <ol class="timeline" aria-label="שלבי הטיפול בתיק">
         {steps.map((s) => (
@@ -204,33 +204,6 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- BLOG -->
-  {blogPicks.length > 0 && (
-    <section class="section blog-t">
-      <div class="container">
-        <div class="blog-head reveal">
-          <div>
-            <p class="eyebrow">מהבלוג</p>
-            <h2>מאמרים שכדאי לקרוא לפני שמגישים</h2>
-          </div>
-          <a class="btn btn-ghost-dark" href="/מאמרים/"><span>לכל המאמרים</span><span class="btn-ic"><Icon name="arrow" size={18} /></span></a>
-        </div>
-        <ul class="blog-list">
-          {blogPicks.map((p) => (
-            <li class="reveal">
-              <a href={p.data.path}>
-                <span class="bl-cat">{p.data.category}</span>
-                <strong>{p.data.title}</strong>
-                <span class="bl-ex">{p.data.excerpt}</span>
-                <span class="bl-more">לקריאה <Icon name="arrow" size={16} /></span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )}
-
   <!-- FAQ + CONTACT -->
   <section class="section bg-cream">
     <div class="container fc-grid">
@@ -247,6 +220,7 @@ const faqSchema = {
 
 <style>
   /* HERO */
+  .hero h1 .nw { white-space: nowrap; }
   .hero {
     position: relative; overflow: hidden;
     background:
@@ -332,6 +306,8 @@ const faqSchema = {
 
   /* AREAS */
   .featured { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .feat-main { grid-column: 1 / -1; background: linear-gradient(135deg, var(--green-950), var(--green-800, #164a43)); }
+  .feat-main p { max-width: 640px; }
   .feat {
     position: relative; overflow: hidden; display: block; text-decoration: none;
     padding: 2.4rem; border-radius: var(--radius);
@@ -357,21 +333,6 @@ const faqSchema = {
   .area p { font-size: 1.02rem; color: var(--ink-soft); margin: 0; }
   .area-link { display: inline-flex; align-items: center; gap: .35rem; margin-top: .9rem; font-weight: 700; font-size: .98rem; color: var(--green-700); text-decoration: none; }
   .area-link:hover { color: var(--gold-deep); }
-
-  /* BLOG */
-  .blog-t { padding-top: 0; }
-  .blog-head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.4rem; padding-top: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
-  .blog-head h2 { margin: 0; }
-  .btn-ghost-dark { border: 1px solid var(--green-900); color: var(--green-900); background: transparent; }
-  .btn-ghost-dark .btn-ic { background: var(--green-900); color: var(--gold); }
-  .btn-ghost-dark:hover { background: var(--green-900); color: #fff; }
-  .blog-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
-  .blog-list a { display: flex; flex-direction: column; gap: .6rem; height: 100%; padding: 1.6rem; border-radius: var(--radius); background: var(--cream); border: 1px solid var(--line); text-decoration: none; transition: border-color .25s, transform .25s; }
-  .blog-list a:hover { border-color: var(--gold); transform: translateY(-4px); }
-  .bl-cat { font-size: .86rem; font-weight: 700; color: var(--gold-deep); }
-  .blog-list strong { font-size: 1.18rem; line-height: 1.35; color: var(--green-900); }
-  .bl-ex { color: var(--ink-soft); font-size: .98rem; flex: 1; }
-  .bl-more { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; color: var(--green-700); }
 
   /* ABOUT TEASER */
   .at-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 4.5rem; align-items: center; }
@@ -429,7 +390,6 @@ const faqSchema = {
     .fee-note { inset-inline-end: -12px; }
     .facts { grid-template-columns: 1fr 1fr; }
     .areas { grid-template-columns: 1fr 1fr; }
-    .blog-list { grid-template-columns: 1fr 1fr; }
     .at-grid, .v-grid, .fc-grid { grid-template-columns: 1fr; gap: 3rem; }
     .v-grid .section-head { position: static; }
     .timeline { grid-template-columns: 1fr 1fr; row-gap: 3rem; }
@@ -455,7 +415,6 @@ const faqSchema = {
     .areas { gap: .9rem; }
     .area { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; padding: 1.25rem; }
     .area-ic { grid-row: span 3; margin-bottom: 0; }
-    .blog-list { grid-template-columns: 1fr; }
     .area h3 { margin-bottom: .2rem; }
     .values li { padding: 1.2rem; }
     .feat { padding: 2rem; min-height: 0; }

@@ -1,0 +1,172 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FAQ from '../../components/FAQ.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+
+const faq = [
+  { q: 'אפשר לערער על פרופיל רפואי שנקבע בצו הראשון?', a: 'כן. מגישים בקשה בכתב עם מסמכים רפואיים עדכניים, בדרך כלל עד חודש מקביעת הפרופיל או מיד אחרי שינוי במצב הבריאותי. הבקשה נשלחת דרך האזור האישי באתר המתגייסים או בדוא״ל למיטב.' },
+  { q: 'מי שקיבל פטור רפואי יכול בכל זאת לשרת?', a: 'כן, בהתנדבות לפי סעיף 17 לחוק שירות ביטחון. כשהבקשה מאושרת, פרופיל 21 הופך לפרופיל 25, והמתנדב מקבל את אותן זכויות וחובות של חייל בשירות חובה.' },
+  { q: 'מעסיק רשאי לבקש ממני את הפרופיל הצבאי?', a: 'לא. חוק שוויון ההזדמנויות בעבודה אוסר על מעסיק לדרוש מעובד או ממועמד את הפרופיל הרפואי הצבאי או להשתמש בו. החריגים היחידים הם השב״כ והמוסד.' },
+  { q: 'אני גר בחו״ל. איך מסדירים מעמד מול צה״ל?', a: 'פונים ללשכת הגיוס, או לנציגות ישראל במדינה שבה אתם גרים, שמעבירה את הבקשה. כדאי לעשות זאת לפני הביקור הבא בארץ, כי מעמד לא מוסדר עלול לעכב את היציאה מישראל.' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+const paths = [
+  {
+    cls: 'p1', icon: 'doc', tag: 'הפרופיל לא משקף את המצב',
+    who: 'מלש״ב או חייל שקיבל פרופיל גבוה או נמוך ממה שמתאים לו',
+    steps: ['מסמכים רפואיים עדכניים', 'בקשה בכתב, עד חודש מקביעת הפרופיל', 'בדיקה מחודשת בוועדה רפואית'],
+    end: 'פרופיל מעודכן',
+  },
+  {
+    cls: 'p2', icon: 'pen', tag: 'המעמד לא מוסדר',
+    who: 'מי שגדל בחו״ל, ביקש פטור או דחייה, או קיבל החלטה שרוצים לבטל',
+    steps: ['בירור המעמד הנוכחי מול לשכת הגיוס', 'בקשה לפי סעיף 36: פטור, דחייה או קיצור שירות', 'זכות טיעון לפני ביטול פטור או דחייה'],
+    end: 'מעמד ברור, בלי הפתעות בשדה התעופה',
+  },
+  {
+    cls: 'p3', icon: 'handshake', tag: 'יש פטור, ורוצים לשרת',
+    who: 'צעירים עם מוגבלות שקיבלו פרופיל 21 ורוצים ללבוש מדים',
+    steps: ['הצהרת מתנדב וויתור רפואי', 'צו ראשון ושיבוץ', 'גיוס כמתנדב, פרופיל 25'],
+    end: 'שירות עם זכויות של חייל',
+  },
+];
+---
+<Base
+  title="פטור, פרופיל והתנדבות לצה״ל | רגינה דובינסקי"
+  description="הסדרת מעמד צבאי מול צה״ל: ערעור על פרופיל רפואי, בקשות פטור ודחייה, מעמד בן מהגרים, וליווי צעירים עם מוגבלות ומשפחותיהם בהתנדבות ובגיוס לצה״ל."
+  schema={[faqSchema]}
+>
+  <PageHero
+    crumb="משרד הביטחון / דיני צבא"
+    eyebrow="דיני צבא ומעמד צבאי"
+    title="מול לשכת הגיוס,<br /><em>עם תיק מסודר</em>"
+    lead="פטור, דחייה, פרופיל שצריך לשנות, או צעיר עם מוגבלות שרוצה דווקא להתגייס. רגינה דובינסקי מלווה משפחות וצעירים בהסדרת המעמד הצבאי מול צה״ל, בכתב ובוועדות."
+  />
+
+  <section class="section">
+    <div class="container art-grid">
+      <article class="prose">
+        <div class="answer-box">
+          <p><strong>בקצרה:</strong> הסדרת מעמד צבאי היא כל פעולה מול צה״ל שקובעת אם, מתי ובאיזה מסלול משרתים: ערעור על פרופיל רפואי, בקשת פטור או דחייה לפי סעיף 36 לחוק שירות ביטחון, מעמד בן מהגרים, או התנדבות לפי סעיף 17 של מי שקיבל פטור. לכל מסלול מועדים ומסמכים משלו.</p>
+        </div>
+
+        <p>הורים רבים בטוחים שפטור מצה״ל הוא סוף הסיפור. בפועל החוק עובד בשני הכיוונים: הוא מאפשר לצאת מהשירות או לדחות אותו, והוא מאפשר גם למי שקיבל פטור רפואי להתגייס בכל זאת. רוב הפניות למשרד בתחום הזה מגיעות בדיוק מהנקודה שבה המשפחה לא יודעת לאיזה צד היא שייכת.</p>
+        <p>הסדרת מעמד צבאי מתחילה בשאלה פשוטה: מה כתוב היום בתיק של המלש״ב או החייל, ומה צריך להיות כתוב בו. מכאן נגזר המסלול.</p>
+      </article>
+
+      <aside class="side">
+        <div class="side-card">
+          <p class="side-title">שיחה על מעמד צבאי</p>
+          <p>ספרו מה המצב בתיק היום. רגינה תבדוק איזה מסלול מתאים ומה המועד הקרוב.</p>
+          <a class="btn btn-gold" href={`tel:${site.phoneIntl}`}><span dir="ltr">{site.phone}</span><span class="btn-ic"><Icon name="phone" size={17} /></span></a>
+          <a class="side-link" href="/צור-קשר/">או השאירו פרטים <Icon name="arrow" size={16} /></a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- INFOGRAPHIC: decision paths -->
+    <div class="container">
+      <figure class="paths reveal" aria-labelledby="paths-cap">
+        <figcaption id="paths-cap">
+          <span class="eyebrow">מפת מסלולים</span>
+          <strong>איפה אתם עומדים, ולאן ממשיכים</strong>
+        </figcaption>
+        <ol class="path-list">
+          {paths.map((p) => (
+            <li class={p.cls}>
+              <span class="pa-ic"><Icon name={p.icon} size={30} /></span>
+              <span class="pa-tag">{p.tag}</span>
+              <span class="pa-who">{p.who}</span>
+              <ol class="pa-steps">
+                {p.steps.map((s) => <li>{s}</li>)}
+              </ol>
+              <span class="pa-end"><Icon name="check" size={16} />{p.end}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="paths-note">המקור: חוק שירות ביטחון [נוסח משולב], התשמ״ו-1986 (סעיפים 17, 36 ו-38), ומידע של כל זכות על צו ראשון ופטור משירות. הנהלים עצמם מתעדכנים מעת לעת.</p>
+      </figure>
+    </div>
+
+    <div class="container art-grid">
+      <article class="prose">
+        <h2>פרופיל רפואי: מה המספר אומר ואיך משנים אותו</h2>
+        <p>הפרופיל שנקבע בצו הראשון מכתיב לאן אפשר לשבץ את המלש״ב. פרופיל 97 הוא כשירות מלאה, פרופילים 45 עד 82 מגבילים את סוג התפקידים, פרופיל 24 הוא אי כשירות זמנית, ופרופיל 21 הוא פטור מטעמים רפואיים או נפשיים.</p>
+        <p>מי שחושב שהפרופיל לא נכון יכול לבקש לשנות אותו. מגישים בקשה בכתב, עם מסמכים רפואיים עדכניים, בדרך כלל עד חודש מקביעת הפרופיל או מיד אחרי שהמצב הבריאותי השתנה. בקשה כזו מצליחה כשהמסמכים עונים על השאלה שהוועדה שואלת: איך המצב משפיע על היכולת לשרת. בתחום הנפשי, למשל, הדרך עוברת בדרך כלל במכתב מפסיכיאטר או פסיכולוג אזרחי ואחר כך בבדיקה של קב״ן.</p>
+
+        <h2>פטור, דחייה והסדרת מעמד צבאי מחו״ל</h2>
+        <p>סעיף 36 לחוק שירות ביטחון מסמיך את שר הביטחון לפטור משירות, לקצר אותו או לדחות אותו מטעמים שונים, ובהם השכלה, משפחה, כלכלה ו״טעמים אחרים״. זה הבסיס לרוב הבקשות שאינן רפואיות. סעיף 38 קובע שאפשר לבטל פטור או דחייה, למשל כשהנסיבות השתנו, אבל ברוב המקרים רק אחרי שניתנה לאדם הזדמנות לטעון את טענותיו. שם עורך דין יכול לשנות את התוצאה.</p>
+        <p>יש גם מסלולים עם כללים משלהם. פטור מטעמי מצפון נבחן בוועדה מיוחדת שמראיינת את המבקש, ואת הבקשה מגישים עד 90 ימים לפני מועד הגיוס. צעירים על הרצף האוטיסטי מקבלים פטור אוטומטי או דרך ועדה, ומי שרוצה בכל זאת להתגייס יכול לעשות זאת במסלול ייעודי.</p>
+        <p>מקרה נפוץ אחר הוא צעירים שגדלו בחו״ל. ילד שעזב את הארץ עם הוריו לפני גיל 16 יכול לקבל מעמד בן מהגרים, שדוחה את השירות כל עוד מרכז החיים של המשפחה נשאר בחו״ל. המעמד הזה מוגבל במספר הימים בשנה שאפשר לשהות בארץ, וחריגה ממנו עלולה לבטל אותו. מי שלא הסדיר מעמד בכלל עלול לגלות את זה רק בביקורת הגבולות, כשהיציאה מהארץ מתעכבת.</p>
+
+        <h2>גיוס לבעלי מוגבלויות: התנדבות עם פרופיל 21</h2>
+        <p>סעיף 17 לחוק מאפשר למי שאינו חייב בשירות להתנדב. צעיר עם פטור רפואי שהבקשה שלו אושרה מקבל פרופיל 25, וסעיף 17(ד) קובע שיש לו אותן זכויות וחובות של חייל בשירות חובה. לפי משרד הבריאות, מתנדבים כאלה זכאים גם להטבות השחרור של חיילים.</p>
+        <p>לצד ההתנדבות הישירה פועלות תוכניות ליווי. ״שילוב במדים״ של משרד הרווחה מיועדת לצעירים בגילים 16 עד 26 שקיבלו פטור בגלל מוגבלות, ומופעלת דרך עמותות כמו אקים ואלווין. ״גדולים במדים״ של עמותת יד לילד המיוחד משלבת צעירים עם אוטיזם, מוגבלות שכלית ושיתוק מוחין בבסיסי צה״ל.</p>
+        <div class="callout"><p>כדאי לברר מראש באיזה מעמד השירות נעשה. מתנדב שגויס כחייל מכוסה, אם ייפגע בשירות, בחוק הנכים, והוא יכול להגיש <a href="/משרד-הביטחון/קצין-תגמולים/">תביעה להכרה מול קצין התגמולים</a>. במסגרות התנדבות אזרחיות המצב עשוי להיות שונה.</p></div>
+
+        <h2>מה הפטור לא אמור לגרור אחריו</h2>
+        <p>משפחות חוששות שפטור רפואי או נפשי ילווה את הילד שנים. יש לזה גבולות בחוק: מעסיק אינו רשאי לדרוש מעובד או ממועמד את הפרופיל הצבאי או להשתמש בו, למעט השב״כ והמוסד. בפטור של צעירים על הרצף האוטיסטי, תעודת הפטור עצמה לא מציינת שניתן מטעמים נפשיים. מי שנפגע בגלל הפרופיל שלו יכול לפעול לפי חוק שוויון ההזדמנויות בעבודה.</p>
+
+        <h2>איך רגינה עוזרת בתיקי דיני צבא</h2>
+        <ul>
+          <li>בדיקת התיק הצבאי וזיהוי המסלול והמועד הרלוונטיים.</li>
+          <li>בקשות לשינוי פרופיל, עם מסמכים רפואיים שבנויים לשאלה של הוועדה.</li>
+          <li>בקשות פטור, דחייה וקיצור שירות, וטיעון לפני ביטול פטור.</li>
+          <li>הסדרת מעמד של צעירים שגדלו בחו״ל ומעמד בן מהגרים.</li>
+          <li>ליווי צעירים עם מוגבלות ומשפחותיהם בהליך ההתנדבות לצה״ל.</li>
+        </ul>
+        <p>הורים לילד עם מוגבלות מכירים לרוב את הביטוח הלאומי עוד לפני שמגיע הצו הראשון. אם הילד עדיין מתחת לגיל 18, שווה לוודא שהזכויות בתחום <a href="/תביעות-ביטוח-לאומי/ילד-נכה/">גמלת ילד נכה</a> ממוצות, כי המסמכים מהתיק הזה משמשים לעיתים גם מול צה״ל. אפשר לקרוא עוד <a href="/אודות/">על הדרך שבה רגינה מלווה כל תיק</a>, או לפנות ישירות דרך <a href="/צור-קשר/">טופס הפנייה</a>.</p>
+      </article>
+    </div>
+
+    <div class="narrow faq-wrap reveal">
+      <FAQ items={faq} title="שאלות על מעמד צבאי וגיוס" />
+    </div>
+  </section>
+
+  <CtaBand title="לפני הצו או הוועדה הבאה, כדאי לדבר" />
+</Base>
+
+<style>
+  .art-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 4rem; align-items: start; }
+  .side { position: sticky; top: 7rem; }
+  .side-card { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; display: grid; gap: 1rem; }
+  .side-title { font-weight: 800; font-size: 1.25rem; color: var(--green-900); margin: 0; }
+  .side-card p { margin: 0; color: var(--ink-soft); }
+  .side-card .btn { justify-content: space-between; }
+  .side-link { display: inline-flex; align-items: center; gap: .4rem; color: var(--green-700); font-weight: 700; text-decoration: none; }
+
+  .paths { margin: 4rem 0; padding: 2.6rem; border-radius: var(--radius); background: var(--cream); border: 1px solid var(--line); }
+  .paths figcaption { margin-bottom: 2rem; }
+  .paths figcaption .eyebrow { margin-bottom: .4rem; }
+  .paths figcaption strong { display: block; font-size: clamp(1.5rem, 2.6vw, 2rem); color: var(--green-900); }
+  .path-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .path-list > li { position: relative; display: flex; flex-direction: column; gap: .7rem; padding: 1.6rem; border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: 0 14px 30px -24px rgba(8,33,30,.5); }
+  .pa-ic { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; color: var(--gold); background: radial-gradient(120% 120% at 30% 20%, var(--green-600) 0%, var(--green-900) 55%, var(--green-950) 100%); box-shadow: inset 0 0 0 1px rgba(195,160,92,.38); }
+  .pa-tag { font-weight: 800; font-size: 1.2rem; color: var(--green-900); line-height: 1.3; }
+  .pa-who { font-size: .95rem; color: var(--ink-soft); line-height: 1.5; min-height: 3em; }
+  .pa-steps { list-style: none; padding: 0; margin: .3rem 0 0; display: grid; gap: 0; flex: 1; align-content: start; }
+  .pa-steps li { position: relative; padding: .55rem 1.6rem .55rem 0; font-size: .98rem; color: var(--ink); line-height: 1.45; }
+  .pa-steps li::before { content: ''; position: absolute; inset-inline-start: .3rem; top: .95rem; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--gold); background: #fff; }
+  .pa-steps li:not(:last-child)::after { content: ''; position: absolute; inset-inline-start: calc(.3rem + 6px); top: 1.6rem; bottom: -.5rem; width: 2px; background: rgba(195,160,92,.45); transform: translateX(50%); }
+  .pa-end { display: flex; align-items: center; gap: .45rem; margin-top: .4rem; padding: .7rem .9rem; border-radius: 12px; background: var(--green-900); color: #fff; font-weight: 700; font-size: .95rem; }
+  .pa-end :global(svg) { color: var(--gold); flex: none; }
+  .p3 { border-color: rgba(195,160,92,.6) !important; }
+  .paths-note { margin: 1.4rem 0 0; font-size: .9rem; color: var(--ink-soft); }
+  .faq-wrap { margin-top: 4rem; }
+
+  @media (max-width: 1020px) {
+    .art-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .side { position: static; order: 2; }
+    .path-list { grid-template-columns: 1fr; }
+    .pa-who { min-height: 0; }
+  }
+  @media (max-width: 560px) { .paths { padding: 1.5rem; } .path-list > li { padding: 1.3rem; } }
+</style>
