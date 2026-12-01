@@ -2,6 +2,17 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "reginalaw.vercel.app"
+        }
+      ],
+      "destination": "https://nezikin-lawoffice.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/wp-sitemap.xml",
       "destination": "/sitemap-index.xml",
       "permanent": true
