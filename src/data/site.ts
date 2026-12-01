@@ -1,7 +1,7 @@
 export const site = {
   name: 'רגינה דובינסקי, משרד עורכי דין',
   shortName: 'עו"ד רגינה דובינסקי',
-  url: 'https://reginalaw.vercel.app',
+  url: 'https://nezikin-lawoffice.com',
   phone: '054-2453321',
   phoneIntl: '+972542453321',
   whatsapp: '972542453321',
