@@ -15,15 +15,13 @@ import office from '../assets/regina-office.jpg';
 const facts = [
   { icon: 'user', title: 'רגינה בעצמה', text: 'מכירה כל תיק לעומק' },
   { icon: 'scale', title: 'ייצוג בוועדות', text: 'רפואיות ועררים' },
-  { icon: 'handshake', title: 'תנאים בכתב', text: 'מסודרים מראש, לפני שמתחילים' },
+  { icon: 'doc', title: '15 שנות ניסיון', text: 'בעולם התרופות' },
   { icon: 'shield', title: 'פוסט טראומה', text: 'הכרה מול קצין התגמולים' },
 ];
 
 const areas = [
-  { icon: 'wheel', title: 'נכות כללית', text: 'קצבה למי שהמחלה או הפציעה פגעו ביכולת להשתכר. כאן נקבע הרבה בוועדה הרפואית ובהכנה אליה.' },
   { icon: 'heart', title: 'סיעוד ושירותים מיוחדים', text: 'גמלאות של הביטוח הלאומי למי שזקוק לעזרה בפעולות היום־יום, בבית או מחוצה לו.', href: '/תביעות-ביטוח-לאומי/עורך-דין-לתביעות-סיעוד/' },
   { icon: 'shield', title: 'מעמד צבאי וגיוס', text: 'פטור, פרופיל רפואי והסדרת מעמד מול צה״ל, וגם התנדבות לשירות של צעירים עם מוגבלות.', href: '/משרד-הביטחון/דיני-צבא/' },
-  { icon: 'pen', title: 'ייפוי כוח מתמשך', text: 'מסמך שקובע היום מי יחליט בשבילכם אם יום אחד לא תוכלו, בלי לחכות למינוי אפוטרופוס.', href: '/ייפוי-כוח/מהו-ייפוי-כוח-מתמשך/' },
 ];
 
 const steps = [
@@ -127,8 +125,8 @@ const faqSchema = {
         </a>
         <a class="feat feat-alt reveal" href="/תביעות-ביטוח-לאומי/ילד-נכה/">
           <span class="feat-ic"><Icon name="child" size={30} /></span>
-          <h3>גמלת ילד נכה</h3>
-          <p>ליווי הורים בתביעה לביטוח הלאומי: מה מזכה, איך מתכוננים לוועדה ומה עושים כשהגמלה נמוכה ממה שמגיע.</p>
+          <h3>נכות כללית וגמלת ילד נכה</h3>
+          <p>קצבת נכות למי שמחלה או פציעה פגעו ביכולת שלו להשתכר, וגמלה להורים לילד עם מוגבלות. בשתיהן אנחנו מכינים אתכם לוועדה הרפואית, ומגישים ערר כשההחלטה לא משקפת את המצב.</p>
           <span class="feat-more">לעמוד ילד נכה <Icon name="arrow" size={18} /></span>
         </a>
       </div>
@@ -156,8 +154,9 @@ const faqSchema = {
       <div class="at-copy reveal">
         <p class="eyebrow">על המשרד</p>
         <h2>תיק אחד, עורכת דין אחת, מההתחלה עד הסוף</h2>
-        <p>במשרד של רגינה דובינסקי לא מעבירים אתכם בין מתמחים ומזכירות. רגינה פוגשת אתכם, קוראת את התיק הרפואי בעצמה ובונה איתכם את דרך הפעולה, ומעדכנת אותה כשמשהו משתנה בדרך.</p>
-        <p>מאחוריה עומדים יועצים רפואיים ומקצועיים שהמשרד עובד איתם, כך שחוות דעת או בדיקה נוספת לא מעכבות את התיק.</p>
+        <p>רגינה מביאה איתה ניסיון של 15 שנה בעולם התרופות. היא יודעת לקרוא תיק רפואי ולנתח אותו: מה כתוב בו, מה חסר, ואיזו בדיקה או חוות דעת צריך להשלים.</p>
+        <p>מהשנים האלה באה גם ההיכרות עם מובילי דעה בעולם הרפואי. לצידם עובד איתנו צוות יועצים מקצועיים, שאנחנו נעזרים בו כשהתיק דורש זאת.</p>
+        <p>אנחנו משרד בוטיק. רגינה מייצגת כל לקוח באופן אישי מתחילת התביעה ועד סופה. יחד אתכם אנחנו מגבשים דרך פעולה שמתאימה לתיק, ומעדכנים אותה כשמשהו משתנה.</p>
         <blockquote>״הוועדה רואה אתכם חצי שעה. התפקיד שלי הוא שבחצי השעה הזאת יהיה מולה כל מה שצריך.״</blockquote>
         <a class="btn btn-green" href="/אודות/"><span>להכיר את רגינה</span><span class="btn-ic"><Icon name="arrow" size={18} /></span></a>
       </div>
@@ -325,7 +324,7 @@ const faqSchema = {
   .feat h3 { font-size: 1.9rem; }
   .feat p { color: rgba(255,255,255,.8); max-width: 440px; }
   .feat-more { display: inline-flex; align-items: center; gap: .5rem; color: var(--gold); font-weight: 700; }
-  .areas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .areas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .area { padding: 1.8rem; border-radius: var(--radius); background: var(--cream); border: 1px solid var(--line); }
   .area-ic { width: 62px; height: 62px; border-radius: 18px; display: grid; place-items: center; flex: none; position: relative; color: var(--gold); background: radial-gradient(120% 120% at 30% 20%, var(--green-600) 0%, var(--green-900) 55%, var(--green-950) 100%); box-shadow: inset 0 0 0 1px rgba(195,160,92,.38), inset 0 1px 0 rgba(255,255,255,.08), 0 12px 22px -14px rgba(8,33,30,.75); margin: 5px 5px 1.4rem; }
   .area-ic::after { content: ''; position: absolute; inset: -5px; border-radius: 22px; border: 1px solid rgba(195,160,92,.35); pointer-events: none; }
