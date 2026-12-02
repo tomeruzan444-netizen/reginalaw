@@ -1,11 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import { site, subjects } from '../data/site';
-interface Props { compact?: boolean }
-const { compact = false } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 7);
 ---
-<form class:list={['cform', { compact }]} data-wa={site.whatsapp} novalidate>
+<form class="cform" data-wa={site.whatsapp} data-to={site.email} novalidate>
   <div class="row">
     <label>
       <span>שם מלא</span>
@@ -22,26 +20,21 @@ const uid = Math.random().toString(36).slice(2, 7);
       {subjects.map((s) => <option>{s}</option>)}
     </select>
   </label>
-  {!compact && (
-    <label>
-      <span>כמה מילים על המקרה (לא חובה)</span>
-      <textarea name="message" rows="4"></textarea>
-    </label>
-  )}
   <label class="consent">
     <input type="checkbox" name="consent" required id={`c-${uid}`} />
-    <span>קראתי את <a href="/privacy-policy/" target="_blank">מדיניות הפרטיות</a> ואני מסכים/ה שיחזרו אליי.</span>
+    <span>קראתי את <a href="/privacy-policy/" target="_blank">מדיניות הפרטיות</a> ואפשר לחזור אליי.</span>
   </label>
+  <div class="hp" aria-hidden="true"><label>אתר<input name="_honey" type="text" tabindex="-1" autocomplete="off" /></label></div>
   <button class="btn btn-gold" type="submit">
-    <span>שליחה בוואטסאפ</span>
+    <span>שליחת הפנייה</span>
     <span class="btn-ic"><Icon name="arrow" size={18} /></span>
   </button>
-  <p class="form-note" role="status" aria-live="polite">אחרי הלחיצה ייפתח וואטסאפ עם ההודעה מוכנה. אפשר גם להתקשר: <a href={`tel:${site.phoneIntl}`} dir="ltr">{site.phone}</a></p>
+  <p class="form-note" role="status" aria-live="polite">רגינה חוזרת לכל פנייה בעצמה. אפשר גם להתקשר: <a href={`tel:${site.phoneIntl}`} dir="ltr">{site.phone}</a></p>
 </form>
 
 <script>
   document.querySelectorAll<HTMLFormElement>('.cform').forEach((form) => {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(form);
       const note = form.querySelector('.form-note')!;
@@ -60,16 +53,51 @@ const uid = Math.random().toString(36).slice(2, 7);
         'טלפון: ' + phone,
         'נושא: ' + fd.get('subject'),
       ];
-      const msg = String(fd.get('message') || '').trim();
-      if (msg) lines.push('פרטים: ' + msg);
-      window.open('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-      note.textContent = 'וואטסאפ נפתח בחלון חדש. אם לא נפתח, התקשרו אלינו ישירות.';
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      if (btn.disabled) return;
+      btn.disabled = true;
+      note.textContent = 'שולחים את הפנייה...';
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 20000);
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/' + form.dataset.to, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            שם: name,
+            טלפון: phone,
+            נושא: fd.get('subject'),
+            עמוד: decodeURI(location.pathname),
+            _subject: 'פנייה חדשה מהאתר: ' + name,
+            _template: 'table',
+            _captcha: 'false',
+            _honey: fd.get('_honey'),
+          }),
+          signal: ctrl.signal,
+        });
+        const d = await r.json();
+        // FormSubmit answers 200 with success:"false" when the address is not activated yet
+        if (!r.ok || String(d.success) !== 'true') throw new Error('send');
+        form.reset();
+        note.textContent = 'הפנייה נשלחה. רגינה תחזור אליכם.';
+      } catch {
+        note.classList.add('err');
+        const a = document.createElement('a');
+        a.href = 'https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n'));
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'שליחת אותה הודעה בוואטסאפ';
+        note.replaceChildren('לא קיבלנו אישור שהפנייה נשלחה. הפרטים עדיין בטופס. אפשר לנסות שוב, או: ', a);
+      } finally {
+        clearTimeout(timer);
+        btn.disabled = false;
+      }
     });
   });
 </script>
 
 <style>
-  .cform { display: grid; gap: 1rem; }
+  .cform { position: relative; display: grid; gap: 1rem; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   label { display: grid; gap: .4rem; font-weight: 600; font-size: 1rem; color: var(--green-900); }
   input, select, textarea {
@@ -83,7 +111,9 @@ const uid = Math.random().toString(36).slice(2, 7);
   .consent { display: flex; gap: .65rem; align-items: flex-start; font-weight: 400; font-size: .95rem; color: var(--ink-soft); }
   .consent input { width: 20px; height: 20px; margin-top: .25rem; accent-color: var(--green-700); flex: none; padding: 0; }
   .consent a { color: var(--green-700); }
+  .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .cform .btn { justify-self: start; }
+  .cform .btn:disabled { opacity: .6; cursor: wait; }
   .form-note { margin: 0; font-size: .92rem; color: var(--ink-soft); }
   .form-note a { color: var(--green-700); font-weight: 700; white-space: nowrap; }
   .form-note.err { color: #b3261e; font-weight: 600; }
