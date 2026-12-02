@@ -1,0 +1,179 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FAQ from '../../components/FAQ.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+
+const faq = [
+  { q: 'לא נפצעתי בגוף, אבל הייתי שם. אפשר לתבוע?', a: 'כן, אפשר להגיש תביעה גם על פגיעה נפשית בלבד. מצרפים תיעוד של הטיפול הנפשי, ואם הפגיעה נגרמה מסדרת אירועים ממלאים גם טופס 577.' },
+  { q: 'נפגעתי בפיגוע בחו״ל. החוק חל עליי?', a: 'ייתכן שכן, אם הפגיעה כוונה נגד ישראל או העם היהודי, ובתנאים מסוימים גם כשביצע אותה ארגון שזו אחת ממטרותיו המוצהרות. נבדקים גם המעמד שלכם בישראל ותשלומים שקיבלתם ממדינה אחרת.' },
+  { q: 'גם הרכב נפגע. תובעים הכול באותו טופס?', a: 'לא. נזק לרכוש נתבע בנפרד, מול קרן הפיצויים ברשות המסים. התביעה בביטוח הלאומי עוסקת בפגיעה בגוף ובנפש.' },
+  { q: 'נפגעתי כחייל בשירות. לאן פונים?', a: 'למשרד הביטחון. חיילים ואנשי כוחות הביטחון שנפגעו בפעולת איבה מקבלים את תגמולי הנכות שלהם מאגף השיקום, ולא מהביטוח הלאומי.' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+// swimlanes: who holds the file at each stage
+const lanes = [
+  { who: 'אתם', col: 1, span: 1, text: 'מגישים טופס 580 ומסמכים', time: 'תוך שנה מיום הפגיעה' },
+  { who: 'הביטוח הלאומי', col: 2, span: 1, text: 'מעביר את התביעה הלאה', time: 'בלי פנייה נוספת שלכם' },
+  { who: 'הרשות המאשרת', col: 3, span: 1, text: 'קובעת אם זו פגיעת איבה', time: 'תוך 3 חודשים, אלא אם הוארך' },
+  { who: 'ועדה רפואית', col: 4, span: 1, text: 'קובעת דרגת נכות', time: 'ערר: 60 ימים מההודעה' },
+];
+---
+<Base
+  title="מהפגיעה ועד ההכרה: זכויות ומועדים | רגינה דובינסקי"
+  description="נפגעי פעולות איבה מול הביטוח הלאומי: הגשה תוך שנה, הכרה ברשות המאשרת, פגיעה נפשית, תגמולים ודרגות נכות, ערר ובחירה בין גמלאות. ליווי עו״ד רגינה דובינסקי."
+  schema={[faqSchema]}
+>
+  <PageHero
+    crumb="נפגעי פעולות איבה"
+    eyebrow="פגיעת איבה וביטוח לאומי"
+    title="קודם מטפלים בפגיעה,<br /><em>ואת התביעה נבנה יחד</em>"
+    lead="תושבים ואזרחים שנפגעו בפיגוע, מירי או מרקטה זכאים להכרה ולתגמולים לפי חוק מיוחד. אנחנו מלווים את הדרך מהטופס הראשון, דרך ההכרה באירוע ועד הוועדה הרפואית."
+  />
+
+  <section class="section">
+    <div class="container art-grid">
+      <article class="prose">
+        <div class="answer-box">
+          <p><strong>בקצרה:</strong> נפגעי פעולות איבה מגישים לביטוח הלאומי תביעה להכרה תוך שנה מיום הפגיעה. הרשות המאשרת במשרד הביטחון קובעת אם האירוע הוא פגיעת איבה. אחרי ההכרה, ועדה רפואית קובעת דרגת נכות: 10% עד 19% מזכים במענק, ומ-20% משולם תגמול חודשי.</p>
+        </div>
+
+        <p>טיפול נפשי אפשר להתחיל היום, בלי טופס ובלי הכרה. זה הדבר הראשון שאנחנו אומרים למי שמתקשר אחרי אירוע.</p>
+        <p>התביעה של נפגעי פעולות איבה יכולה להיבנות במקביל. המסמכים שנוצרים בימים הראשונים, מחדר המיון, מהמשטרה ומהמטפל, הם גם הבסיס שלה.</p>
+
+        <h2>טיפול ותמיכה שלא מחכים להכרה</h2>
+        <p>הביטוח הלאומי מממן סיוע מיידי לנפגעי חרדה בלי הגשת תביעה. מי שנכח באירוע איבה יכול לקבל במרכז חוסן 12 מפגשים של טיפול ממוקד בטראומה, ולפי הצורך עד 24.</p>
+        <ul class="lines">
+          <li><span>מרכז חוסן ארצי</span><a href="tel:*5486" dir="ltr">*5486</a></li>
+          <li><span>נט״ל, קו סיוע נפשי בכל שעה</span><a href="tel:*3362" dir="ltr">*3362</a></li>
+          <li><span>ער״ן, עזרה ראשונה נפשית</span><a href="tel:1201" dir="ltr">1201</a></li>
+          <li><span>הביטוח הלאומי, קו לסיוע מיידי</span><a href="tel:026269999" dir="ltr">02-6269999</a></li>
+        </ul>
+      </article>
+
+      <aside class="side">
+        <div class="side-card">
+          <p class="side-title">נפגעתם, או שקרוב נפגע</p>
+          <p>ספרו לנו מתי ואיפה זה קרה ומה כבר תועד. נבדוק מה המועד ומה להשלים.</p>
+          <a class="btn btn-gold" href={`tel:${site.phoneIntl}`}><span dir="ltr">{site.phone}</span><span class="btn-ic"><Icon name="phone" size={17} /></span></a>
+          <a class="side-link" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">או כתבו בוואטסאפ <Icon name="arrow" size={16} /></a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="container art-grid">
+      <article class="prose">
+        <h2>אילו אירועים נחשבים פגיעת איבה</h2>
+        <p>החוק כולל פגיעה מפעולת איבה של כוחות אויב, פגיעה בשגגה בגלל פעולה כזאת, פגיעה מנשק שיועד לה, ומעשה אלימות על רקע לאומני שמקורו בסכסוך הישראלי ערבי.</p>
+        <p>התנאי השני הוא המעמד בישראל. זכאים תושבים ואזרחים, מי שנכנס לישראל כחוק, ובמקרים מסוימים גם אחרים. אדם שנפגע בזמן שביצע פשע לא יוכר.</p>
+
+        <h2>תביעה להכרה: מה מצרפים</h2>
+        <p>מגישים את טופס 580, הודעה על פגיעה ותביעה להכרה, באתר או בסניף. לצידו אוספים:</p>
+        <ul>
+          <li>תיעוד רפואי או נפשי, מהביקור הראשון ועד היום.</li>
+          <li>אישור משטרה על פגיעה מפעולת איבה, כשהנפגעים באירוע לא היו רבים.</li>
+          <li>אישור של צה״ל, אם הפגיעה קרתה ביהודה ושומרון.</li>
+          <li>פרטים של מי שהיה לידכם ויכול לתאר מה קרה.</li>
+        </ul>
+        <p>בפגיעה נפשית הרצף חשוב במיוחד. אם פניתם לטיפול רק אחרי חודשים, אנחנו מבקשים גם מכתב של רופא המשפחה או של מי שליווה אתכם, שמתאר ממתי נראה השינוי.</p>
+      </article>
+    </div>
+
+    <!-- INFOGRAPHIC: who holds the file -->
+    <div class="container">
+      <figure class="relay reveal" aria-labelledby="relay-cap">
+        <figcaption id="relay-cap">
+          <span class="eyebrow">התיק עובר ידיים</span>
+          <strong>אצל מי נמצאת התביעה בכל שלב</strong>
+        </figcaption>
+        <ol class="r-grid">
+          {lanes.map((l) => (
+            <li style={`--c:${l.col}`}>
+              <span class="r-who">{l.who}</span>
+              <span class="r-track"><span class="r-box"><strong>{l.text}</strong><small>{l.time}</small></span></span>
+            </li>
+          ))}
+        </ol>
+        <p class="r-note">התרשים מציג ארבעה מסלולים אופקיים, ובכל שלב התביעה עוברת למסלול הבא. מקור: חוק התגמולים לנפגעי פעולות איבה, סעיפים 10 עד 12, המוסד לביטוח לאומי וכל זכות, 2026.</p>
+      </figure>
+    </div>
+
+    <div class="container art-grid">
+      <article class="prose">
+        <h2>כשהרשות המאשרת לא מכירה באירוע</h2>
+        <p>ההכרה היא תנאי מוקדם. בלעדיה הביטוח הלאומי לא דן בתגמולים, גם כשהפגיעה עצמה ברורה.</p>
+        <p>על הסירוב מגישים ערר בכתב לוועדת עררים שבראשה שופט, תוך 60 יום מהיום שבו הגיעה אליכם ההודעה.</p>
+        <div class="callout"><p>החלטת ועדת העררים היא סופית לפי החוק. את כל העדויות והמסמכים על האירוע צריך להביא אליה, ולא לשמור להמשך.</p></div>
+
+        <h2>התגמולים אחרי ההכרה</h2>
+        <p>בתקופת הטיפול, מי שלא יכול לעבוד ולא מקבל שכר עשוי לקבל תגמול טיפול רפואי. את הבקשה מגישים תוך שנה מהיום שבו נפגעה היכולת לעבוד. ב-2026 התקרה היא 1,730.33 ש״ח ליום.</p>
+        <p>אחר כך נקבעת דרגת הנכות. ליקויים קודמים, שלא קשורים לאירוע, לא נספרים. נכות קבועה של 10% עד 19% מזכה במענק חד־פעמי, ומ-20% בתגמול חודשי.</p>
+        <p>מי שמקבל תגמול חודשי יכול לפנות גם למחלקת השיקום בסניף, לאבחון תעסוקתי, לימודים או עזרה בחזרה לעבודה.</p>
+        <p>ערר על דרגת הנכות מוגש לוועדה רפואית לעררים תוך 60 ימים מקבלת ההודעה. ממנה אפשר לערער לבית הדין האזורי לעבודה בשאלה משפטית, תוך 60 ימים.</p>
+
+        <h2>הבחירה בין הגמלאות נעשית פעם אחת</h2>
+        <p>מי שנפגע בעבודה או בדרך אליה עשוי להיות זכאי גם לפי <a href="/תביעות-ביטוח-לאומי/עורך-דין-לענייני-תאונות-עבודה/">המסלול של תאונות עבודה</a>. על אותו אירוע לא מקבלים את שתי הגמלאות, וצריך לבחור.</p>
+        <p>אותו כלל חל על <a href="/תביעות-ביטוח-לאומי/נכות-כללית/">קצבת נכות כללית</a> שנובעת מאותה פגיעה. אם לא בחרתם, משולם התגמול לפי חוק נפגעי האיבה.</p>
+        <p>לבחירה יש חלון: שישה חודשים מההודעה על החלטת הרשות, ולנכים גם שלושה חודשים מההודעה על דרגת נכות לצמיתות. אנחנו משווים את המסלולים לפני החתימה, לפי השכר, האחוזים וההטבות הנלוות.</p>
+
+        <h2>מה אנחנו מכינים לוועדה הרפואית</h2>
+        <p>אנחנו קוראים את התיק הרפואי מתחילתו ומפרידים בין מה שהיה לפני האירוע לבין מה שהתחיל אחריו. כשהקו הזה לא מוסבר, הוועדה עלולה לשייך החמרה למצב קודם.</p>
+        <p>לקראת הוועדה נרשום יחד מה השתנה בשינה, בעבודה ובבית. אתם לא צריכים לספר אצלנו את האירוע שוב ושוב כדי שנתחיל לעבוד.</p>
+        <p>מי שנפגע בשירות צבאי או במילואים פונה למסלול אחר. ריכזנו אותו בעמוד על <a href="/משרד-הביטחון/קצין-תגמולים/">הכרה בפגיעה מהשירות</a>.</p>
+        <p>כדי שנבדוק תביעה של נפגעי איבה, <a href="/צור-קשר/">כתבו לנו</a> את תאריך האירוע ואם כבר קיבלתם החלטה. נתחיל מהמועד הקרוב ביותר.</p>
+      </article>
+    </div>
+
+    <div class="narrow faq-wrap reveal">
+      <FAQ items={faq} title="מה נפגעים ומשפחות שואלים" />
+    </div>
+  </section>
+
+  <CtaBand title="אפשר להתחיל בשיחה קצרה" text="מספיק תאריך, מקום ומה כבר תועד. נגיד לכם מה המועד הקרוב ואילו מסמכים להשיג קודם." />
+</Base>
+
+<style>
+  .art-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 4rem; align-items: start; }
+  .art-grid + .art-grid { margin-top: 1rem; }
+  .side { position: sticky; top: 7rem; }
+  .side-card { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; display: grid; gap: 1rem; }
+  .side-card p { margin: 0; color: var(--ink-soft); }
+  .side-card .side-title { font-weight: 800; font-size: 1.25rem; color: var(--green-900); }
+  .side-card .btn { justify-content: space-between; }
+  .side-link { display: inline-flex; align-items: center; gap: .4rem; color: var(--green-700); font-weight: 700; text-decoration: none; }
+
+  .lines { list-style: none; padding: 0; display: grid; gap: .6rem; }
+  .lines li { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 1.1rem; border-radius: 14px; background: var(--cream); border: 1px solid var(--line); }
+  .lines a { font-weight: 800; font-size: 1.15rem; color: var(--green-900); white-space: nowrap; }
+
+  .relay { margin: 4rem 0; padding: 2.6rem; border-radius: var(--radius); background: var(--green-900); color: #fff; }
+  .relay figcaption { margin-bottom: 1.6rem; }
+  .relay figcaption .eyebrow { margin-bottom: .4rem; color: var(--gold); }
+  .relay figcaption strong { display: block; font-size: clamp(1.5rem, 2.6vw, 2rem); color: #fff; }
+  .r-grid { list-style: none; padding: 0; margin: 0; }
+  .r-grid li { display: grid; grid-template-columns: 150px 1fr; align-items: center; border-top: 1px solid var(--line-dark); }
+  .r-who { font-weight: 700; color: var(--gold); }
+  .r-track { display: grid; grid-template-columns: repeat(4, 1fr); padding: .7rem 0; }
+  .r-box { grid-column: var(--c); display: grid; gap: .25rem; padding: .9rem 1rem; border-radius: 14px; background: rgba(255,255,255,.09); border-inline-start: 4px solid var(--gold); }
+  .r-box strong { font-size: 1.02rem; line-height: 1.35; }
+  .r-box small { font-size: .9rem; color: rgba(255,255,255,.8); }
+  .r-note { margin: 1.4rem 0 0; font-size: .92rem; color: rgba(255,255,255,.75); }
+  .faq-wrap { margin-top: 4rem; }
+
+  @media (max-width: 1020px) {
+    .art-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .side { position: static; order: 2; }
+  }
+  @media (max-width: 820px) {
+    .relay { padding: 1.5rem; }
+    .r-grid li { grid-template-columns: 1fr; padding-top: .7rem; }
+    .r-track { grid-template-columns: 1fr; }
+    .r-box { grid-column: 1; margin-inline-start: calc((var(--c) - 1) * 14px); }
+  }
+</style>

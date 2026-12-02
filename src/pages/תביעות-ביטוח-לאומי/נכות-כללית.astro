@@ -1,0 +1,193 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FAQ from '../../components/FAQ.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+
+const faq = [
+  { q: 'דיכאון, חרדה או פוסט טראומה נחשבים לנכות כללית?', a: 'כן. החוק מדבר על ליקוי גופני, שכלי או נפשי. בתיק נפשי מצרפים סיכומי טיפול ומעקב פסיכיאטרי, ומתארים גם איך המצב משפיע על העבודה ועל היום־יום.' },
+  { q: 'התביעה נדחתה בעבר. מתי מותר להגיש שוב?', a: 'אחרי שישה חודשים אפשר להגיש תביעה חוזרת. אם המצב הבריאותי החמיר, אפשר להגיש גם קודם, עם מסמכים שמראים מה השתנה.' },
+  { q: 'בן או בת הזוג עובדים. זה מבטל את הקצבה?', a: 'לא. ההכנסה של בן הזוג משפיעה על התוספת שמשולמת עבורו: נכון ל-2026, התוספת ניתנת אם הכנסתו החודשית אינה עולה על 7,848 ש״ח ברוטו והוא לא מקבל קצבה אחרת.' },
+  { q: 'אפשר לקבל החלטה בלי להופיע לפני הוועדה?', a: 'לפעמים. הוועדה יכולה להחליט על סמך המסמכים בלבד, ולכן התיק צריך לעמוד בפני עצמו כבר ביום ההגשה.' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+// weighted disability example: each impairment is taken from what is left after the previous one
+const parts = [
+  { label: 'גב תחתון', pct: 30, left: 100, add: 30 },
+  { label: 'לב', pct: 25, left: 70, add: 17.5 },
+  { label: 'סוכרת', pct: 20, left: 52.5, add: 10.5 },
+];
+const amounts = [
+  { d: '60%', v: '2,718' },
+  { d: '65%', v: '2,894' },
+  { d: '74%', v: '3,211' },
+  { d: '75% או 100%', v: '4,711' },
+];
+---
+<Base
+  title="איך נמדדת היכולת לעבוד ומה מגיע לכם | רגינה דובינסקי"
+  description="קצבת נכות כללית מהביטוח הלאומי: תנאי הסף, חישוב האחוזים המשוקללים, דרגות אי כושר וסכומים ל-2026, עבודה לצד הקצבה וערר תוך 60 ימים. ליווי עד הוועדה."
+  schema={[faqSchema]}
+>
+  <PageHero
+    crumb="נכות כללית"
+    eyebrow="קצבת נכות מהביטוח הלאומי"
+    title="האחוזים פותחים את הדלת,<br /><em>כושר העבודה קובע את הקצבה</em>"
+    lead="מחלה או פציעה שלא קשורה לעבודה ולא לצבא יכולה לזכות בקצבה חודשית. אנחנו בונים איתכם תיק שמראה את שני הצדדים: הרפואי, ומה שקרה ליכולת שלכם להתפרנס."
+  />
+
+  <section class="section">
+    <div class="container art-grid">
+      <article class="prose">
+        <div class="answer-box">
+          <p><strong>בקצרה:</strong> קצבת נכות כללית מגיעה לתושבי ישראל מגיל 18 ועד גיל פרישה, שנקבעה להם נכות רפואית של 60% לפחות, או 40% כשליקוי אחד מגיע ל-25%, ושכושרם להשתכר נפגע ב-50% לפחות. התשלום אחורה מוגבל ל-12 חודשים, ולכן כדאי להגיש בזמן.</p>
+        </div>
+
+        <p>במכתב ההחלטה מהביטוח הלאומי מופיעים שני מספרים, וקל לבלבל ביניהם. אחד הוא אחוז הנכות הרפואית. השני הוא דרגת אי הכושר, ורק הוא מתורגם לסכום.</p>
+        <p>בגלל זה אדם עם 70% רפואיים יכול להישאר בלי קצבת נכות כללית, ואדם עם 45% יכול לקבל אותה במלואה.</p>
+
+        <h2>מי עובר את תנאי הסף</h2>
+        <p>לפני שמדברים על אחוזים, נבדקים התושבות, הגיל וההכנסה מעבודה:</p>
+        <ul>
+          <li>אתם תושבי ישראל, מגיל 18 ועד גיל פרישה.</li>
+          <li>לא עבדתם, או שהכנסתם מעבודה פחות מ-8,261 ש״ח ברוטו בחודש (2026), במשך 90 ימים רצופים בתוך 15 החודשים שלפני התביעה.</li>
+          <li>ימים של דמי מחלה לא נספרים כהכנסה, אם צירפתם אישור מהמעסיק.</li>
+        </ul>
+        <p>אישה נשואה שלא עבדה תקופה ארוכה נבדקת במסלול אחר, של עקרת בית. שם נדרשים 50% נכות רפואית וירידה של 50% לפחות בתפקוד במשק הבית.</p>
+      </article>
+
+      <aside class="side">
+        <div class="side-card">
+          <p class="side-title">קיבלתם מכתב החלטה?</p>
+          <p>צלמו ושלחו לנו. נבדוק איזה משני המספרים הכשיל את התביעה ומתי נגמר המועד לערר.</p>
+          <a class="btn btn-gold" href={`tel:${site.phoneIntl}`}><span dir="ltr">{site.phone}</span><span class="btn-ic"><Icon name="phone" size={17} /></span></a>
+          <a class="side-link" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">או כתבו בוואטסאפ <Icon name="arrow" size={16} /></a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- INFOGRAPHIC: weighted disability -->
+    <div class="container">
+      <figure class="weigh reveal" aria-labelledby="weigh-cap">
+        <figcaption id="weigh-cap">
+          <span class="eyebrow">נכות משוקללת</span>
+          <strong>למה 30, 25 ו-20 הם 58 ולא 75</strong>
+        </figcaption>
+        <div class="w-bar" role="img" aria-label="פס של 100 אחוז. ליקוי בגב תופס 30, ליקוי בלב מוסיף 17.5, סוכרת מוסיפה 10.5. בסך הכול 58 אחוז, ונשארים 42.">
+          {parts.map((p, i) => <span class={`w-seg s${i + 1}`} style={`width:${p.add}%`}>{p.add}</span>)}
+          <span class="w-rest">42</span>
+        </div>
+        <ul class="w-list">
+          {parts.map((p, i) => (
+            <li><span class={`w-dot s${i + 1}`} aria-hidden="true"></span><strong>{p.label}, {p.pct}%</strong><span>{i === 0 ? 'הליקוי הגבוה נספר במלואו' : `${p.pct}% מתוך ${p.left} שנותרו`}</span><b>{p.add}</b></li>
+          ))}
+        </ul>
+        <p class="w-end">58% נמוך מ-60%, אבל יש כאן ליקוי של 25% ומעלה. לכן הרף הוא 40%, והתיק ממשיך לבדיקת אי הכושר.</p>
+        <p class="w-note">דוגמה להמחשה. שבר בתוצאה הסופית מעוגל כלפי מעלה, ויש ליקויים שלא נכללים בחישוב לנכות כללית. מקור: המוסד לביטוח לאומי וכל זכות.</p>
+      </figure>
+    </div>
+
+    <div class="container art-grid">
+      <article class="prose">
+        <h2>דרגת אי כושר: מה פקיד התביעות שואל</h2>
+        <p>אחרי הוועדה הרפואית התיק עובר לפקיד התביעות. הוא בודק עד כמה הליקוי פוגע ביכולת לעבוד ולהשתכר, לפי המלצת הרופא ולפעמים גם של פקיד השיקום.</p>
+        <p>בשלב הזה נבחנים גם גיל, השכלה ועבודות קודמות. כאב גב אצל מתכנתת ואצל רצף הוא אותו צילום, ושתי תשובות שונות לגמרי.</p>
+        <p>לכן אנחנו מצרפים לתיק תיאור של העבודה עצמה: כמה שעות עומדים, מה מרימים, מה כבר ניסיתם ולמה הפסקתם.</p>
+
+        <h2>סכומי הקצבה ב-2026</h2>
+        <p>אלה הסכומים החודשיים ליחיד מ-1.1.2026, לפי דרגת אי הכושר. 75% נחשבים כ-100%.</p>
+        <div class="amt-wrap">
+          <table class="amt">
+            <thead><tr><th scope="col">דרגת אי כושר</th><th scope="col">קצבה בחודש</th></tr></thead>
+            <tbody>{amounts.map((a) => <tr><th scope="row">{a.d}</th><td>{a.v} ש״ח</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>יש תוספות עבור בן זוג ועבור שני הילדים הראשונים, בכפוף לתנאים. הזכאות מתחילה בדרך כלל בתום 90 ימים מהמועד שבו נקבעה אי הכושר.</p>
+        <p>כשנקבעו 100% לחצי שנה ומעלה, היא מתחילה ביום ה-31. גם אז התשלום עצמו מתחיל ביום ה-91.</p>
+
+        <h2>לעבוד ולהמשיך לקבל קצבת נכות</h2>
+        <p>חזרה לעבודה לא מורידה את דרגת אי הכושר שנקבעה. לפי הביטוח הלאומי, השכר והקצבה יחד גבוהים תמיד מהקצבה לבדה.</p>
+        <p>מי שנקבעו לו 75% או 100% יכול להשתכר ב-2026 עד 6,916 ש״ח בחודש בלי שהקצבה תקטן. מעבר לזה היא יורדת בהדרגה. לדרגות הנמוכות יש חישוב אחר, ואנחנו בודקים אותו לפני שמגדילים משרה.</p>
+
+        <h2>מה כדאי שיהיה בתיק לפני ההגשה</h2>
+        <ol>
+          <li>סיכומים עדכניים מכל רופא מקצועי, גם על מחלות שנראות לכם משניות. כל ליקוי נכנס לשקלול.</li>
+          <li>רשימת תרופות מלאה, כולל תופעות לוואי שמפריעות לעבוד, כמו עייפות או קושי בריכוז.</li>
+          <li>תלושי שכר ואישורי מחלה, שמראים מתי ירדה ההכנסה.</li>
+          <li>מכתב ממעסיק על התאמות שנוסו או על הסיבה להפסקת העבודה.</li>
+        </ol>
+        <p>את רשימת התרופות רגינה קוראת בעין של מי שעבדה 15 שנה בעולם התרופות. היא בודקת אם הטיפול שמופיע בה מסביר את הקושי שאתם מתארים.</p>
+        <p>מי שנמצא בטיפולים אונקולוגיים ימצא אצלנו את <a href="/תביעות-ביטוח-לאומי/עורך-דין-תביעות-ביטוח-לאומי-סרטן/">סדר ההגשה לחולי סרטן</a>, כי שם כדאי להתחיל כמה תביעות במקביל.</p>
+
+        <h2>ערר: שתי החלטות, ובכל אחת 60 ימים</h2>
+        <p>על אחוז הנכות מגישים ערר לוועדה רפואית לעררים, אם נקבעו פחות מ-80%. על דרגת אי הכושר מגישים ערר לוועדה אחרת, אם התביעה נדחתה בגללה או שנקבעו עד 74%.</p>
+        <p>בשתיהן המועד הוא 60 ימים מקבלת ההודעה. על החלטת ועדת העררים אפשר לערער לבית הדין האזורי לעבודה, בשאלה משפטית בלבד, תוך 60 ימים נוספים.</p>
+        <div class="callout"><p>ועדת העררים יכולה גם להוריד. אם היא שוקלת להפחית, היא אמורה לעדכן אתכם, ובמקרים מסוימים אפשר לחזור מהערר. לפני שמגישים אנחנו בודקים אם יש בתיק מה להפסיד.</p></div>
+
+        <h2>כשיש יותר ממסלול אחד</h2>
+        <p>אם הפגיעה התחילה בעבודה, בודקים קודם <a href="/תביעות-ביטוח-לאומי/עורך-דין-לענייני-תאונות-עבודה/">דמי פגיעה ונכות מעבודה</a>. שם נספר אחרת גם הזמן וגם הנזק.</p>
+        <p>להורים של נער שמתקרב לגיל 18 כדאי להכיר את <a href="/תביעות-ביטוח-לאומי/ילד-נכה/">המעבר מגמלת ילד נכה</a>, ולהתחיל את התביעה החדשה לפני שהגמלה נגמרת.</p>
+        <p>כדי שנעבור על תיק נכות כללית, <a href="/צור-קשר/">שלחו לנו</a> את דוח הוועדה ואת רשימת התרופות. נגיד לכם אם להגיש ערר, תביעה חוזרת, או להמתין.</p>
+      </article>
+    </div>
+
+    <div class="narrow faq-wrap reveal">
+      <FAQ items={faq} title="שאלות על קצבת נכות" />
+    </div>
+  </section>
+
+  <CtaBand title="קודם קוראים את המסמכים" text="נעבור על התיק הרפואי ועל ההיסטוריה התעסוקתית, ונגיד לכם מה חסר לפני שמגישים." />
+</Base>
+
+<style>
+  .art-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 4rem; align-items: start; }
+  .side { position: sticky; top: 7rem; }
+  .side-card { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; display: grid; gap: 1rem; }
+  .side-title { font-weight: 800; font-size: 1.25rem; color: var(--green-900); margin: 0; }
+  .side-card p { margin: 0; color: var(--ink-soft); }
+  .side-card .side-title { color: var(--green-900); }
+  .side-card .btn { justify-content: space-between; }
+  .side-link { display: inline-flex; align-items: center; gap: .4rem; color: var(--green-700); font-weight: 700; text-decoration: none; }
+
+  .weigh { margin: 4rem 0; padding: 2.6rem; border-radius: var(--radius); background: var(--cream); border: 1px solid var(--line); }
+  .weigh figcaption { margin-bottom: 1.6rem; }
+  .weigh figcaption .eyebrow { margin-bottom: .4rem; }
+  .weigh figcaption strong { display: block; font-size: clamp(1.5rem, 2.6vw, 2rem); color: var(--green-900); }
+  .w-bar { display: flex; height: 72px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+  .w-bar span { display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; }
+  .s1 { background: var(--green-900); color: #fff; }
+  .s2 { background: var(--green-600); color: #fff; }
+  .s3 { background: var(--gold); color: var(--green-950); }
+  .w-rest { flex: 1; background: #fff; color: var(--ink-soft); }
+  .w-list { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: .6rem; }
+  .w-list li { display: grid; grid-template-columns: 18px 160px 1fr auto; gap: .9rem; align-items: center; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .w-dot { width: 16px; height: 16px; border-radius: 5px; }
+  .w-list strong { color: var(--green-900); }
+  .w-list b { font-size: 1.2rem; color: var(--green-900); }
+  .w-end { margin: 1.3rem 0 0; font-weight: 700; color: var(--green-900); }
+  .w-note { margin: .8rem 0 0; font-size: .92rem; color: var(--ink-soft); }
+
+  .amt { width: 100%; border-collapse: collapse; margin-bottom: 1.4rem; }
+  .amt th, .amt td { padding: .8rem 1rem; text-align: start; border-bottom: 1px solid var(--line); }
+  .amt thead th { background: var(--green-900); color: var(--gold); }
+  .amt td { font-weight: 800; color: var(--green-900); }
+  .faq-wrap { margin-top: 4rem; }
+
+  @media (max-width: 1020px) {
+    .art-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .side { position: static; order: 2; }
+  }
+  @media (max-width: 700px) {
+    .weigh { padding: 1.5rem; }
+    .w-bar { height: 58px; }
+    .w-bar span { font-size: 1rem; }
+    .w-list li { grid-template-columns: 18px 1fr auto; }
+    .w-list li > span:not(.w-dot) { grid-column: 2; grid-row: 2; }
+  }
+</style>

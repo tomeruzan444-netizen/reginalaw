@@ -15,18 +15,15 @@ export const site = {
 type NavItem = { href: string; label: string };
 type NavGroup = { label: string; children: NavItem[] };
 
-// No dedicated page yet for these two, so they open the contact form with the subject selected
-const contactAbout = (subject: string) => '/צור-קשר/?subject=' + encodeURIComponent(subject);
-
 export const nav: (NavItem | NavGroup)[] = [
   { href: '/', label: 'ראשי' },
   {
     label: 'ביטוח לאומי',
     children: [
-      { href: contactAbout('נכות כללית'), label: 'נכות כללית' },
+      { href: '/תביעות-ביטוח-לאומי/נכות-כללית/', label: 'נכות כללית' },
       { href: '/תביעות-ביטוח-לאומי/עורך-דין-לענייני-תאונות-עבודה/', label: 'תאונות עבודה' },
       { href: '/תביעות-ביטוח-לאומי/ילד-נכה/', label: 'ילד נכה' },
-      { href: contactAbout('נפגעי פעולות איבה'), label: 'איבה' },
+      { href: '/תביעות-ביטוח-לאומי/נפגעי-פעולות-איבה/', label: 'איבה' },
     ],
   },
   { href: '/משרד-הביטחון/קצין-תגמולים/', label: 'קצין תגמולים' },
