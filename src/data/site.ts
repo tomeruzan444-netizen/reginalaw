@@ -12,21 +12,37 @@ export const site = {
   address: "אברהם פצ'ורניק 5, נס ציונה",
 };
 
-export const nav = [
+type NavItem = { href: string; label: string };
+type NavGroup = { label: string; children: NavItem[] };
+
+// No dedicated page yet for these two, so they open the contact form with the subject selected
+const contactAbout = (subject: string) => '/צור-קשר/?subject=' + encodeURIComponent(subject);
+
+export const nav: (NavItem | NavGroup)[] = [
   { href: '/', label: 'ראשי' },
+  {
+    label: 'ביטוח לאומי',
+    children: [
+      { href: contactAbout('נכות כללית'), label: 'נכות כללית' },
+      { href: '/תביעות-ביטוח-לאומי/עורך-דין-לענייני-תאונות-עבודה/', label: 'תאונות עבודה' },
+      { href: '/תביעות-ביטוח-לאומי/ילד-נכה/', label: 'ילד נכה' },
+      { href: contactAbout('נפגעי פעולות איבה'), label: 'איבה' },
+    ],
+  },
   { href: '/משרד-הביטחון/קצין-תגמולים/', label: 'קצין תגמולים' },
-  { href: '/תביעות-ביטוח-לאומי/עורך-דין-לענייני-תאונות-עבודה/', label: 'תאונות עבודה' },
-  { href: '/תביעות-ביטוח-לאומי/ילד-נכה/', label: 'ילד נכה' },
   { href: '/משרד-הביטחון/דיני-צבא/', label: 'משרד הביטחון / דיני צבא' },
   { href: '/אודות/', label: 'אודות' },
   { href: '/צור-קשר/', label: 'צור קשר' },
 ];
+
+export const navLinks: NavItem[] = nav.flatMap((n) => ('children' in n ? n.children : [n]));
 
 export const subjects = [
   'קצין תגמולים / פוסט טראומה',
   'תאונת עבודה',
   'גמלת ילד נכה',
   'נכות כללית',
+  'נפגעי פעולות איבה',
   'תביעת סיעוד',
   'שירותים מיוחדים',
   'הסדרת מעמד צבאי / גיוס',

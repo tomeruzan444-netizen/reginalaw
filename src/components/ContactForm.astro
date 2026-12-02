@@ -34,6 +34,9 @@ const uid = Math.random().toString(36).slice(2, 7);
 
 <script>
   document.querySelectorAll<HTMLFormElement>('.cform').forEach((form) => {
+    const want = new URLSearchParams(location.search).get('subject');
+    const sel = form.querySelector<HTMLSelectElement>('select[name=subject]')!;
+    if (want && [...sel.options].some((o) => o.value === want)) sel.value = want;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(form);

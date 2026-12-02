@@ -11,7 +11,17 @@ const path = decodeURI(Astro.url.pathname);
 
     <nav class="nav" aria-label="ניווט ראשי">
       <ul>
-        {nav.map((n) => (
+        {nav.map((n) => 'children' in n ? (
+          <li class="has-sub">
+            <button type="button" class="sub-btn" aria-expanded="false" aria-controls="nav-sub" data-active={n.children.some((c) => c.href === path) ? '' : undefined}>
+              {n.label}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <ul class="sub" id="nav-sub">
+              {n.children.map((c) => <li><a href={c.href} aria-current={path === c.href ? 'page' : undefined}>{c.label}</a></li>)}
+            </ul>
+          </li>
+        ) : (
           <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
         ))}
       </ul>
@@ -29,9 +39,19 @@ const path = decodeURI(Astro.url.pathname);
 
   <div class="mnav" id="mnav" hidden>
     <ul>
-      {nav.map((n) => (
-        <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
-      ))}
+      {nav.map((n) => 'children' in n ? (
+          <li class="has-sub">
+            <button type="button" class="sub-btn" aria-expanded="false" aria-controls="mnav-sub" data-active={n.children.some((c) => c.href === path) ? '' : undefined}>
+              {n.label}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <ul class="sub" id="mnav-sub">
+              {n.children.map((c) => <li><a href={c.href} aria-current={path === c.href ? 'page' : undefined}>{c.label}</a></li>)}
+            </ul>
+          </li>
+        ) : (
+          <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
+        ))}
     </ul>
     <a class="btn btn-gold" href={`tel:${site.phoneIntl}`}>
       <span>חייגו {site.phone}</span>
@@ -51,6 +71,20 @@ const path = decodeURI(Astro.url.pathname);
     if (menu) menu.hidden = open;
     header?.classList.toggle('menu-open', !open);
   });
+  document.querySelectorAll<HTMLElement>('.has-sub').forEach((li) => {
+    const b = li.querySelector<HTMLButtonElement>('.sub-btn')!;
+    const set = (v: boolean) => b.setAttribute('aria-expanded', String(v));
+    const desktop = !!li.closest('.nav');
+    let hovered = false;
+    b.addEventListener('click', () => set(hovered || b.getAttribute('aria-expanded') !== 'true'));
+    if (!desktop) return;
+    // hover opens for mouse only; touch and keyboard toggle by click
+    li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovered = true; set(true); } });
+    li.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovered = false; set(false); } });
+    li.addEventListener('focusout', (e) => { if (!hovered && !li.contains(e.relatedTarget as Node)) set(false); });
+    li.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); b.focus(); } });
+    document.addEventListener('click', (e) => { if (!li.contains(e.target as Node)) set(false); });
+  });
   const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 24);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -69,7 +103,7 @@ const path = decodeURI(Astro.url.pathname);
   }
   .hdr { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
   .brand img { height: 50px; width: auto; }
-  .nav ul {
+  .nav > ul {
     list-style: none; margin: 0; padding: .35rem;
     display: flex; gap: .2rem;
     background: rgba(255,255,255,.07);
@@ -77,19 +111,38 @@ const path = decodeURI(Astro.url.pathname);
     border-radius: 999px;
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   }
-  .nav a { white-space: nowrap;
+  .nav a, .nav .sub-btn { white-space: nowrap;
     display: block; padding: .5rem 1.15rem; border-radius: 999px;
     color: rgba(255,255,255,.86); text-decoration: none; font-weight: 600; font-size: 1.02rem;
     transition: background .2s, color .2s;
   }
-  .nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+  .sub-btn { background: none; border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
+  .sub-btn svg { transition: transform .2s; }
+  .sub-btn[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .sub-btn[aria-expanded='false'] + .sub { display: none; }
+  .nav .sub-btn { display: flex; align-items: center; gap: .4rem; }
+  .nav .sub-btn[data-active] { background: var(--gold); color: var(--green-950); }
+  .nav .has-sub { position: relative; }
+  .nav .sub { position: absolute; top: 100%; inset-inline-start: 0; min-width: 190px; margin: 0; padding: .8rem 0 0; list-style: none; }
+  .nav .sub::before { content: ''; position: absolute; inset: .8rem 0 0; background: var(--green-950); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; box-shadow: 0 20px 40px -20px rgba(0,0,0,.7); }
+  .nav .sub li { position: relative; padding-inline: .4rem; }
+  .nav .sub li:first-child { padding-top: .4rem; }
+  .nav .sub li:last-child { padding-bottom: .4rem; }
+  .nav .sub a { border-radius: 12px; }
+  .nav a:hover, .nav .sub-btn:not([data-active]):hover { color: #fff; background: rgba(255,255,255,.08); }
   .nav a[aria-current='page'] { background: var(--gold); color: var(--green-950); }
   .hdr-cta { font-size: 1rem; direction: ltr; }
   .hdr-cta span:first-child { direction: ltr; }
   .burger { display: none; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); color: #fff; width: 48px; height: 48px; border-radius: 14px; cursor: pointer; place-items: center; }
-  .mnav { padding: 1rem 1.25rem 1.5rem; }
+  .mnav { padding: 1rem 1.25rem 6.5rem; }
   .mnav ul { list-style: none; padding: 0; margin: 0 0 1.2rem; }
   .mnav li a { display: block; padding: .85rem .25rem; color: #fff; text-decoration: none; font-size: 1.25rem; font-weight: 600; border-bottom: 1px solid var(--line-dark); }
+  .mnav { max-height: calc(100dvh - 70px); overflow-y: auto; }
+  .mnav .sub-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: .85rem .25rem; color: #fff; font-size: 1.25rem; font-weight: 600; border-bottom: 1px solid var(--line-dark); }
+  .mnav .sub-btn[data-active] { color: var(--gold); }
+  .mnav .sub-btn svg { width: 20px; height: 20px; }
+  .mnav .sub { margin: 0; padding-inline-start: 1.1rem; }
+  .mnav .sub a { font-size: 1.1rem; }
   .mnav li a[aria-current='page'] { color: var(--gold); }
   .mnav .btn { width: 100%; justify-content: space-between; }
 

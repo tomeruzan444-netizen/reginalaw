@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import GoogleReviews from './GoogleReviews.astro';
-import { site, nav } from '../data/site';
+import { site, navLinks } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer grain">
@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
     <div>
       <h2 class="ft-title">ניווט</h2>
       <ul class="ft-links">
-        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        {navLinks.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
       </ul>
     </div>
 
