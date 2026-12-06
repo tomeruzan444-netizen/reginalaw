@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "vitest run"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.14",
@@ -15,5 +16,8 @@
     "@fontsource-variable/assistant": "^5.1.0",
     "astro": "^5.7.0",
     "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.7"
   }
 }

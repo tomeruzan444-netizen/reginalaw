@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import { site, subjects } from '../data/site';
+interface Props { subject?: string; details?: boolean }
+const { subject, details = false } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 7);
 ---
 <form class="cform" data-wa={site.whatsapp} data-to={site.email} novalidate>
@@ -17,13 +19,14 @@ const uid = Math.random().toString(36).slice(2, 7);
   <label>
     <span>נושא הפנייה</span>
     <select name="subject">
-      {subjects.map((s) => <option>{s}</option>)}
+      {subjects.map((s) => <option selected={s === subject}>{s}</option>)}
     </select>
   </label>
   <label class="consent">
     <input type="checkbox" name="consent" required id={`c-${uid}`} />
     <span>קראתי את <a href="/privacy-policy/" target="_blank">מדיניות הפרטיות</a> ואפשר לחזור אליי.</span>
   </label>
+  {details && <input type="hidden" name="details" />}
   <div class="hp" aria-hidden="true"><label>אתר<input name="_honey" type="text" tabindex="-1" autocomplete="off" /></label></div>
   <button class="btn btn-gold" type="submit">
     <span>שליחת הפנייה</span>
@@ -71,6 +74,7 @@ const uid = Math.random().toString(36).slice(2, 7);
             טלפון: phone,
             נושא: fd.get('subject'),
             עמוד: decodeURI(location.pathname),
+            ...(fd.get('details') ? { 'פרטי החישוב': fd.get('details') } : {}),
             _subject: 'פנייה חדשה מהאתר: ' + name,
             _template: 'table',
             _captcha: 'false',

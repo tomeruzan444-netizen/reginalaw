@@ -1,0 +1,560 @@
+---
+import Icon from './Icon.astro';
+import ContactForm from './ContactForm.astro';
+import { site } from '../data/site';
+import { btl } from '../data/btl-2026';
+
+const n = (v: number) => v.toLocaleString('he-IL');
+const steps = ['זכאות', 'דרגת אי כושר', 'משפחה', 'הכנסות', 'התוצאה'];
+const medical = [
+  { v: 'lt40', t: 'פחות מ-40%' },
+  { v: '40to59', t: '40% עד 59%', s: 'עם ליקוי אחד של 25% ומעלה' },
+  { v: '60plus', t: '60% ומעלה' },
+  { v: 'unknown', t: 'עוד לא נקבע' },
+];
+const claim = [
+  { v: 'yes', t: 'כן, נקבעה דרגה' },
+  { v: 'pending', t: 'התביעה בתהליך' },
+  { v: 'no', t: 'עוד לא הגשנו' },
+];
+const degrees = [
+  { v: '100', t: '100% או 75%', s: `${n(btl.base[100])} ש״ח` },
+  { v: '74', t: '74%', s: `${n(btl.base[74])} ש״ח` },
+  { v: '65', t: '65%', s: `${n(btl.base[65])} ש״ח` },
+  { v: '60', t: '60%', s: `${n(btl.base[60])} ש״ח` },
+  { v: 'unknown', t: 'לא יודעים', s: `טווח ${n(btl.base[60])} עד ${n(btl.base[100])}` },
+];
+---
+<div class="calc" id="calc" data-tel={site.phoneIntl}>
+  <ol class="stepper" aria-label="שלבי המחשבון">
+    {steps.map((s, i) => (
+      <li><button type="button" class="st-btn" data-go={i + 1} disabled={i > 0}><span class="st-n">{i + 1}</span><span class="st-t">{s}</span></button></li>
+    ))}
+  </ol>
+
+  <div class="calc-grid">
+    <div class="steps">
+      <!-- 1 -->
+      <section class="step" data-step="1" aria-labelledby="s1h">
+        <header class="step-h">
+          <div><h2 id="s1h">בדיקת זכאות ראשונית</h2><p>שלושה נתונים שקובעים אם בכלל יש זכאות לקצבה.</p></div>
+          <button type="button" class="reset" data-reset="1">איפוס</button>
+        </header>
+        <fieldset class="opts">
+          <legend>אחוז הנכות הרפואית</legend>
+          {medical.map((o) => (
+            <label class="opt"><input type="radio" name="m" value={o.v} /><span><b>{o.t}</b>{o.s && <small>{o.s}</small>}</span></label>
+          ))}
+        </fieldset>
+        <fieldset class="opts">
+          <legend>נקבעה כבר דרגת אי כושר?</legend>
+          {claim.map((o) => (
+            <label class="opt"><input type="radio" name="c" value={o.v} /><span><b>{o.t}</b></span></label>
+          ))}
+        </fieldset>
+        <label class="money">
+          <span class="lbl">הכנסה חודשית ברוטו מעבודה</span>
+          <span class="m-in"><input type="text" inputmode="numeric" autocomplete="off" data-money="w" aria-describedby="w-help" placeholder="0" /><span aria-hidden="true">₪</span></span>
+          <small id="w-help">כולל בונוסים, הבראה וביגוד. מי שלא עובד משאיר 0.</small>
+        </label>
+        <p class="tag" data-out="s1tag" aria-live="polite"></p>
+        <div class="step-nav"><button type="button" class="btn btn-green" data-next><span>המשך</span><span class="btn-ic"><Icon name="arrow" size={18} /></span></button></div>
+      </section>
+
+      <!-- 2 -->
+      <section class="step" data-step="2" aria-labelledby="s2h" hidden>
+        <header class="step-h">
+          <div><h2 id="s2h">דרגת אי כושר</h2><p>הדרגה מופיעה במכתב ההחלטה של פקיד התביעות.</p></div>
+          <button type="button" class="reset" data-reset="2">איפוס</button>
+        </header>
+        <fieldset class="opts five">
+          <legend>הדרגה שנקבעה</legend>
+          {degrees.map((o) => (
+            <label class="opt"><input type="radio" name="d" value={o.v} /><span><b>{o.t}</b><small>{o.s}</small></span></label>
+          ))}
+        </fieldset>
+        <p class="note">הדרגה נקבעת לפי הפגיעה בכושר להשתכר, ולא לפי אחוזי הנכות הרפואית. אדם עם 70% רפואיים יכול לקבל דרגה של 60%, ואדם עם 50% יכול לקבל דרגה מלאה.</p>
+        <div class="step-nav"><button type="button" class="link-btn" data-prev>חזרה</button><button type="button" class="btn btn-green" data-next><span>המשך</span><span class="btn-ic"><Icon name="arrow" size={18} /></span></button></div>
+      </section>
+
+      <!-- 3 -->
+      <section class="step" data-step="3" aria-labelledby="s3h" hidden>
+        <header class="step-h">
+          <div><h2 id="s3h">מצב משפחתי</h2><p>בן או בת זוג וילדים מזכים בתוספות לקצבה.</p></div>
+          <button type="button" class="reset" data-reset="3">איפוס</button>
+        </header>
+        <fieldset class="opts two">
+          <legend>יש בן או בת זוג?</legend>
+          <label class="opt"><input type="radio" name="s" value="1" /><span><b>כן</b></span></label>
+          <label class="opt"><input type="radio" name="s" value="0" /><span><b>לא</b></span></label>
+        </fieldset>
+        <div class="spouse" data-spouse hidden>
+          <label class="money">
+            <span class="lbl">הכנסה חודשית ברוטו של בן או בת הזוג</span>
+            <span class="m-in"><input type="text" inputmode="numeric" autocomplete="off" data-money="si" aria-describedby="si-help" placeholder="0" /><span aria-hidden="true">₪</span></span>
+            <small id="si-help">מעבודה וממקורות אחרים יחד. התוספת ניתנת עד {n(btl.spouseIncomeCap)} ש״ח.</small>
+          </label>
+          <fieldset class="opts two">
+            <legend>בן או בת הזוג מקבלים קצבה אחרת?</legend>
+            <label class="opt"><input type="radio" name="so" value="1" /><span><b>כן</b></span></label>
+            <label class="opt"><input type="radio" name="so" value="0" /><span><b>לא</b></span></label>
+          </fieldset>
+        </div>
+        <div class="kids">
+          <span class="lbl" id="k-lbl">מספר ילדים זכאים</span>
+          <div class="counter" role="group" aria-labelledby="k-lbl">
+            <button type="button" data-k="-1" aria-label="ילד אחד פחות">−</button>
+            <output data-out="k" aria-live="polite">0</output>
+            <button type="button" data-k="1" aria-label="ילד אחד יותר">+</button>
+          </div>
+          <small>ילד עד גיל 18, או עד 24 בשירות צבאי או לאומי. התוספת ניתנת לשני ילדים בלבד.</small>
+        </div>
+        <div class="step-nav"><button type="button" class="link-btn" data-prev>חזרה</button><button type="button" class="btn btn-green" data-next><span>המשך</span><span class="btn-ic"><Icon name="arrow" size={18} /></span></button></div>
+      </section>
+
+      <!-- 4 -->
+      <section class="step" data-step="4" aria-labelledby="s4h" hidden>
+        <header class="step-h">
+          <div><h2 id="s4h">הכנסות</h2><p>הכנסה מעבודה והכנסה שלא מעבודה משפיעות על הקצבה בשתי דרכים שונות.</p></div>
+          <button type="button" class="reset" data-reset="4">איפוס</button>
+        </header>
+        <label class="money">
+          <span class="lbl">הכנסה חודשית ברוטו מעבודה</span>
+          <span class="m-in"><input type="text" inputmode="numeric" autocomplete="off" data-money="w" placeholder="0" /><span aria-hidden="true">₪</span></span>
+          <small>אותו נתון מהשלב הראשון. אפשר לעדכן כאן.</small>
+        </label>
+        <label class="money">
+          <span class="lbl">הכנסה חודשית שלא מעבודה</span>
+          <span class="m-in"><input type="text" inputmode="numeric" autocomplete="off" data-money="n" aria-describedby="n-help" placeholder="0" /><span aria-hidden="true">₪</span></span>
+          <small id="n-help">פנסיה, שכירות או מזונות שמשולמים לכם עצמכם. מזונות לילדים לא מקטינים את תוספת הילדים.</small>
+        </label>
+        <div class="whatif">
+          <label for="x-range" class="lbl">ומה אם אעבוד ואשתכר <output data-out="xv"></output> ש״ח?</label>
+          <input id="x-range" type="range" min="0" max="24000" step="250" value="0" data-x />
+          <div class="wi-out">
+            <div><span>הקצבה</span><strong data-out="xp"></strong></div>
+            <div><span>עבודה וקצבה יחד</span><strong data-out="xt"></strong></div>
+          </div>
+          <p class="note" data-out="xnote"></p>
+        </div>
+        <div class="step-nav"><button type="button" class="link-btn" data-prev>חזרה</button><button type="button" class="btn btn-green" data-next><span>לתוצאה</span><span class="btn-ic"><Icon name="arrow" size={18} /></span></button></div>
+      </section>
+
+      <!-- 5 -->
+      <section class="step" data-step="5" aria-labelledby="s5h" hidden>
+        <header class="step-h">
+          <div><h2 id="s5h">התוצאה</h2><p>הערכה לפי מה שהזנתם, בסכומי {btl.year}.</p></div>
+          <button type="button" class="reset" data-reset="all">התחלה מחדש</button>
+        </header>
+        <div class="big" aria-live="polite">
+          <span>הקצבה החודשית המשוערת</span>
+          <strong data-out="big"></strong>
+        </div>
+        <table class="brk">
+          <caption class="sr">פירוט החישוב</caption>
+          <tbody>
+            <tr><th scope="row">קצבה בסיסית</th><td data-out="b-base"></td></tr>
+            <tr><th scope="row">תוספת בן או בת זוג</th><td data-out="b-sp"></td></tr>
+            <tr><th scope="row">תוספת ילדים</th><td data-out="b-ch"></td></tr>
+            <tr><th scope="row">הפחתה בגלל הכנסה מעבודה</th><td data-out="b-wr"></td></tr>
+            <tr><th scope="row">הפחתה בגלל הכנסה שלא מעבודה</th><td data-out="b-nr"></td></tr>
+            <tr class="sum"><th scope="row">סך הקצבה</th><td data-out="b-tot"></td></tr>
+            <tr class="sum2"><th scope="row">עבודה וקצבה יחד</th><td data-out="b-all"></td></tr>
+          </tbody>
+        </table>
+        <ul class="checks" data-out="checks"></ul>
+        <div class="insights" data-out="insights"></div>
+
+        <div class="cta-box">
+          <h3>בודקים יחד אם מגיע לכם יותר</h3>
+          <p>נעבור על דוח הוועדה ועל הדרגה שנקבעה, ונגיד לכם בכנות אם יש בסיס לערר או לתביעה חוזרת.</p>
+          <div class="cta-actions">
+            <a class="btn btn-gold" href={`tel:${site.phoneIntl}`}><span dir="ltr">{site.phone}</span><span class="btn-ic"><Icon name="phone" size={17} /></span></a>
+            <a class="btn btn-ghost" data-wa href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener"><span>כתבו בוואטסאפ</span><span class="btn-ic"><Icon name="whatsapp" size={18} /></span></a>
+          </div>
+          <details class="lead-form">
+            <summary>או השאירו שם וטלפון, ונחזור אליכם</summary>
+            <ContactForm subject="נכות כללית" details />
+          </details>
+        </div>
+
+        <details class="how">
+          <summary>איך חישבנו</summary>
+          <div>
+            <p>כל הסכומים בתוקף מ-{btl.effectiveFrom}, לפי המוסד לביטוח לאומי. הנתונים עודכנו לאחרונה ב-{btl.lastUpdated.split('-').reverse().join('.')}.</p>
+            <ul>
+              <li>קצבה ליחיד: 100% או 75%: {n(btl.base[100])} ש״ח. 74%: {n(btl.base[74])}. 65%: {n(btl.base[65])}. 60%: {n(btl.base[60])}. <a href={btl.sources.rates} target="_blank" rel="noopener">סכום הקצבה</a></li>
+              <li>תוספת בן או בת זוג בדרגה מלאה {n(btl.spouse[100])} ש״ח, בתנאי שהכנסתם עד {n(btl.spouseIncomeCap)} ש״ח ושאין להם קצבה אחרת. תוספת לילד {n(btl.child[100])} ש״ח, לשני ילדים לכל היותר.</li>
+              <li>בדרגות 74%, 65% ו-60% התוספות נמוכות יותר, עד שההכנסה מעבודה עוברת {n(btl.partialFullSupplementsFrom)} ש״ח. מעל זה משולמות התוספות המלאות.</li>
+              <li>הכנסה מעבודה לא מקטינה את הקצבה עד {n(btl.noReductionUpTo[100])} ש״ח בדרגה מלאה, {n(btl.noReductionUpTo[74])} ב-74%, {n(btl.noReductionUpTo[65])} ב-65% ו-{n(btl.noReductionUpTo[60])} ב-60%. מעל זה ההפחתה מדורגת. <a href={btl.sources.work} target="_blank" rel="noopener">לעבוד ולקבל קצבה</a></li>
+              <li>את ההפחתה חישבנו לפי טבלאות הביטוח הלאומי לכל דרגה (<a href={btl.sources.t100} target="_blank" rel="noopener">100%</a>, <a href={btl.sources.t74} target="_blank" rel="noopener">74%</a>, <a href={btl.sources.t65} target="_blank" rel="noopener">65%</a>, <a href={btl.sources.t60} target="_blank" rel="noopener">60%</a>). התוצאה זהה לכל שורה בטבלאות, ובין השורות מחושבת באופן רציף.</li>
+              <li>הכנסה שלא מעבודה: כשהקצבה עם התוספות עולה על {n(btl.nonWorkFloor)} ש״ח, מתעלמים מ-{n(btl.nonWorkDisregard)} ש״ח והשאר מקוזז, אבל הקצבה לא יורדת מתחת ל-{n(btl.nonWorkFloor)}. כשיש גם הכנסה מעבודה, הסדר שבו הביטוח הלאומי מחיל את שני הכללים יכול לשנות את התוצאה.</li>
+              <li>תביעה חדשה אפשרית כשההכנסה מעבודה נמוכה מ-{n(btl.newClaimIncomeCap)} ש״ח. מי שהקצבה שלו נעצרה רק בגלל הכנסה גבוהה, שומר את ההטבות הנלוות {btl.keepBenefitsMonths} חודשים.</li>
+            </ul>
+            <p>המחשבון לא בודק את מסלול עקרת הבית, תקופות המתנה ותשלום רטרואקטיבי.</p>
+          </div>
+        </details>
+
+        <p class="disclaimer">החישוב הוא הערכה בלבד ומבוסס על הנתונים שפרסם המוסד לביטוח לאומי, בתוקף מ-{btl.effectiveFrom}. הוא לא מחליף קביעה של ביטוח לאומי או ייעוץ משפטי. הסכום הסופי נקבע על ידי המוסד לביטוח לאומי בלבד.</p>
+        <div class="step-nav"><button type="button" class="link-btn" data-prev>חזרה לעריכה</button><button type="button" class="link-btn" data-share>העתקת קישור לתוצאה</button></div>
+      </section>
+    </div>
+
+    <aside class="live" aria-label="הקצבה המשוערת">
+      <div class="live-card">
+        <span class="eyebrow">הקצבה המשוערת</span>
+        <strong class="live-num" data-out="live" aria-live="polite"></strong>
+        <ul class="live-list">
+          <li><span>קצבה בסיסית</span><b data-out="l-base"></b></li>
+          <li><span>תוספות</span><b data-out="l-sup"></b></li>
+          <li><span>הפחתות</span><b data-out="l-red"></b></li>
+        </ul>
+        <p class="live-note" data-out="l-note"></p>
+        <button type="button" class="btn btn-gold" data-go-result><span>לתוצאה המלאה</span><span class="btn-ic"><Icon name="arrow" size={18} /></span></button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="mobar" data-mobar>
+    <span class="mob-l">קצבה משוערת <b data-out="mob"></b></span>
+    <button type="button" data-go-result>לתוצאה</button>
+  </div>
+</div>
+
+<script>
+  import { calculate, pensionFor } from '../lib/disability-calc';
+  import { btl, type Degree } from '../data/btl-2026';
+
+  const root = document.getElementById('calc')!;
+  const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s);
+  const $$ = <T extends Element = HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
+  const out = (k: string) => $$(`[data-out="${k}"]`);
+  const set = (k: string, v: string) => out(k).forEach((e) => (e.textContent = v));
+  const ils = (v: number) => Math.round(v).toLocaleString('he-IL') + ' ₪';
+
+  type State = { m?: string; c?: string; d?: string; s?: string; so?: string; w?: number; si?: number; n?: number; k: number; x?: number };
+  const KEYS = ['m', 'c', 'd', 's', 'so', 'w', 'si', 'n', 'k', 'x'] as const;
+  const NUM = new Set(['w', 'si', 'n', 'k', 'x']);
+  let state: State = { k: 0 };
+  let step = 1;
+  let reached = 1;
+
+  // ---- URL state
+  const q = new URLSearchParams(location.search);
+  for (const k of KEYS) {
+    const v = q.get(k);
+    if (v === null || v === '') continue;
+    (state as any)[k] = NUM.has(k) ? Math.max(0, Math.min(999999, parseInt(v, 10) || 0)) : v;
+  }
+  state.k = Math.min(10, state.k || 0);
+  const qs = parseInt(q.get('step') || '', 10);
+  if (qs >= 1 && qs <= 5) { step = qs; reached = qs; }
+
+  const writeUrl = () => {
+    const p = new URLSearchParams();
+    for (const k of KEYS) { const v = (state as any)[k]; if (v !== undefined && v !== '' && !(k === 'k' && !v)) p.set(k, String(v)); }
+    if (step > 1) p.set('step', String(step));
+    const s = p.toString();
+    history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+  };
+
+  // ---- inputs -> state
+  const fmtMoney = (v?: number) => (v === undefined ? '' : v.toLocaleString('en-US'));
+  const syncInputs = () => {
+    $$<HTMLInputElement>('input[type=radio]').forEach((r) => (r.checked = (state as any)[r.name] === r.value));
+    $$<HTMLInputElement>('[data-money]').forEach((i) => { if (document.activeElement !== i) i.value = fmtMoney((state as any)[i.dataset.money!]); });
+    set('k', String(state.k));
+    const x = $<HTMLInputElement>('[data-x]')!;
+    x.value = String(state.x ?? state.w ?? 0);
+    $('[data-spouse]')!.hidden = state.s !== '1';
+  };
+
+  root.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.type === 'radio') { (state as any)[t.name] = t.value; update(); }
+  });
+  root.addEventListener('input', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.dataset.money) {
+      const digits = t.value.replace(/\D/g, '').slice(0, 6);
+      (state as any)[t.dataset.money] = digits === '' ? undefined : parseInt(digits, 10);
+      t.value = digits === '' ? '' : parseInt(digits, 10).toLocaleString('en-US');
+      if (t.dataset.money === 'w') { state.x = undefined; $$<HTMLInputElement>('[data-money="w"]').forEach((o) => { if (o !== t) o.value = t.value; }); }
+      update(false);
+    } else if (t.dataset.x !== undefined) {
+      state.x = parseInt(t.value, 10); update(false);
+    }
+  });
+  $$('[data-k]').forEach((b) => b.addEventListener('click', () => { state.k = Math.max(0, Math.min(10, state.k + Number(b.dataset.k))); update(); }));
+
+  // ---- resets
+  const RESET: Record<string, (keyof State)[]> = { 1: ['m', 'c', 'w', 'x'], 2: ['d'], 3: ['s', 'so', 'si'], 4: ['w', 'n', 'x'] };
+  $$('[data-reset]').forEach((b) => b.addEventListener('click', () => {
+    const which = b.dataset.reset!;
+    if (which === 'all') { state = { k: 0 }; reached = 1; go(1); }
+    else { RESET[which].forEach((k) => delete (state as any)[k]); if (which === '3') state.k = 0; }
+    update();
+  }));
+
+  // ---- navigation
+  const go = (n: number, focus = true) => {
+    step = n; reached = Math.max(reached, n);
+    $$('.step').forEach((s) => (s.hidden = Number(s.dataset.step) !== n));
+    $$<HTMLButtonElement>('.st-btn').forEach((b) => {
+      const i = Number(b.dataset.go);
+      b.disabled = i > reached;
+      b.classList.toggle('done', i < n || (i <= reached && i !== n));
+      if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    root.classList.toggle('on-result', n === 5);
+    writeUrl();
+    if (focus) {
+      const h = $<HTMLElement>(`[data-step="${n}"] h2`)!;
+      h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+      const top = root.getBoundingClientRect().top + scrollY - 100;
+      if (Math.abs(scrollY - top) > 40) scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  };
+  $$('.st-btn').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.go))));
+  $$('[data-next]').forEach((b) => b.addEventListener('click', () => go(Math.min(5, step + 1))));
+  $$('[data-prev]').forEach((b) => b.addEventListener('click', () => go(Math.max(1, step - 1))));
+  $$('[data-go-result]').forEach((b) => b.addEventListener('click', () => go(5)));
+  $('[data-share]')!.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    try { await navigator.clipboard.writeText(location.href); b.textContent = 'הקישור הועתק'; } catch { b.textContent = 'אפשר להעתיק את הכתובת משורת הדפדפן'; }
+  });
+
+  // ---- render
+  const degreeOf = (): Degree | 'unknown' | undefined => (state.d === 'unknown' ? 'unknown' : state.d ? (Number(state.d) as Degree) : undefined);
+
+  function update(sync = true) {
+    if (sync) syncInputs(); else $('[data-spouse]')!.hidden = state.s !== '1';
+    const input = {
+      medical: state.m as any, claim: state.c as any, degree: degreeOf(),
+      workIncome: state.w, nonWorkIncome: state.n,
+      hasSpouse: state.s === '1', spouseIncome: state.si ?? 0, spouseOtherBenefit: state.so === '1',
+      children: state.k,
+    };
+    const r = calculate(input);
+    const headline = r.range ? `${r.range.min.toLocaleString('he-IL')} עד ${ils(r.range.max)}` : r.degree ? ils(r.total) : 'בחרו דרגה';
+    set('big', headline); set('live', headline); set('mob', headline);
+
+    const sup = r.spouseSupplement + r.childSupplement;
+    const red = r.workReduction + r.nonWorkReduction;
+    set('l-base', r.degree ? ils(r.base) : 'חסר');
+    set('l-sup', r.degree ? ils(sup) : 'חסר');
+    set('l-red', r.degree ? (red ? '−' + ils(red) : ils(0)) : 'חסר');
+    set('l-note', r.degree ? `${ils(r.totalWithWork)} עם ההכנסה מעבודה` : 'בשלב 2 בוחרים את הדרגה.');
+
+    set('b-base', r.degree ? ils(r.base) : 'חסר');
+    set('b-sp', ils(r.spouseSupplement));
+    set('b-ch', r.eligibleChildren ? `${ils(r.childSupplement)} (${r.eligibleChildren === 1 ? 'ילד אחד' : 'שני ילדים'})` : ils(0));
+    set('b-wr', r.workReduction ? '−' + ils(r.workReduction) : ils(0));
+    set('b-nr', r.nonWorkReduction ? '−' + ils(r.nonWorkReduction) : ils(0));
+    set('b-tot', headline);
+    set('b-all', r.degree ? ils(r.totalWithWork) : 'חסר');
+
+    // step 1 tag
+    const tag = $('[data-out="s1tag"]')!;
+    const ic = r.checks.find((c) => c.id === 'income')!;
+    tag.className = 'tag ' + ic.status;
+    tag.textContent = state.w === undefined ? '' : ic.text;
+
+    // checks
+    const ul = $('[data-out="checks"]')!;
+    ul.replaceChildren(...r.checks.map((c) => {
+      const li = document.createElement('li');
+      li.className = c.status;
+      const b = document.createElement('span'); b.className = 'ck'; b.textContent = c.label;
+      li.append(b, document.createTextNode(c.text));
+      return li;
+    }));
+
+    // insights
+    const ins: string[] = [];
+    const spouseOk = input.hasSpouse && !input.spouseOtherBenefit && (input.spouseIncome ?? 0) <= btl.spouseIncomeCap;
+    const kids = Math.min(state.k, btl.maxChildren);
+    const work = state.w ?? 0;
+    if (r.degree && r.degree !== 100) {
+      const full = calculate({ ...input, degree: 100 }).total;
+      if (full > r.total) ins.push(`בדרגה מלאה הקצבה הייתה ${ils(full)}, כלומר ${ils(full - r.total)} יותר בחודש. אם הדרגה לא משקפת את הפגיעה ביכולת שלכם לעבוד, אפשר להגיש ערר תוך 60 ימים מקבלת ההודעה.`);
+      if (work <= btl.partialFullSupplementsFrom && (spouseOk || kids)) {
+        const more = pensionFor(r.degree, btl.partialFullSupplementsFrom + 1, !!spouseOk, kids).total - pensionFor(r.degree, work, !!spouseOk, kids).total;
+        if (more > 0) ins.push(`השתכרות של יותר מ-${btl.partialFullSupplementsFrom.toLocaleString('he-IL')} ש״ח בחודש תעלה את התוספות למשפחה ב-${ils(more)}.`);
+      }
+    }
+    if (r.degree && !r.stoppedByIncome && work < btl.noReductionUpTo[r.degree]) {
+      ins.push(`אפשר להשתכר עוד ${ils(btl.noReductionUpTo[r.degree] - work)} מעבודה בלי שהקצבה תקטן.`);
+    }
+    if (r.stoppedByIncome) ins.push(`בהכנסה הזאת הקצבה נעצרת, אבל ההטבות הנלוות נשמרות ${btl.keepBenefitsMonths} חודשים. אם ההכנסה תרד מתחת ל-${btl.newClaimIncomeCap.toLocaleString('he-IL')} ש״ח, אפשר לחזור לקצבה בלי ועדה, כל עוד הדרגה בתוקף.`);
+    if (state.c === 'no' || state.c === 'pending') ins.push('התשלום אחורה מוגבל ל-12 חודשים לפני הגשת התביעה. לכן לא כדאי לדחות את ההגשה.');
+    if (state.m === 'lt40') ins.push('עם פחות מ-40% נכות רפואית אין זכאות. אם המצב החמיר מאז הוועדה, אפשר לבקש בדיקה מחדש עם מסמכים עדכניים.');
+    if ((state.n ?? 0) > 0 && r.degree && r.nonWorkReduction === 0 && (state.n ?? 0) > btl.nonWorkDisregard) ins.push(`ההכנסה שלא מעבודה לא מקטינה כאן את הקצבה, כי הקצבה עם התוספות לא עולה על ${btl.nonWorkFloor.toLocaleString('he-IL')} ש״ח.`);
+    const box = $('[data-out="insights"]')!;
+    box.replaceChildren(...(ins.length ? [Object.assign(document.createElement('h3'), { textContent: 'מה עולה מהתשובות שלכם' })] : []), ...ins.map((t) => Object.assign(document.createElement('p'), { textContent: t })));
+
+    // what-if slider
+    const x = state.x ?? state.w ?? 0;
+    set('xv', x.toLocaleString('he-IL'));
+    const xr = calculate({ ...input, workIncome: x });
+    if (r.degree) {
+      set('xp', ils(xr.total)); set('xt', ils(xr.totalWithWork));
+      set('xnote', xr.stoppedByIncome ? 'בהכנסה הזאת הקצבה נעצרת.' : xr.workReduction ? `ההפחתה בגלל עבודה: ${ils(xr.workReduction)}.` : 'בהכנסה הזאת אין הפחתה.');
+    } else { set('xp', 'חסר'); set('xt', 'חסר'); set('xnote', 'בחרו דרגת אי כושר בשלב 2 כדי לראות את ההשפעה.'); }
+
+    // lead form details + whatsapp text
+    const det = root.querySelector<HTMLInputElement>('input[name="details"]');
+    const summary = `הערכת המחשבון: ${headline}. דרגה: ${state.d ?? 'לא נבחרה'}. הכנסה מעבודה: ${work.toLocaleString('he-IL')} ש״ח.`;
+    if (det) det.value = summary + ' ' + location.href;
+    const wa = $<HTMLAnchorElement>('[data-wa]')!;
+    wa.href = wa.href.split('?')[0] + '?text=' + encodeURIComponent('שלום, מילאתי את מחשבון הנכות באתר. ' + summary);
+
+    writeUrl();
+  }
+
+  go(step, false);
+  update();
+</script>
+
+<style>
+  .calc { --gap: 1.5rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .stepper { list-style: none; padding: 0; margin: 0 0 1.6rem; display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; counter-reset: s; }
+  .st-btn { width: 100%; min-height: 52px; display: flex; align-items: center; gap: .6rem; padding: .45rem .7rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: inherit; font-weight: 700; color: var(--green-900); cursor: pointer; text-align: start; }
+  .st-btn:disabled { cursor: not-allowed; color: var(--ink-soft); background: transparent; opacity: .75; }
+  .st-n { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); border: 1px solid var(--line); font-size: .95rem; }
+  .st-btn.done .st-n { background: var(--green-900); color: var(--gold); border-color: transparent; }
+  .st-btn[aria-current='step'] { background: var(--green-900); color: #fff; border-color: transparent; }
+  .st-btn[aria-current='step'] .st-n { background: var(--gold); color: var(--green-950); border-color: transparent; }
+  .st-t { font-size: .98rem; line-height: 1.2; }
+
+  .calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 2.2rem; align-items: start; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.3rem, 3vw, 2.2rem); box-shadow: 0 24px 60px -40px rgba(8,33,30,.35); }
+  .step-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.4rem; }
+  .step-h h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); font-weight: 800; margin-bottom: .25rem; }
+  .step-h h2:focus { outline: none; }
+  .step-h p { margin: 0; color: var(--ink-soft); }
+  .reset, .link-btn { min-height: 44px; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; font: inherit; font-weight: 700; font-size: .95rem; color: var(--green-700); cursor: pointer; white-space: nowrap; }
+  .reset:hover, .link-btn:hover { border-color: var(--gold); color: var(--gold-deep); }
+
+  .opts { border: 0; padding: 0; margin: 0 0 1.4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; }
+  .opts.two { grid-template-columns: repeat(2, minmax(0, 160px)); }
+  .opts legend, .lbl { font-weight: 700; color: var(--green-900); margin-bottom: .6rem; padding: 0; font-size: 1.05rem; }
+  .opt { position: relative; display: block; cursor: pointer; }
+  .opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .opt span { display: grid; gap: .1rem; min-height: 56px; align-content: center; padding: .6rem .9rem; border-radius: 16px; border: 1.5px solid rgba(32,68,60,.2); background: var(--paper); transition: border-color .2s, background .2s; }
+  .opt b { color: var(--green-900); font-size: 1.02rem; }
+  .opt small { color: var(--ink-soft); font-size: .88rem; line-height: 1.35; }
+  .opt:hover span { border-color: var(--gold); }
+  .opt input:checked + span { border-color: var(--green-900); background: var(--green-900); }
+  .opt input:checked + span b { color: #fff; }
+  .opt input:checked + span small { color: var(--gold-soft); }
+  .opt input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .money { display: grid; gap: .35rem; margin-bottom: 1.3rem; max-width: 380px; }
+  .money small, .kids small { color: var(--ink-soft); font-size: .9rem; }
+  .m-in { position: relative; display: block; }
+  .m-in input { width: 100%; min-height: 52px; font: inherit; font-size: 1.2rem; font-weight: 700; color: var(--ink); padding: .6rem 1rem; padding-inline-end: 2.6rem; border-radius: 14px; border: 1.5px solid rgba(32,68,60,.25); background: #fff; direction: ltr; text-align: right; }
+  .m-in input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(195,160,92,.25); }
+  .m-in > span { position: absolute; inset-inline-end: 1rem; top: 50%; transform: translateY(-50%); color: var(--ink-soft); font-weight: 700; pointer-events: none; }
+
+  .tag { margin: 0 0 1rem; padding: 0; font-weight: 600; }
+  .tag:not(:empty) { padding: .7rem 1rem; border-radius: 14px; }
+  .tag.ok { background: rgba(32,68,60,.08); color: var(--green-900); }
+  .tag.warn { background: rgba(195,160,92,.18); color: #5c4416; }
+  .note { margin: 0 0 1rem; color: var(--ink-soft); font-size: 1rem; }
+
+  .spouse { margin-bottom: .4rem; }
+  .kids { display: grid; gap: .4rem; margin-bottom: 1.2rem; }
+  .counter { display: inline-flex; align-items: center; gap: .4rem; }
+  .counter button { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(32,68,60,.25); background: #fff; font: inherit; font-size: 1.5rem; font-weight: 700; color: var(--green-900); cursor: pointer; }
+  .counter button:hover { border-color: var(--gold); }
+  .counter output { min-width: 2.5rem; text-align: center; font-size: 1.5rem; font-weight: 800; color: var(--green-900); }
+
+  .whatif { margin-top: .4rem; padding: 1.3rem; border-radius: 18px; background: var(--cream); border: 1px solid var(--line); }
+  .whatif .lbl { display: block; }
+  .whatif input[type=range] { width: 100%; height: 44px; accent-color: var(--green-900); }
+  .wi-out { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: .4rem 0 .8rem; }
+  .wi-out div { background: #fff; border-radius: 14px; padding: .7rem 1rem; display: grid; }
+  .wi-out span { font-size: .9rem; color: var(--ink-soft); }
+  .wi-out strong { font-size: 1.35rem; color: var(--green-900); }
+  .whatif .note { margin: 0; }
+
+  .step-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.4rem; }
+  .step[data-step="1"] .step-nav { justify-content: flex-end; }
+
+  .big { display: grid; gap: .2rem; padding: 1.4rem 1.6rem; border-radius: 20px; background: var(--green-900); color: #fff; margin-bottom: 1.4rem; }
+  .big span { color: var(--gold); font-weight: 700; }
+  .big strong { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; line-height: 1.1; }
+  .brk { width: 100%; border-collapse: collapse; margin-bottom: 1.4rem; }
+  .brk th, .brk td { padding: .7rem .2rem; border-bottom: 1px solid var(--line); text-align: start; font-weight: 600; }
+  .brk td { text-align: end; color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .brk .sum th, .brk .sum td { font-size: 1.15rem; font-weight: 800; border-top: 2px solid var(--green-900); }
+  .brk .sum2 th, .brk .sum2 td { color: var(--ink-soft); }
+
+  .checks { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: .5rem; }
+  .checks :global(li) { display: flex; gap: .7rem; align-items: baseline; padding: .6rem .8rem; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); font-size: 1rem; }
+  .checks :global(.ck) { flex: none; padding: .1rem .7rem; border-radius: 999px; font-size: .85rem; font-weight: 800; }
+  .checks :global(li.ok .ck) { background: var(--green-900); color: #fff; }
+  .checks :global(li.warn .ck) { background: var(--gold); color: var(--green-950); }
+  .checks :global(li.missing .ck) { background: var(--sand-soft); color: var(--ink); }
+  .insights :global(h3) { font-size: 1.2rem; margin: 0 0 .6rem; }
+  .insights :global(p) { padding-inline-start: 1rem; border-inline-start: 3px solid var(--gold); margin-bottom: .8rem; }
+
+  .cta-box { margin-top: 1.6rem; padding: clamp(1.3rem, 3vw, 2rem); border-radius: 20px; background: linear-gradient(120deg, var(--green-900), var(--green-700)); color: #fff; }
+  .cta-box h3 { font-size: 1.45rem; font-weight: 800; color: #fff; margin-bottom: .4rem; }
+  .cta-box > p { color: rgba(255,255,255,.82); }
+  .cta-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .lead-form summary { cursor: pointer; font-weight: 700; color: var(--gold); min-height: 44px; display: flex; align-items: center; }
+  .lead-form[open] { background: #fff; color: var(--ink); border-radius: 16px; padding: 1rem 1.2rem; }
+  .lead-form[open] summary { color: var(--green-900); }
+
+  .how { margin-top: 1.4rem; border-top: 1px solid var(--line); }
+  .how summary { cursor: pointer; font-weight: 700; color: var(--green-700); min-height: 48px; display: flex; align-items: center; }
+  .how li { margin-bottom: .5rem; font-size: 1rem; }
+  .how a { color: var(--green-700); font-weight: 600; text-decoration-color: var(--gold); }
+  .disclaimer { margin-top: 1.2rem; font-size: .92rem; color: var(--ink-soft); padding: .9rem 1rem; border-radius: 14px; background: var(--cream); }
+
+  .live { position: sticky; top: 6.5rem; }
+  .live-card { padding: 1.6rem; border-radius: var(--radius); background: var(--green-900); color: #fff; display: grid; gap: .9rem; }
+  .live-card .eyebrow { color: var(--gold); margin: 0; }
+  .live-num { font-size: 2.1rem; font-weight: 800; line-height: 1.15; }
+  .live-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+  .live-list li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line-dark); padding-bottom: .4rem; color: rgba(255,255,255,.8); }
+  .live-list b { color: #fff; }
+  .live-note { margin: 0; color: rgba(255,255,255,.75); font-size: .95rem; }
+  .live-card .btn { justify-content: space-between; }
+  .on-result .live-card .btn { display: none; }
+
+  .mobar { display: none; }
+
+  @media (max-width: 1020px) {
+    .calc-grid { grid-template-columns: 1fr; }
+    .live { display: none; }
+    .mobar {
+      position: fixed; inset-inline: 0; bottom: 0; z-index: 54;
+      display: flex; justify-content: space-between; align-items: center; gap: .8rem;
+      padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--cream); border-top: 1px solid var(--line);
+      box-shadow: 0 -12px 30px -20px rgba(8,33,30,.5); color: var(--green-900); font-weight: 600;
+    }
+    .mobar b { font-weight: 800; white-space: nowrap; }
+    .mob-l { display: flex; flex-wrap: wrap; column-gap: .5rem; align-items: baseline; font-size: .95rem; line-height: 1.3; }
+    :global(body:has(.mobar) .a11y) { bottom: 5rem; }
+    .mobar button { min-height: 44px; padding: .4rem 1.2rem; border-radius: 999px; border: 0; background: var(--green-900); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .on-result .mobar { display: none; }
+    :global(body:has(.on-result) .a11y) { bottom: 1.1rem; }
+    .calc { padding-bottom: 4.5rem; }
+  }
+  @media (max-width: 760px) {
+    .mobar { bottom: calc(68px + env(safe-area-inset-bottom)); padding-bottom: .6rem; }
+    :global(body:has(.mobar) .a11y) { bottom: 9.6rem; }
+    :global(body:has(.on-result) .a11y) { bottom: 5.4rem; }
+    .stepper { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem; }
+    .st-btn { flex-direction: column; justify-content: center; gap: .2rem; padding: .4rem .2rem; border-radius: 16px; min-height: 64px; text-align: center; }
+    .st-t { font-size: .74rem; }
+    .step-h { flex-direction: column; }
+    .opts.two { grid-template-columns: 1fr 1fr; }
+    .wi-out { grid-template-columns: 1fr; }
+  }
+</style>
