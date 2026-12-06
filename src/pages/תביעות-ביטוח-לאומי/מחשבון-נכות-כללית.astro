@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FAQ from '../../components/FAQ.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import DisabilityCalculator from '../../components/DisabilityCalculator.astro';
+import { site } from '../../data/site';
+import { btl } from '../../data/btl-2026';
+
+const n = (v: number) => v.toLocaleString('he-IL');
+const url = new URL('/תביעות-ביטוח-לאומי/מחשבון-נכות-כללית/', site.url).href;
+
+const faq = [
+  { q: 'אם אתחיל לעבוד, הדרגה שלי תרד?', a: 'לא. דרגת אי הכושר נשארת כפי שנקבעה גם כשמתחילים לעבוד. אם ההכנסה יורדת שוב מתחת ל-' + n(btl.newClaimIncomeCap) + ' ש״ח, אפשר לחזור לקצבה בלי ועדה רפואית, כל עוד הדרגה בתוקף.' },
+  { q: 'מקבלים תוספת על ילד שמשרת בצבא?', a: 'כן. ילד נחשב זכאי עד גיל 18, או עד גיל 24 כשהוא בשירות צבאי או לאומי. התוספת משולמת לשני הילדים הראשונים בלבד.' },
+  { q: 'המזונות שאני מקבלת מקטינים את הקצבה?', a: 'מזונות שמשולמים עבור הילדים לא מקטינים את תוספת הילדים. מזונות שמשולמים לכם עצמכם נחשבים הכנסה שלא מעבודה, והם יכולים להקטין את התוספות.' },
+  { q: 'הקצבה נעצרה בגלל ההכנסה. מה נשאר?', a: 'ההטבות שנלוות לקצבה נשמרות ' + btl.keepBenefitsMonths + ' חודשים, כשהקצבה נעצרה רק בגלל הכנסה גבוהה. הדרגה עצמה לא מתבטלת.' },
+  { q: 'המחשבון מתאים לעקרת בית?', a: 'לא במלואו. עקרת בית נבדקת במסלול אחר, ולפי הביטוח הלאומי היא לא מקבלת תוספת עבור בן הזוג. את שאר החישוב אפשר לקרוא כהערכה.' },
+  { q: 'הנתונים שהזנתי נשמרים אצלכם?', a: 'לא. החישוב נעשה בדפדפן שלכם, והתשובות נשמרות רק בכתובת הדף כדי שתוכלו לשתף אותה. אנחנו מקבלים פרטים רק אם תמלאו את הטופס.' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'מחשבון קצבת נכות כללית 2026',
+  url,
+  applicationCategory: 'FinanceApplication',
+  applicationSubCategory: 'Calculator',
+  operatingSystem: 'All',
+  inLanguage: 'he',
+  isAccessibleForFree: true,
+  description: 'הערכה של קצבת נכות כללית מהביטוח הלאומי לפי דרגת אי כושר, משפחה והכנסות, בסכומים שבתוקף מ-1.1.2026.',
+  provider: { '@type': 'LegalService', name: site.name, url: site.url },
+};
+const rows: { d: 100 | 74 | 65 | 60; label: string }[] = [
+  { d: 100, label: '100% או 75%' }, { d: 74, label: '74%' }, { d: 65, label: '65%' }, { d: 60, label: '60%' },
+];
+---
+<Base
+  title="מחשבון קצבת נכות כללית 2026 | רגינה דובינסקי"
+  description="מחשבון קצבת נכות כללית 2026: הקצבה לפי דרגת אי כושר, תוספות לבן זוג ולילדים והשפעת הכנסה מעבודה, לפי טבלאות הביטוח הלאומי. תוצאה מפורטת מיד."
+  schema={[appSchema, faqSchema]}
+>
+  <PageHero
+    crumb="מחשבון נכות כללית"
+    eyebrow="ביטוח לאומי"
+    title="מחשבון קצבת נכות כללית 2026"
+    lead="ענו על כמה שאלות וקבלו הערכה של הקצבה החודשית: הסכום הבסיסי, התוספות למשפחה, וכמה אפשר להשתכר לפני שהקצבה קטנה. החישוב מבוסס על הטבלאות שפרסם הביטוח הלאומי לשנת 2026."
+  />
+
+  <section class="section calc-sec">
+    <div class="container">
+      <DisabilityCalculator />
+    </div>
+  </section>
+
+  <section class="section bg-cream">
+    <div class="narrow prose">
+      <h2>סכומי הקצבה ב-2026</h2>
+      <p>הסכומים בתוקף מ-1.1.2026, לפי דרגת אי הכושר. בדרגות החלקיות התוספות עולות לסכום המלא כשההכנסה מעבודה עוברת {n(btl.partialFullSupplementsFrom)} ש״ח.</p>
+      <div class="tbl-wrap">
+        <table class="amt">
+          <thead>
+            <tr><th scope="col">דרגה</th><th scope="col">קצבה ליחיד</th><th scope="col">תוספת בן או בת זוג</th><th scope="col">תוספת לילד</th><th scope="col">אין הפחתה עד</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                <td>{n(btl.base[r.d])}</td>
+                <td>{n(btl.spouse[r.d])}{r.d !== 100 && <small> ({n(btl.spouse[100])} מעל {n(btl.partialFullSupplementsFrom)})</small>}</td>
+                <td>{n(btl.child[r.d])}{r.d !== 100 && <small> ({n(btl.child[100])} מעל {n(btl.partialFullSupplementsFrom)})</small>}</td>
+                <td>{n(btl.noReductionUpTo[r.d])}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="src">כל הסכומים בש״ח לחודש. מקור: המוסד לביטוח לאומי, סכום הקצבה וטבלאות ההכנסה מעבודה לכל דרגה.</p>
+
+      <h2>מה ההבדל בין הדרגות</h2>
+      <p>דרגת אי כושר מודדת עד כמה הליקוי פוגע ביכולת לעבוד ולהשתכר. היא נקבעת אחרי הוועדה הרפואית, בידי פקיד התביעות, ולוקחת בחשבון גם גיל, השכלה ועבודות קודמות.</p>
+      <p>דרגה של 75% משולמת כמו 100%. בין 60% ל-74% מקבלים קצבה חלקית, אבל מותר להשתכר הרבה יותר לפני שהיא מתחילה לקטון.</p>
+      <p>כתבנו בנפרד על <a href="/תביעות-ביטוח-לאומי/עורך-דין-לענייני-תאונות-עבודה/">פגיעה שהתחילה בעבודה</a>, כי שם הנכות נקבעת במסלול אחר לגמרי.</p>
+      <p>הורים לנער שמתקרב לגיל 18 יכולים לקרוא על <a href="/תביעות-ביטוח-לאומי/ילד-נכה/">גמלת ילד נכה ועל המעבר לבגרות</a>.</p>
+    </div>
+
+    <div class="narrow faq-wrap">
+      <FAQ items={faq} title="שאלות על המחשבון ועל הקצבה" />
+    </div>
+  </section>
+
+  <CtaBand title="הדרגה שנקבעה נראית לכם נמוכה?" text="שלחו לנו את מכתב ההחלטה. נבדוק מה המועד לערר ומה אפשר להוסיף לתיק." />
+</Base>
+
+<style>
+  .calc-sec { padding-top: clamp(2.5rem, 5vw, 4rem); }
+  .tbl-wrap { overflow-x: auto; margin-bottom: .6rem; }
+  .amt { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 1rem; }
+  .amt th, .amt td { padding: .75rem .8rem; text-align: start; border-bottom: 1px solid var(--line); }
+  .amt thead th { background: var(--green-900); color: var(--gold); font-weight: 700; }
+  .amt tbody th { color: var(--green-900); }
+  .amt td { font-weight: 700; color: var(--green-900); }
+  .amt small { font-weight: 500; color: var(--ink-soft); }
+  .src { font-size: .92rem; color: var(--ink-soft); }
+  .faq-wrap { margin-top: 3.5rem; }
+</style>
