@@ -400,7 +400,7 @@ const degrees = [
     if (r.degree) {
       set('xp', ils(xr.total)); set('xt', ils(xr.totalWithWork));
       set('xnote', xr.stoppedByIncome ? 'בהכנסה הזאת הקצבה נעצרת.' : xr.workReduction ? `ההפחתה בגלל עבודה: ${ils(xr.workReduction)}.` : 'בהכנסה הזאת אין הפחתה.');
-    } else { set('xp', '–'); set('xt', '–'); set('xnote', 'בחרו דרגת אי כושר בשלב 2 כדי לראות את ההשפעה.'); }
+    } else { set('xp', 'חסר'); set('xt', 'חסר'); set('xnote', 'בחרו דרגת אי כושר בשלב 2 כדי לראות את ההשפעה.'); }
 
     // lead form details + whatsapp text
     const det = root.querySelector<HTMLInputElement>('input[name="details"]');
