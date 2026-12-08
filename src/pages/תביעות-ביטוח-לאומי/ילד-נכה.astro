@@ -4,7 +4,22 @@ import PageHero from '../../components/PageHero.astro';
 import FAQ from '../../components/FAQ.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
+import SuccessSlider from '../../components/SuccessSlider.astro';
 import { site } from '../../data/site';
+import c1 from '../../assets/successes/child-1.jpg';
+import c2 from '../../assets/successes/child-2.jpg';
+import c3 from '../../assets/successes/child-3.jpg';
+import c4 from '../../assets/successes/child-4.jpg';
+import c5 from '../../assets/successes/child-5.jpg';
+
+const letterAlt = (d: string) => `מכתב החלטה של הביטוח הלאומי בתביעה לגמלת ילד נכה: ${d}. הפרטים המזהים הושחרו.`;
+const successes = [
+  { src: c1, kind: 'תביעה חדשה', title: 'גמלה של 100% בעילת אוטיזם', facts: ['כולל תוספת אח נכה', 'תשלום רטרואקטיבי משנה לפני ההגשה', 'זכאות עד 2037'], date: '24.8.2026', alt: letterAlt('שיעור זכאות 100% בעילת אוטיזם, עם תוספת אח נכה') },
+  { src: c2, kind: 'תביעה חדשה', title: 'גמלה של 100% בעילת אוטיזם', facts: ['תשלום רטרואקטיבי משנה לפני ההגשה', 'זכאות עד 2038'], date: '14.5.2026', alt: letterAlt('שיעור זכאות 100% בעילת אוטיזם') },
+  { src: c3, kind: 'תביעה חדשה', title: 'גמלה של 100% בעילת אוטיזם', facts: ['תשלום רטרואקטיבי משנה לפני ההגשה', 'זכאות עד 2033'], date: '23.7.2025', alt: letterAlt('שיעור זכאות 100% בעילת אוטיזם') },
+  { src: c4, kind: 'עדכון גמלה', title: 'תוספת אח נכה לגמלה קיימת', facts: ['100% בעילת אוטיזם, ועוד 50% תוספת', 'ההפרש שולם רטרואקטיבית'], date: '24.8.2026', alt: letterAlt('עדכון הגמלה עם תוספת אח נכה, שיעור זכאות 100% בעילת אוטיזם') },
+  { src: c5, kind: 'עדכון גמלה', title: 'גמלה בעילת השגחה חלקית', facts: ['50% בעילת השגחה חלקית', 'ועוד 50% תוספת אח נכה'], date: '24.9.2026', alt: letterAlt('שיעור זכאות 50% בעילת השגחה חלקית, עם תוספת אח נכה') },
+];
 
 const faq = [
   { q: 'ההכנסה שלנו גבוהה. זה משפיע על הזכאות?', a: 'לא. גמלת ילד נכה נקבעת לפי המצב הרפואי והתפקודי של הילד בלבד, בלי קשר להכנסות ההורים או לרכוש של המשפחה.' },
@@ -140,6 +155,18 @@ const levels = ['50%', '100%', '112%', '188%', '235%'];
     </div>
   </section>
 
+  <section class="section bg-cream wins" aria-labelledby="wins-h">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">מהתיקים שלנו</p>
+        <h2 id="wins-h">החלטות שהתקבלו בתיקי ילד נכה שליווינו</h2>
+        <p>אלה מכתבי ההחלטה של הביטוח הלאומי, כפי שהמשפחות קיבלו אותם. השחרנו את השמות ואת מספרי הזהות. לחצו על מכתב כדי לקרוא אותו במלואו.</p>
+      </div>
+      <SuccessSlider items={successes} />
+      <p class="wins-note">כל תיק נבחן לפי הנסיבות שלו, ותוצאה בתיק אחד אינה מבטיחה תוצאה בתיק אחר.</p>
+    </div>
+  </section>
+
   <CtaBand title="בודקים יחד אם הילד זכאי" text="בשיחה נבדוק באיזה מסלול להגיש, אילו מסמכים חסרים ומה לצפות בוועדה." />
 </Base>
 
@@ -171,6 +198,8 @@ const levels = ['50%', '100%', '112%', '188%', '235%'];
   .levels li { margin: 0; padding: .55rem 1.1rem; border-radius: 999px; background: var(--green-900); color: var(--gold) !important; font-weight: 800; font-size: 1.15rem; }
   .levels li::marker { content: ''; }
   .faq-wrap { margin-top: 4rem; }
+  .wins .section-head p:last-child { color: var(--ink-soft); margin: .8rem 0 0; }
+  .wins-note { margin: 1.6rem 0 0; font-size: .9rem; color: var(--ink-soft); text-align: center; }
 
   @media (max-width: 1020px) {
     .art-grid { grid-template-columns: 1fr; gap: 2rem; }
