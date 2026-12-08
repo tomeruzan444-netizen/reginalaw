@@ -72,7 +72,14 @@ const org = {
     <div class="mbar" aria-label="יצירת קשר מהירה">
       <a href={`tel:${site.phoneIntl}`}><Icon name="phone" size={20} /> התקשרו</a>
       <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> וואטסאפ</a>
+      <a href={`mailto:${site.email}`}><Icon name="mail" size={20} /> מייל</a>
     </div>
+
+    <nav class="fbar" aria-label="יצירת קשר">
+      <a href={`tel:${site.phoneIntl}`}><Icon name="phone" size={21} /><span class="fb-t">התקשרו <b dir="ltr">{site.phone}</b></span></a>
+      <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" size={21} /><span class="fb-t">וואטסאפ</span></a>
+      <a href={`mailto:${site.email}`}><Icon name="mail" size={21} /><span class="fb-t">מייל <b dir="ltr">{site.email}</b></span></a>
+    </nav>
 
     <A11yWidget />
 
@@ -90,19 +97,39 @@ const org = {
 
     <style>
       .mbar { display: none; }
+      /* floating contact rail, desktop: stacked above the accessibility button */
+      .fbar {
+        position: fixed; inset-inline-end: 1.1rem; bottom: calc(var(--a11y-b, 1.1rem) + 66px); z-index: 58;
+        display: flex; flex-direction: column; gap: 4px; padding: 5px; border-radius: 999px;
+        background: var(--green-900); border: 2px solid var(--gold); box-shadow: var(--shadow);
+      }
+      .fbar a {
+        position: relative; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+        color: var(--gold); text-decoration: none; transition: background .2s, color .2s;
+      }
+      .fbar a:hover, .fbar a:focus-visible { background: var(--gold); color: var(--green-950); }
+      .fbar .fb-t {
+        position: absolute; inset-inline-end: calc(100% + 14px); top: 50%; transform: translateY(-50%);
+        white-space: nowrap; padding: .45rem .85rem; border-radius: 10px; background: var(--green-950); color: #fff;
+        font-size: .95rem; font-weight: 700; box-shadow: var(--shadow);
+        opacity: 0; pointer-events: none; transition: opacity .15s;
+      }
+      .fbar .fb-t b { color: var(--gold); font-weight: 700; }
+      .fbar a:hover .fb-t, .fbar a:focus-visible .fb-t { opacity: 1; }
       @media (max-width: 760px) {
+        .fbar { display: none; }
         .mbar {
           position: fixed; bottom: 0; inset-inline: 0; z-index: 55;
-          display: grid; grid-template-columns: 1fr 1fr; gap: .6rem;
+          display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: .5rem;
           padding: .6rem .8rem calc(.6rem + env(safe-area-inset-bottom));
           background: rgba(8,33,30,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
         }
         .mbar a {
           display: flex; align-items: center; justify-content: center; gap: .5rem;
-          padding: .8rem; border-radius: 14px; font-weight: 700; text-decoration: none; font-size: 1.05rem;
+          padding: .8rem .4rem; border-radius: 14px; font-weight: 700; text-decoration: none; font-size: 1rem;
         }
         .mbar a:first-child { background: var(--gold); color: var(--green-950); }
-        .mbar a:last-child { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.18); }
+        .mbar a:not(:first-child) { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.18); }
       }
     </style>
   </body>
