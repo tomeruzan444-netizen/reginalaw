@@ -15,7 +15,7 @@ export const site = {
 type NavItem = { href: string; label: string };
 type NavGroup = { label: string; children: NavItem[] };
 
-// No dedicated page yet for these two, so they open the contact form with the subject selected
+// No dedicated page yet for hostile-act victims, so it opens the contact form with the subject selected
 const contactAbout = (subject: string) => '/צור-קשר/?subject=' + encodeURIComponent(subject);
 
 export const nav: (NavItem | NavGroup)[] = [
@@ -23,7 +23,7 @@ export const nav: (NavItem | NavGroup)[] = [
   {
     label: 'ביטוח לאומי',
     children: [
-      { href: contactAbout('נכות כללית'), label: 'נכות כללית' },
+      { href: '/תביעות-ביטוח-לאומי/עורך-דין-נכות-כללית/', label: 'נכות כללית' },
       { href: '/תביעות-ביטוח-לאומי/עורך-דין-לענייני-תאונות-עבודה/', label: 'תאונות עבודה' },
       { href: '/תביעות-ביטוח-לאומי/ילד-נכה/', label: 'ילד נכה' },
       { href: contactAbout('נפגעי פעולות איבה'), label: 'איבה' },
