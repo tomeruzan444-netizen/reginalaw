@@ -126,8 +126,26 @@ const degrees = [
         <label class="money">
           <span class="lbl">הכנסה חודשית שלא מעבודה</span>
           <span class="m-in"><input type="text" inputmode="numeric" autocomplete="off" data-money="n" aria-describedby="n-help" placeholder="0" /><span aria-hidden="true">₪</span></span>
-          <small id="n-help">פנסיה, שכירות או מזונות שמשולמים לכם עצמכם. מזונות לילדים לא מקטינים את תוספת הילדים.</small>
+          <small id="n-help">סכמו את כל המקורות יחד, לפי הרשימה שמתחת.</small>
         </label>
+        <details class="nw">
+          <summary>מה נחשב הכנסה שלא מעבודה?</summary>
+          <p class="nw-h">נחשב:</p>
+          <ul>
+            <li>תשלום חודשי מביטוח אובדן כושר עבודה, מפוליסה פרטית או מקרן הפנסיה</li>
+            <li>שכר דירה מדירה או מנכס שאתם משכירים</li>
+            <li>פנסיה או קצבת פרישה</li>
+            <li>קצבאות אחרות מהביטוח הלאומי או מגופים אחרים</li>
+            <li>רווחים מהשקעות</li>
+            <li>מלגה</li>
+            <li>מזונות שמשולמים לכם עצמכם</li>
+          </ul>
+          <p class="nw-h">לא נחשב:</p>
+          <ul>
+            <li>מזונות שמשולמים עבור הילדים. הם לא מקטינים את תוספת הילדים.</li>
+          </ul>
+          <p>ההכנסה הזאת משפיעה רק על התוספות לבן או בת הזוג ולילדים. {n(btl.nonWorkDisregard)} ש״ח ממנה לא נספרים, והקצבה לא יורדת מתחת ל-{n(btl.nonWorkFloor)} ש״ח. <a href={btl.sources.rates} target="_blank" rel="noopener">המקור בביטוח הלאומי</a></p>
+        </details>
         <div class="whatif">
           <label for="x-range" class="lbl">ומה אם אעבוד ואשתכר <output data-out="xv"></output> ש״ח?</label>
           <input id="x-range" type="range" min="0" max="24000" step="250" value="0" data-x />
@@ -510,6 +528,12 @@ const degrees = [
   .lead-form[open] { background: #fff; color: var(--ink); border-radius: 16px; padding: 1rem 1.2rem; }
   .lead-form[open] summary { color: var(--green-900); }
 
+  .nw { margin: -.4rem 0 1.2rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .nw summary { cursor: pointer; font-weight: 700; color: var(--green-700); min-height: 48px; display: flex; align-items: center; }
+  .nw ul { margin: 0 0 .6rem; padding-inline-start: 1.2rem; }
+  .nw li, .nw p { font-size: 1rem; margin-bottom: .35rem; }
+  .nw .nw-h { font-weight: 700; color: var(--green-900); margin: .4rem 0 .2rem; }
+  .nw a { color: var(--green-700); font-weight: 600; text-decoration-color: var(--gold); }
   .how { margin-top: 1.4rem; border-top: 1px solid var(--line); }
   .how summary { cursor: pointer; font-weight: 700; color: var(--green-700); min-height: 48px; display: flex; align-items: center; }
   .how li { margin-bottom: .5rem; font-size: 1rem; }
@@ -540,10 +564,10 @@ const degrees = [
     }
     .mobar b { font-weight: 800; white-space: nowrap; }
     .mob-l { display: flex; flex-wrap: wrap; column-gap: .5rem; align-items: baseline; font-size: .95rem; line-height: 1.3; }
-    :global(body:has(.mobar) .a11y) { bottom: 5rem; }
+    :global(body:has(.mobar)) { --a11y-b: 5rem; }
     .mobar button { min-height: 44px; padding: .4rem 1.2rem; border-radius: 999px; border: 0; background: var(--green-900); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
     .on-result .mobar { display: none; }
-    :global(body:has(.on-result) .a11y) { bottom: 1.1rem; }
+    :global(body:has(.on-result)) { --a11y-b: 1.1rem; }
     .calc { padding-bottom: 4.5rem; }
   }
   @media (max-width: 760px) {
