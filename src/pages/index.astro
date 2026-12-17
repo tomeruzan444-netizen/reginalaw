@@ -64,7 +64,24 @@ const faqSchema = {
     <div class="container hero-grid">
       <div class="hero-copy">
         <h1>עו״ד רגינה דובינסקי<span class="h1-sep"> · </span><em><span class="nw">ביטוח לאומי</span> <span class="nw">וקצין תגמולים</span></em></h1>
-        <p class="lead">ייצוג נכי צה״ל מול קצין התגמולים, עם דגש על פוסט טראומה, ותביעות מול הביטוח הלאומי: תאונות עבודה, ילד נכה, נכות כללית וסיעוד. רגינה מטפלת בכל תיק בעצמה, מהטופס הראשון ועד ההחלטה של הוועדה הרפואית.</p>
+        <ul class="hero-claims" aria-label="סוגי התביעות שבהן המשרד מטפל">
+          <li>
+            <span class="hc-label">ביטוח לאומי</span>
+            <span class="hc-items">
+              <a href="/תביעות-ביטוח-לאומי/עורך-דין-נכות-כללית/">נכות כללית</a>
+              <a href="/תביעות-ביטוח-לאומי/ילד-נכה/">ילד נכה</a>
+              <a href="/תביעות-ביטוח-לאומי/עורך-דין-לענייני-תאונות-עבודה/">נכות מעבודה</a>
+            </span>
+          </li>
+          <li>
+            <span class="hc-label">משרד הביטחון</span>
+            <span class="hc-items">
+              <a href="/משרד-הביטחון/קצין-תגמולים/">תביעות לקצין התגמולים</a>
+              <span>נזקי גוף</span>
+            </span>
+          </li>
+        </ul>
+        <p class="lead">המשרד מייצג אנשים שנפגעו בגוף ובנפש. רגינה מלווה את התיק מאיסוף החומרים, דרך הגשת התביעה ועד הייצוג מול המוסד לביטוח לאומי, משרד הביטחון ובית המשפט.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="/צור-קשר/"><span>לתיאום שיחת ייעוץ</span><span class="btn-ic"><Icon name="arrow" size={18} /></span></a>
           <a class="btn btn-ghost" href={`tel:${site.phoneIntl}`}><span dir="ltr">{site.phone}</span><span class="btn-ic"><Icon name="phone" size={17} /></span></a>
@@ -231,6 +248,17 @@ const faqSchema = {
   .hero h1 em { font-style: normal; color: var(--gold); display: block; }
   .h1-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hero .lead { max-width: 560px; margin-bottom: 2.2rem; }
+  .hero-claims { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; gap: .7rem; }
+  .hero-claims li { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .8rem; }
+  .hc-label { min-width: 7.2rem; font-weight: 700; font-size: .95rem; color: var(--gold); }
+  .hc-items { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .hc-items > * {
+    padding: .32rem .85rem; border-radius: 999px; font-size: .95rem; line-height: 1.3;
+    color: #fff; text-decoration: none;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(195,160,92,.45);
+  }
+  .hc-items a { transition: background .2s, border-color .2s; }
+  .hc-items a:hover { background: rgba(195,160,92,.18); border-color: var(--gold); }
   .hero-actions { display: flex; gap: .9rem; flex-wrap: wrap; }
   .hero-trust { display: inline-flex; align-items: center; gap: .8rem; margin-top: 1.8rem; padding-block: .55rem; padding-inline: .55rem 1.2rem; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); text-decoration: none; color: #fff; backdrop-filter: blur(6px); transition: background .2s, border-color .2s; }
   .hero-trust:hover { background: rgba(255,255,255,.12); border-color: var(--gold); }
@@ -384,6 +412,10 @@ const faqSchema = {
     .hero-grid { grid-template-columns: 1fr; text-align: center; }
     .hero .lead { margin-inline: auto; }
     .hero-actions { justify-content: center; }
+    .hero-claims { justify-items: center; }
+    .hero-claims li { flex-direction: column; gap: .4rem; }
+    .hc-label { min-width: 0; }
+    .hc-items { justify-content: center; }
     .hero-visual { order: -1; width: min(78%, 360px); margin: 1rem auto 0; align-self: auto; }
     .hero-visual :global(.portrait) { height: 460px; }
     .fee-note { inset-inline-end: -12px; }
